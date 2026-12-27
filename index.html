@@ -5299,11 +5299,26 @@
       cv.toBlob(async (blob) => {
         if (!blob) return;
         const file = new File([blob], 'yharez-match.png', { type: 'image/png' });
-        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ title: 'Yharez', files: [file] }); return; } catch (e) {}
+        if (navigator.share) {
+          try {
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: 'Yharez', files: [file] });
+              return;
+            }
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+          try {
+            await navigator.share({ title: 'Yharez', text: `${document.getElementById('gameOverTitle').textContent} — ${document.getElementById('gameOverSub').textContent}` });
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
         }
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = 'yharez-match.png'; a.click();
+        // Fallback: copy match result text cleanly without triggering Chrome download banner
+        try {
+          await navigator.clipboard.writeText(`Yharez — ${document.getElementById('gameOverTitle').textContent} (${document.getElementById('gameOverSub').textContent})`);
+        } catch (e) {}
       });
     });
 
