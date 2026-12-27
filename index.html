@@ -674,7 +674,7 @@
   <!-- Inspect Opponent Modal -->
   <div id="inspectOpponentModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="w-full max-w-xs bg-slate-900 border border-amber-400/45 rounded-2xl p-5 text-center space-y-3 shadow-2xl">
-      <div class="w-14 h-14 mx-auto rounded-full bg-amber-500/15 border-2 border-amber-400/60 text-amber-300 font-black text-xl flex items-center justify-center" id="inspOppAvatar">?</div>
+      <div class="w-16 h-16 mx-auto rounded-full bg-amber-500/15 border-2 border-amber-400/60 text-amber-300 font-black text-xl flex items-center justify-center overflow-hidden" id="inspOppAvatar">?</div>
       <div>
         <div class="flex items-center justify-center gap-1.5">
           <span id="inspOppRankIcon" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">I</span>
@@ -735,7 +735,7 @@
         <h2 data-i18n="leaderboardBtn" class="text-base font-black text-amber-300">لوحة المتصدرين</h2>
         <button id="btnCloseLeaderboard" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
       </div>
-      <div id="leaderboardList" class="max-h-72 overflow-y-auto space-y-1.5"></div>
+      <div id="leaderboardList" class="max-h-[65vh] overflow-y-auto space-y-1.5"></div>
     </div>
   </div>
 
@@ -3195,7 +3195,9 @@
         });
         uRef.onDisconnect().update({ online: false });
         fbDb.ref('rooms/LEADERBOARD/' + currentUser.uid).set({
+          uid: currentUser.uid,
           name: currentUser.name || 'Player',
+          photo: currentUser.photo || null,
           elo: currentUser.elo || 1000,
           wins: currentUser.wins || 0,
           losses: currentUser.losses || 0,
@@ -5100,49 +5102,85 @@
       if (onlineRoomRef && onlineMyColor) onlineRoomRef.child('resign').set(onlineMyColor).catch(() => {});
     });
 
-    // Inspect Opponent Modal
-    document.getElementById('btnInspectOpponent').addEventListener('click', async () => {
-      if (currentGameMode !== 'online' || !onlineOpponentName) return;
+    // Universal Inspect Player Modal (Works for Live Match Opponent + Top 100 Leaderboard!)
+    let inspectedPlayer = null;
+    async function openInspectPlayer(player) {
+      if (!player || !player.name) return;
+      inspectedPlayer = {
+        uid: player.uid || null,
+        name: player.name,
+        elo: typeof player.elo === 'number' ? player.elo : 1000,
+        photo: player.photo || null
+      };
       const t = I18N[currentLang];
-      const rk = getGerRank(onlineOpponentElo || 1000);
-      document.getElementById('inspOppAvatar').textContent = onlineOpponentName.charAt(0).toUpperCase();
+      const rk = getGerRank(inspectedPlayer.elo);
+      const avEl = document.getElementById('inspOppAvatar');
+      if (inspectedPlayer.photo) {
+        avEl.innerHTML = `<img src="${inspectedPlayer.photo}" alt="" class="w-full h-full object-cover" />`;
+      } else {
+        avEl.textContent = inspectedPlayer.name.charAt(0).toUpperCase();
+      }
       document.getElementById('inspOppRankIcon').textContent = rk.icon;
-      document.getElementById('inspOppName').textContent = onlineOpponentName;
-      document.getElementById('inspOppTier').textContent = `${rk.label} • ${onlineOpponentElo || 1000} ${t.ratingUnit}`;
+      document.getElementById('inspOppName').textContent = inspectedPlayer.name;
+      document.getElementById('inspOppTier').textContent = `${rk.label} • ${inspectedPlayer.elo} ${t.ratingUnit}`;
       document.getElementById('inspOppFeedback').classList.add('hidden');
-      document.getElementById('inspOppW').textContent = '—';
-      document.getElementById('inspOppL').textContent = '—';
-      document.getElementById('inspOppD').textContent = '—';
+      document.getElementById('inspOppW').textContent = typeof player.wins === 'number' ? player.wins : '—';
+      document.getElementById('inspOppL').textContent = typeof player.losses === 'number' ? player.losses : '—';
+      document.getElementById('inspOppD').textContent = typeof player.draws === 'number' ? player.draws : '—';
+
+      // Hide Add Friend button if inspecting yourself or guest
+      const addBtn = document.getElementById('btnAddOppFriend');
+      const isSelf = !!(currentUser && inspectedPlayer.uid && currentUser.uid === inspectedPlayer.uid);
+      if (addBtn) addBtn.classList.toggle('hidden', isSelf || !currentUser);
+
       document.getElementById('inspectOpponentModal').classList.remove('hidden');
-      if (fbReady && fbDb && onlineOpponentUid) {
+
+      if (fbReady && fbDb && inspectedPlayer.uid) {
         try {
-          const snap = await fbDb.ref('rooms/LEADERBOARD/' + onlineOpponentUid).once('value');
-          const d = snap.val();
-          if (d) {
+          const [uSnap, lbSnap] = await Promise.all([
+            fbDb.ref('users/' + inspectedPlayer.uid).once('value').catch(() => null),
+            fbDb.ref('rooms/LEADERBOARD/' + inspectedPlayer.uid).once('value').catch(() => null)
+          ]);
+          const d = (uSnap && uSnap.val()) || (lbSnap && lbSnap.val());
+          if (d && inspectedPlayer && inspectedPlayer.uid === player.uid) {
+            const liveElo = typeof d.elo === 'number' ? d.elo : inspectedPlayer.elo;
+            inspectedPlayer.elo = liveElo;
+            const liveRk = getGerRank(liveElo);
+            document.getElementById('inspOppRankIcon').textContent = liveRk.icon;
+            document.getElementById('inspOppTier').textContent = `${liveRk.label} • ${liveElo} ${t.ratingUnit}`;
             document.getElementById('inspOppW').textContent = d.wins || 0;
             document.getElementById('inspOppL').textContent = d.losses || 0;
             document.getElementById('inspOppD').textContent = d.draws || 0;
+            if (d.photo) {
+              avEl.innerHTML = `<img src="${d.photo}" alt="" class="w-full h-full object-cover" />`;
+            }
           }
         } catch (e) {}
       }
+    }
+
+    document.getElementById('btnInspectOpponent').addEventListener('click', () => {
+      if (currentGameMode !== 'online' || !onlineOpponentName) return;
+      openInspectPlayer({ uid: onlineOpponentUid, name: onlineOpponentName, elo: onlineOpponentElo || 1000 });
     });
     document.getElementById('btnCloseInspectOpp').addEventListener('click', () => {
       document.getElementById('inspectOpponentModal').classList.add('hidden');
     });
     document.getElementById('btnAddOppFriend').addEventListener('click', () => {
-      if (!onlineOpponentName) return;
-      if (!friendsList.some(f => f.name === onlineOpponentName)) {
-        friendsList.unshift({ id: onlineOpponentUid || ('f' + Date.now()), name: onlineOpponentName, elo: onlineOpponentElo || 1000, online: true });
+      const target = inspectedPlayer || (onlineOpponentName ? { uid: onlineOpponentUid, name: onlineOpponentName, elo: onlineOpponentElo || 1000 } : null);
+      if (!target || !target.name) return;
+      if (!friendsList.some(f => f.name === target.name)) {
+        friendsList.unshift({ id: target.uid || ('f' + Date.now()), name: target.name, elo: target.elo || 1000, online: true });
         saveFriends();
         renderFriendsList();
       }
-      if (fbReady && fbDb && onlineOpponentUid && currentUser) {
-        fbDb.ref('rooms/INBOX_' + onlineOpponentUid).set({
+      if (fbReady && fbDb && target.uid && currentUser) {
+        fbDb.ref('rooms/INBOX_' + target.uid).set({
           type: 'friend_req', fromUid: currentUser.uid, fromName: currentUser.name, fromElo: currentUser.elo || 1000, ts: Date.now()
         }).catch(() => {});
       }
       const fb = document.getElementById('inspOppFeedback');
-      fb.textContent = '✓ ' + onlineOpponentName;
+      fb.textContent = '✓ ' + target.name;
       fb.classList.remove('hidden');
     });
 
@@ -5281,19 +5319,38 @@
       try {
         const snap = await fbDb.ref('rooms/LEADERBOARD').once('value');
         const raw = snap.val() || {};
-        const arr = Object.values(raw).sort((a, b) => (b.elo || 1000) - (a.elo || 1000)).slice(0, 20);
+        const arr = Object.entries(raw)
+          .map(([uid, val]) => ({ ...(val || {}), uid: (val && val.uid) || uid }))
+          .sort((a, b) => (b.elo || 1000) - (a.elo || 1000))
+          .slice(0, 100);
         if (arr.length === 0) { list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">—</p>'; return; }
         list.innerHTML = arr.map((p, idx) => {
           const rk = getGerRank(p.elo || 1000);
-          return `<div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
+          const safeName = (p.name || 'Player').replace(/</g, '&lt;');
+          const avHtml = p.photo
+            ? `<img src="${p.photo}" alt="" class="w-7 h-7 rounded-full object-cover border border-amber-400/40 shrink-0" />`
+            : `<span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-black flex items-center justify-center shrink-0">${safeName.charAt(0).toUpperCase()}</span>`;
+          return `<button type="button" data-lb-idx="${idx}" class="lb-player-row w-full flex items-center justify-between bg-slate-950/80 hover:bg-slate-800/80 border border-slate-800 hover:border-amber-400/40 rounded-xl px-3 py-2 text-start transition active:scale-[0.99]">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-5 text-center text-xs font-black ${idx < 3 ? 'text-amber-300' : 'text-slate-500'}">#${idx + 1}</span>
-              <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">${rk.icon}</span>
-              <span class="text-xs font-extrabold text-slate-100 truncate">${(p.name || 'Player').replace(/</g, '&lt;')}</span>
+              <span class="w-7 text-center text-xs font-black shrink-0 ${idx < 3 ? 'text-amber-300' : 'text-slate-500'}">#${idx + 1}</span>
+              ${avHtml}
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-100 truncate">${safeName}</div>
+                <div class="text-[10px] text-slate-400 font-bold">${rk.label}</div>
+              </div>
             </div>
-            <span class="text-xs font-black text-amber-300 shrink-0">${p.elo || 1000} ${I18N[currentLang].ratingUnit}</span>
-          </div>`;
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-xs font-black text-amber-300">${p.elo || 1000} ${I18N[currentLang].ratingUnit}</span>
+              <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+          </button>`;
         }).join('');
+        list.querySelectorAll('.lb-player-row').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = arr[Number(btn.getAttribute('data-lb-idx'))];
+            if (p) openInspectPlayer(p);
+          });
+        });
       } catch (e) { list.innerHTML = '<p class="text-xs text-rose-400 text-center py-4">Error</p>'; }
     });
     document.getElementById('btnCloseLeaderboard').addEventListener('click', () => document.getElementById('leaderboardModal').classList.add('hidden'));
