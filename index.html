@@ -228,8 +228,8 @@
 
   <!-- Home Slide-Over Menu Drawer (Opened via = button on Home Screen ONLY) -->
   <div id="homeMenuDrawer" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex">
-    <div class="w-72 max-w-[82vw] h-full bg-[#0b1120] border-e border-amber-400/35 p-5 flex flex-col justify-between shadow-2xl">
-      <div class="space-y-4">
+    <div class="w-72 max-w-[82vw] h-full bg-[#0b1120] border-e border-amber-400/35 p-4 flex flex-col justify-between shadow-2xl overflow-y-auto no-scrollbar">
+      <div class="space-y-3">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
           <div>
             <div class="yharez-title-gold text-xl font-black tracking-widest">YHAREZ</div>
@@ -245,6 +245,33 @@
             <span id="drawerAuthLabel" data-i18n="drawerSignIn">تسجيل الدخول</span>
           </button>
 
+          <!-- Global Leaderboard -->
+          <button id="drawerBtnLeaderboard" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
+            <span class="text-sm shrink-0">🏆</span>
+            <span data-i18n="leaderboardBtn">لوحة المتصدرين</span>
+          </button>
+
+          <!-- Daily Yharez Puzzles -->
+          <button id="drawerBtnPuzzles" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-extrabold text-amber-100 transition">
+            <span class="flex items-center gap-3">
+              <span class="text-sm shrink-0">🧩</span>
+              <span data-i18n="puzzlesBtn">الألغاز اليومية</span>
+            </span>
+            <span id="puzzleStreakBadge" class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-400/40 rounded-full px-2 py-0.5 font-bold">🔥 0</span>
+          </button>
+
+          <!-- Interactive Quick Tutorial -->
+          <button id="drawerBtnTutorial" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
+            <span class="text-sm shrink-0">🎓</span>
+            <span data-i18n="tutorialBtn">التدريب السريع</span>
+          </button>
+
+          <!-- Live Spectate -->
+          <button id="drawerBtnSpectate" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
+            <span class="text-sm shrink-0">👁</span>
+            <span data-i18n="spectateBtn">المشاهدة المباشرة</span>
+          </button>
+
           <!-- Board Editor (Cleanly Inside Menu!) -->
           <button id="drawerBtnEditor" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
             <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -258,6 +285,34 @@
               <span data-i18n="friendsBtn">الأصدقاء</span>
             </span>
             <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded-full px-2 py-0.5 font-bold" id="drawerFriendsBadge">2</span>
+          </button>
+
+          <!-- Moroccan Board Themes -->
+          <div class="royal-card rounded-xl p-3 space-y-2">
+            <div data-i18n="themeLabel" class="text-[11px] font-extrabold text-amber-200/80">ثيم الرقعة</div>
+            <div id="boardThemeSwitcher" class="grid grid-cols-4 gap-1.5" dir="ltr">
+              <button type="button" data-theme="night" class="theme-btn h-7 rounded-lg border-2 border-amber-400 overflow-hidden flex" title="Night Gold">
+                <span class="flex-1 bg-[#e2e8f0]"></span><span class="flex-1 bg-[#334155]"></span>
+              </button>
+              <button type="button" data-theme="fez" class="theme-btn h-7 rounded-lg border border-slate-700 overflow-hidden flex" title="Fez Blue">
+                <span class="flex-1 bg-[#e0f2fe]"></span><span class="flex-1 bg-[#1e40af]"></span>
+              </button>
+              <button type="button" data-theme="emerald" class="theme-btn h-7 rounded-lg border border-slate-700 overflow-hidden flex" title="Royal Emerald">
+                <span class="flex-1 bg-[#ecfdf5]"></span><span class="flex-1 bg-[#065f46]"></span>
+              </button>
+              <button type="button" data-theme="cedar" class="theme-btn h-7 rounded-lg border border-slate-700 overflow-hidden flex" title="Atlas Cedar">
+                <span class="flex-1 bg-[#f5e6cc]"></span><span class="flex-1 bg-[#7c4a2d]"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Audio & Haptics Toggle -->
+          <button id="drawerBtnAudioToggle" type="button" class="w-full royal-card rounded-xl px-3.5 py-2 flex items-center justify-between text-xs font-extrabold text-amber-100 transition">
+            <span class="flex items-center gap-2.5">
+              <span id="audioToggleIcon">🔊</span>
+              <span data-i18n="audioLabel">الصوت والاهتزاز</span>
+            </span>
+            <span id="audioToggleState" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-black">ON</span>
           </button>
 
           <!-- Language Selector Inside Menu Drawer (AR / EN / FR / ES) -->
@@ -343,9 +398,19 @@
       </div>
       <h2 id="onlineModalTitle" class="text-lg font-black text-amber-300">اللعب أونلاين</h2>
       <p id="onlineModalDesc" class="text-xs text-slate-300 leading-relaxed"></p>
-      <div id="roomCodeBox" class="hidden space-y-2 pt-1">
+      <div id="roomCodeBox" class="hidden space-y-2.5 pt-1">
         <input id="roomCodeInput" type="text" maxlength="8" placeholder="مثلاً: YH-4821" class="w-full bg-slate-950 border border-amber-400/35 rounded-xl px-3 py-2 text-center text-sm font-bold tracking-widest text-amber-200 focus:outline-none focus:border-amber-300" />
         <p id="roomCodeFeedback" class="hidden text-[11px] text-amber-300/90 font-bold"></p>
+        <div class="border-t border-slate-800 pt-2.5 space-y-2">
+          <button id="btnCreatePrivateRoom" type="button" data-i18n="createPrivateBtn" class="w-full py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-extrabold text-xs transition active:scale-95">إنشاء غرفة خاصة ونسخ الرابط 🔗</button>
+          <div id="privateRoomCreatedBox" class="hidden bg-slate-950/90 border border-emerald-400/40 rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-center gap-2">
+              <span id="privateRoomCodeText" class="text-sm font-mono font-black tracking-widest text-amber-300">YH-0000</span>
+              <button id="btnCopyInviteLink" type="button" data-i18n="copyLinkBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-extrabold">نسخ الرابط</button>
+            </div>
+            <p data-i18n="waitingFriendPrivate" class="text-[10px] text-slate-400">صيفط الرابط لصاحبك — غير يبرك عليه يدخل معاك مباشرة!</p>
+          </div>
+        </div>
       </div>
       <div class="flex gap-2 pt-1">
         <button id="onlineModalPrimary" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition">العب دابا ضد البوت</button>
@@ -410,7 +475,8 @@
           </button>
           <div class="flex-1 min-w-0">
             <div id="profileDisplayName" class="text-sm font-black text-amber-200 truncate">لاعب Yharez</div>
-            <div id="profileDisplayEmail" class="text-[11px] text-slate-400 truncate">player@yharez.app</div>
+            <div id="profileDisplayEmail" class="hidden"></div>
+            <div data-i18n="emailHiddenBadge" class="text-[10px] text-emerald-300/85 font-bold mt-0.5">الإيميل مخفي 🔒</div>
             <button id="btnChangePhotoText" type="button" data-i18n="changePhoto" class="text-[10px] font-bold text-amber-300/90 hover:text-amber-200 underline mt-0.5">اختيار صورة من جهازك</button>
           </div>
           <div class="text-center bg-amber-500/15 border border-amber-400/40 rounded-lg px-2.5 py-1">
@@ -418,6 +484,28 @@
             <div id="profileElo" class="text-sm font-black text-amber-300">1000</div>
           </div>
         </div>
+
+        <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
+          <label for="editUsernameInput" data-i18n="usernameLabel" class="block text-[10px] font-bold text-slate-400">الاسم المستعار (يظهر للخصوم فقط)</label>
+          <div class="flex gap-1.5">
+            <input id="editUsernameInput" type="text" maxlength="20" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="flex-1 min-w-0 bg-slate-900 border border-amber-400/30 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-100 focus:outline-none focus:border-amber-300" />
+            <button id="btnSaveUsername" type="button" data-i18n="saveBtn" class="gold-cta text-slate-950 font-black text-xs px-3 py-1.5 rounded-lg transition active:scale-95 shrink-0">حفظ</button>
+          </div>
+          <p id="usernameSaveMsg" class="hidden text-[10px] font-bold text-emerald-300"></p>
+        </div>
+
+        <div class="flex items-center justify-between bg-slate-950/75 border border-amber-400/25 rounded-xl px-3 py-2">
+          <div class="flex items-center gap-2">
+            <span id="profileRankIcon" class="text-lg">🛡️</span>
+            <div>
+              <div id="profileRankTitle" class="text-xs font-black text-amber-300">جندي</div>
+              <div id="profileWinRate" class="text-[10px] text-slate-400 font-bold">0%</div>
+            </div>
+          </div>
+          <svg id="gerSparkline" viewBox="0 0 120 30" class="w-28 h-7 overflow-visible"></svg>
+        </div>
+
+        <div id="profileAchievements" class="flex flex-wrap gap-1.5 justify-center"></div>
 
         <div class="grid grid-cols-3 gap-2 text-center">
           <div class="bg-slate-950/70 border border-slate-800 rounded-xl py-2">
@@ -439,6 +527,187 @@
           <button id="btnProfileCloseUser" data-i18n="backHome" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs py-2.5 rounded-xl border border-slate-700 transition">رجوع للواجهة</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Live Incoming Challenge / Friend Request Toast -->
+  <div id="liveChallengeBanner" class="hidden fixed top-3 inset-x-3 z-[60] max-w-sm mx-auto bg-slate-900/95 border border-amber-400/60 rounded-2xl p-3 shadow-2xl backdrop-blur-md">
+    <div class="flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div id="liveChallengeTitle" class="text-xs font-black text-amber-300 truncate">تحدي مباشر!</div>
+        <div id="liveChallengeSub" class="text-[11px] text-slate-300 truncate"></div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnAcceptChallenge" type="button" data-i18n="acceptBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-black text-[11px]">قبول</button>
+        <button id="btnDeclineChallenge" type="button" data-i18n="declineBtn" class="px-2 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-bold text-[11px]">رفض</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time Control Selector Modal (Before Online Matchmaking) -->
+  <div id="timeControlModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-5 space-y-3.5 shadow-2xl text-center">
+      <h2 data-i18n="tcTitle" class="text-base font-black text-amber-300">اختر وقت المباراة</h2>
+      <p data-i18n="tcSub" class="text-[11px] text-slate-400">السيرفر كيلاقيك مع خصم اختار نفس التوقيت.</p>
+      <div class="grid grid-cols-2 gap-2" dir="ltr">
+        <button type="button" data-tc="1+0" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
+          <span class="text-base font-black text-amber-300">⚡ 1+0</span>
+          <span data-i18n="tcBullet" class="text-[10px] text-slate-400 font-bold">رصاصة</span>
+        </button>
+        <button type="button" data-tc="3+2" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
+          <span class="text-base font-black text-amber-300">🔥 3+2</span>
+          <span data-i18n="tcBlitz" class="text-[10px] text-slate-400 font-bold">سريع</span>
+        </button>
+        <button type="button" data-tc="5+0" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
+          <span class="text-base font-black text-amber-300">⚔️ 5+0</span>
+          <span data-i18n="tcRapid" class="text-[10px] text-slate-400 font-bold">متوازن</span>
+        </button>
+        <button type="button" data-tc="10+0" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
+          <span class="text-base font-black text-amber-300">👑 10+0</span>
+          <span data-i18n="tcClassic" class="text-[10px] text-slate-400 font-bold">كلاسيكي</span>
+        </button>
+      </div>
+      <button type="button" data-tc="0+0" class="tc-choice w-full royal-card rounded-xl py-2.5 text-xs font-extrabold text-slate-200 hover:border-amber-400 transition active:scale-95">∞ <span data-i18n="tcUntimed">بلا وقت (مفتوح)</span></button>
+      <button id="btnCloseTC" type="button" data-i18n="close" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- 4-Level Royal Bot Ladder Modal -->
+  <div id="botLadderModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h2 data-i18n="botLadderTitle" class="text-base font-black text-amber-300">اختر مستوى البوت</h2>
+        <button id="btnCloseBotLadder" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
+      </div>
+      <div class="space-y-2">
+        <button type="button" data-bot-lvl="1" class="bot-lvl-btn w-full royal-card rounded-xl p-3 flex items-center justify-between text-start transition active:scale-95">
+          <div class="flex items-center gap-2.5"><span class="text-xl">🛡️</span><div><div data-i18n="botNovice" class="text-xs font-black text-slate-100">المبتدئ</div><div data-i18n="botNoviceDesc" class="text-[10px] text-slate-400">للتعلّم والتجربة</div></div></div>
+          <span class="text-xs font-black text-emerald-300">800 <span data-i18n="ratingUnit">جير</span></span>
+        </button>
+        <button type="button" data-bot-lvl="2" class="bot-lvl-btn w-full royal-card rounded-xl p-3 flex items-center justify-between text-start transition active:scale-95">
+          <div class="flex items-center gap-2.5"><span class="text-xl">⚔️</span><div><div data-i18n="botGuard" class="text-xs font-black text-slate-100">الحارس</div><div data-i18n="botGuardDesc" class="text-[10px] text-slate-400">تكتيكي متوازن</div></div></div>
+          <span class="text-xs font-black text-amber-300">1100 <span data-i18n="ratingUnit">جير</span></span>
+        </button>
+        <button type="button" data-bot-lvl="3" class="bot-lvl-btn w-full royal-card rounded-xl p-3 flex items-center justify-between text-start transition active:scale-95">
+          <div class="flex items-center gap-2.5"><span class="text-xl">🐪</span><div><div data-i18n="botCmdr" class="text-xs font-black text-slate-100">القائد</div><div data-i18n="botCmdrDesc" class="text-[10px] text-slate-400">قراءة عميقة للرقعة</div></div></div>
+          <span class="text-xs font-black text-orange-300">1400 <span data-i18n="ratingUnit">جير</span></span>
+        </button>
+        <button type="button" data-bot-lvl="4" class="bot-lvl-btn w-full royal-card rounded-xl p-3 flex items-center justify-between text-start transition active:scale-95 border-amber-400/50">
+          <div class="flex items-center gap-2.5"><span class="text-xl">👑</span><div><div data-i18n="botSultan" class="text-xs font-black text-amber-300">السلطان</div><div data-i18n="botSultanDesc" class="text-[10px] text-slate-400">أقوى محرك Yharez</div></div></div>
+          <span class="text-xs font-black text-rose-300">1800 <span data-i18n="ratingUnit">جير</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inspect Opponent Modal -->
+  <div id="inspectOpponentModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-slate-900 border border-amber-400/45 rounded-2xl p-5 text-center space-y-3 shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-full bg-amber-500/15 border-2 border-amber-400/60 text-amber-300 font-black text-xl flex items-center justify-center" id="inspOppAvatar">?</div>
+      <div>
+        <div class="flex items-center justify-center gap-1.5">
+          <span id="inspOppRankIcon">🛡️</span>
+          <h2 id="inspOppName" class="text-base font-black text-amber-200">الخصم</h2>
+        </div>
+        <div id="inspOppTier" class="text-[11px] font-bold text-slate-400">1000 جير</div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl py-1.5"><div id="inspOppW" class="text-sm font-black text-emerald-400">0</div><div data-i18n="wins" class="text-[9px] text-slate-400">انتصارات</div></div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl py-1.5"><div id="inspOppL" class="text-sm font-black text-rose-400">0</div><div data-i18n="losses" class="text-[9px] text-slate-400">خسارات</div></div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl py-1.5"><div id="inspOppD" class="text-sm font-black text-amber-300">0</div><div data-i18n="draws" class="text-[9px] text-slate-400">تعادل</div></div>
+      </div>
+      <p id="inspOppFeedback" class="hidden text-[11px] font-bold text-emerald-300"></p>
+      <div class="flex gap-2">
+        <button id="btnAddOppFriend" type="button" data-i18n="addFriendReqBtn" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition">➕ طلب صداقة</button>
+        <button id="btnCloseInspectOpp" type="button" data-i18n="close" class="px-4 bg-slate-800 text-slate-200 font-bold text-xs py-2.5 rounded-xl border border-slate-700">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live In-Match Chat Modal -->
+  <div id="chatModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-3">
+    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-2.5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <h2 data-i18n="chatTitle" class="text-sm font-black text-amber-300">💬 محادثة المباراة</h2>
+        <button id="btnCloseChat" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
+      </div>
+      <div id="chatMessagesList" class="h-44 overflow-y-auto space-y-1.5 bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 text-xs"></div>
+      <div class="flex items-center justify-center gap-1.5">
+        <button type="button" data-quick-chat="🔥" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">🔥</button>
+        <button type="button" data-quick-chat="👏" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">👏</button>
+        <button type="button" data-quick-chat="🤝" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">🤝</button>
+        <button type="button" data-quick-chat="⚔️" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">⚔️</button>
+      </div>
+      <div class="flex gap-1.5">
+        <input id="chatInput" type="text" maxlength="120" data-i18n-placeholder="chatPlaceholder" placeholder="اكتب رسالة للخصم..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-400" />
+        <button id="btnSendChat" type="button" data-i18n="sendBtn" class="gold-cta text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resign Confirmation Modal -->
+  <div id="resignConfirmModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-slate-900 border border-rose-400/45 rounded-2xl p-5 text-center space-y-3 shadow-2xl">
+      <div class="text-3xl">🏳️</div>
+      <h2 data-i18n="resignTitle" class="text-base font-black text-rose-300">تأكيد الاستسلام</h2>
+      <p data-i18n="resignSub" class="text-xs text-slate-300">واش متأكد بغيتي تستسلم فهاد المباراة؟</p>
+      <div class="flex gap-2 pt-1">
+        <button id="btnConfirmResign" type="button" data-i18n="resignConfirmBtn" class="flex-1 bg-rose-500 hover:bg-rose-400 text-slate-950 font-black text-xs py-2.5 rounded-xl">نعم، استسلام</button>
+        <button id="btnCancelResign" type="button" data-i18n="close" class="flex-1 bg-slate-800 text-slate-200 font-bold text-xs py-2.5 rounded-xl border border-slate-700">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Leaderboard Modal -->
+  <div id="leaderboardModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h2 data-i18n="leaderboardBtn" class="text-base font-black text-amber-300">🏆 لوحة المتصدرين</h2>
+        <button id="btnCloseLeaderboard" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
+      </div>
+      <div id="leaderboardList" class="max-h-72 overflow-y-auto space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- Daily Yharez Puzzles Modal -->
+  <div id="puzzlesModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h2 data-i18n="puzzlesBtn" class="text-base font-black text-amber-300">🧩 الألغاز اليومية</h2>
+        <button id="btnClosePuzzles" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
+      </div>
+      <p id="puzzlesStreakText" class="text-[11px] text-amber-200/85 font-bold text-center"></p>
+      <div id="puzzlesList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Quick Tutorial Modal -->
+  <div id="tutorialModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-5 space-y-3.5 shadow-2xl text-center">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <h2 data-i18n="tutorialBtn" class="text-sm font-black text-amber-300">🎓 التدريب السريع</h2>
+        <span id="tutStepCounter" class="text-[11px] font-bold text-slate-400">1 / 5</span>
+      </div>
+      <div id="tutEmoji" class="text-4xl py-1">🐪</div>
+      <h3 id="tutTitle" class="text-base font-black text-amber-200"></h3>
+      <p id="tutBody" class="text-xs text-slate-300 leading-relaxed min-h-[60px]"></p>
+      <div class="flex gap-2 pt-1">
+        <button id="btnTutPrev" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-200 font-bold text-xs border border-slate-700">◀</button>
+        <button id="btnTutPractice" type="button" data-i18n="tutTryBoard" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2 rounded-xl">جرّبها فوق الرقعة</button>
+        <button id="btnTutNext" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-200 font-bold text-xs border border-slate-700">▶</button>
+      </div>
+      <button id="btnCloseTutorial" type="button" data-i18n="close" class="w-full py-2 rounded-xl bg-slate-800/80 text-slate-400 font-bold text-xs">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Live Spectate Modal -->
+  <div id="spectateModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h2 data-i18n="spectateBtn" class="text-base font-black text-amber-300">👁 المشاهدة المباشرة</h2>
+        <button id="btnCloseSpectate" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
+      </div>
+      <div id="spectateList" class="max-h-64 overflow-y-auto space-y-2"></div>
     </div>
   </div>
 
@@ -485,6 +754,43 @@
       <div id="kingSwapsHud" class="flex items-center gap-1.5 text-xs">
         <!-- Populated dynamically -->
       </div>
+    </div>
+
+    <!-- Online Banners (Disconnect Countdown & Draw Offer) -->
+    <div id="disconnectBanner" class="hidden w-full max-w-[520px] mb-1.5 bg-rose-500/20 border border-rose-400/50 rounded-xl px-3 py-1.5 text-center text-[11px] font-extrabold text-rose-200"></div>
+    <div id="drawOfferBanner" class="hidden w-full max-w-[520px] mb-1.5 bg-amber-500/20 border border-amber-400/50 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
+      <span data-i18n="drawOfferReceived" class="text-[11px] font-extrabold text-amber-200">🤝 الخصم يعرض التعادل</span>
+      <div class="flex gap-1.5">
+        <button id="btnAcceptDraw" type="button" data-i18n="acceptBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-[10px]">قبول</button>
+        <button id="btnDeclineDraw" type="button" data-i18n="declineBtn" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-200 font-bold text-[10px]">رفض</button>
+      </div>
+    </div>
+
+    <!-- Puzzle Active Banner -->
+    <div id="puzzleBanner" class="hidden w-full max-w-[520px] mb-1.5 bg-amber-500/15 border border-amber-400/45 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
+      <span id="puzzleBannerText" class="text-[11px] font-extrabold text-amber-200">🧩 لغز اليوم</span>
+      <button id="btnExitPuzzle" type="button" data-i18n="close" class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">إغلاق</button>
+    </div>
+
+    <!-- Opponent Strip (Clickable in Online Mode to Inspect & Add Friend!) -->
+    <div id="opponentBar" class="w-full max-w-[520px] flex items-center justify-between bg-slate-900/90 border border-slate-800/90 rounded-xl px-2.5 py-1.5 mb-1.5 gap-2">
+      <button id="btnInspectOpponent" type="button" class="flex items-center gap-2 min-w-0 text-start transition active:scale-95">
+        <div id="oppAvatarBadge" class="w-7 h-7 rounded-full bg-slate-800 border border-amber-400/40 text-amber-300 font-black text-xs flex items-center justify-center shrink-0">🤖</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1">
+            <span id="oppRankIcon" class="text-[11px]">⚔️</span>
+            <span id="oppNameText" class="text-xs font-extrabold text-slate-100 truncate">البوت</span>
+            <span id="oppGerText" class="text-[10px] font-bold text-amber-300/90 shrink-0">1100</span>
+          </div>
+          <div id="oppCapturedRow" class="text-[10px] text-slate-400 leading-none truncate min-h-[12px]"></div>
+        </div>
+      </button>
+      <div id="oppClockBox" class="hidden font-mono text-xs font-black px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 shrink-0">05:00</div>
+    </div>
+
+    <!-- Subtle Advantage Eval Bar (Hidden in Ranked Online) -->
+    <div id="evalBarWrap" class="w-full max-w-[520px] h-1.5 rounded-full bg-slate-800 overflow-hidden mb-1.5 flex">
+      <div id="evalBarWhite" class="h-full bg-amber-300 transition-all duration-300" style="width: 50%"></div>
     </div>
 
     <!-- Clean 8x8 Canvas Board -->
@@ -536,9 +842,15 @@
           <div id="gameOverIcon" class="text-4xl mb-2">🏆</div>
           <h2 id="gameOverTitle" class="text-xl font-extrabold text-amber-400 mb-1">كش مات!</h2>
           <p id="gameOverSub" class="text-sm text-slate-300 mb-4">الأبيض ربح الماتش</p>
-          <button id="btnPlayAgain" class="w-full gold-cta text-slate-950 font-extrabold py-2.5 rounded-xl transition">
-            لعب ماتش جديد
-          </button>
+          <div class="space-y-2">
+            <button id="btnPlayAgain" class="w-full gold-cta text-slate-950 font-extrabold py-2.5 rounded-xl transition">
+              لعب ماتش جديد
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnStartReplay" type="button" data-i18n="replayBtn" class="royal-card rounded-xl py-2 text-xs font-extrabold text-amber-200 transition active:scale-95">🎬 إعادة العرض</button>
+              <button id="btnShareMatchCard" type="button" data-i18n="shareCardBtn" class="royal-card rounded-xl py-2 text-xs font-extrabold text-emerald-300 transition active:scale-95">📤 مشاركة البطاقة</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -602,6 +914,31 @@
       <p id="editorMsg" class="hidden text-xs font-bold text-rose-400 text-center"></p>
     </div>
 
+    <!-- My Player Strip -->
+    <div id="playerBar" class="w-full max-w-[520px] flex items-center justify-between bg-slate-900/90 border border-slate-800/90 rounded-xl px-2.5 py-1.5 mt-1.5 gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div id="myAvatarBadge" class="w-7 h-7 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 font-black text-xs flex items-center justify-center shrink-0">👤</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1">
+            <span id="myRankIcon" class="text-[11px]">🛡️</span>
+            <span id="myNameText" class="text-xs font-extrabold text-slate-100 truncate">أنت</span>
+            <span id="myGerText" class="text-[10px] font-bold text-amber-300/90 shrink-0">1000</span>
+          </div>
+          <div id="myCapturedRow" class="text-[10px] text-slate-400 leading-none truncate min-h-[12px]"></div>
+        </div>
+      </div>
+      <div id="myClockBox" class="hidden font-mono text-xs font-black px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 shrink-0">05:00</div>
+    </div>
+
+    <!-- Replay Controls Dock (Shown ONLY during Match Replay) -->
+    <div id="replayDock" class="hidden w-full max-w-[520px] grid grid-cols-5 gap-1.5 mt-2">
+      <button id="btnRepFirst" type="button" class="royal-card rounded-xl py-2 text-xs font-black text-amber-200">⏮</button>
+      <button id="btnRepPrev" type="button" class="royal-card rounded-xl py-2 text-xs font-black text-amber-200">◀</button>
+      <span id="repStepText" class="flex items-center justify-center text-xs font-mono font-bold text-slate-300">0/0</span>
+      <button id="btnRepNext" type="button" class="royal-card rounded-xl py-2 text-xs font-black text-amber-200">▶</button>
+      <button id="btnRepExit" type="button" data-i18n="close" class="bg-rose-500/20 border border-rose-400/40 rounded-xl py-2 text-[11px] font-black text-rose-200">إغلاق</button>
+    </div>
+
     <!-- Compact Selected Piece Inspector (Hidden in Editor Mode) -->
     <div id="pieceInspector" class="w-full max-w-[520px] mt-2 bg-slate-900/85 border border-slate-800/90 rounded-xl px-3 py-2 min-h-[44px] flex items-center justify-between gap-2">
       <div class="text-[11px] sm:text-xs text-slate-300 leading-snug" id="inspectorText">
@@ -610,17 +947,34 @@
       <div id="inspectorBadges" class="flex items-center gap-1.5 flex-wrap justify-end shrink-0"></div>
     </div>
 
-    <!-- Clean Match Bottom Action Dock (Undo • Flip • Restart) -->
-    <nav id="matchBottomDock" class="w-full max-w-[520px] grid grid-cols-3 gap-2 mt-2.5">
-      <button id="btnUndo" class="royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
+    <!-- Clean Match Bottom Action Dock (Adapts cleanly for Bot / 2P / Online) -->
+    <nav id="matchBottomDock" class="w-full max-w-[520px] flex items-center gap-2 mt-2.5">
+      <button id="btnUndo" class="flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
         <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
         <span data-i18n="dockUndo">تراجع</span>
       </button>
-      <button id="btnFlip" class="royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
+      <button id="btnHint" type="button" class="hidden flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-200 transition active:scale-95">
+        <span class="text-sm leading-none">💡</span>
+        <span data-i18n="dockHint">تلميح</span>
+      </button>
+      <button id="btnOnlineChat" type="button" class="hidden relative flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
+        <span id="chatUnreadDot" class="hidden absolute top-1.5 end-2.5 w-2 h-2 rounded-full bg-rose-500"></span>
+        <span class="text-sm leading-none">💬</span>
+        <span data-i18n="dockChat">شات</span>
+      </button>
+      <button id="btnOnlineDraw" type="button" class="hidden flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
+        <span class="text-sm leading-none">🤝</span>
+        <span data-i18n="dockDraw">تعادل</span>
+      </button>
+      <button id="btnFlip" class="flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
         <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
         <span data-i18n="dockFlip">قلب</span>
       </button>
-      <button id="btnRestart" class="gold-cta rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black text-slate-950 transition active:scale-95">
+      <button id="btnOnlineResign" type="button" class="hidden flex-1 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-rose-200 transition active:scale-95">
+        <span class="text-sm leading-none">🏳️</span>
+        <span data-i18n="dockResign">استسلام</span>
+      </button>
+      <button id="btnRestart" class="flex-1 gold-cta rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black text-slate-950 transition active:scale-95">
         <svg class="w-4 h-4 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
         <span data-i18n="dockRestart">إعادة</span>
       </button>
@@ -1508,6 +1862,16 @@
     function commitMove(move, promoAction = 'AUTO', isRemote = false) {
       historyStack.push(cloneState(state));
       const moverColor = state.turn;
+      hintMove = null;
+      const wasCapture = (move.kind === 'capture' || move.kind === 'sideBreak' || move.kind === 'standoff');
+      if (typeof trackMoveAchievements === 'function') trackMoveAchievements(move, promoAction);
+      if (clockIncMs > 0) {
+        if (moverColor === 'w') clockWhiteMs += clockIncMs;
+        else clockBlackMs += clockIncMs;
+      }
+      if (audioEnabled && navigator.vibrate) {
+        try { navigator.vibrate(wasCapture ? 24 : 10); } catch (e) {}
+      }
       const next = applyMoveToState(state, move, promoAction);
       const logStr = formatMoveLog(next.lastMove, moverColor);
       next.moveHistory.unshift(logStr);
@@ -1530,6 +1894,7 @@
           playSound('move', isOpp);
         }
         if (typeof recordLocalMatchStats === 'function') recordLocalMatchStats(state.winner);
+        if (typeof checkActivePuzzleProgress === 'function') checkActivePuzzleProgress();
       } else if (enemyInCheck) {
         playSound('check', isOpp);
       } else if (move.kind === 'kingSwap') {
@@ -1582,15 +1947,71 @@
       return score;
     }
 
+    let currentBotLevel = 2; // 1=Novice(800), 2=Guardian(1100), 3=Commander(1400), 4=Sultan(1800)
+    const BOT_LEVEL_GER = { 1: 800, 2: 1100, 3: 1400, 4: 1800 };
+    let hintMove = null;
+
+    function computeBestMoveForSide(st, side, depth = 2) {
+      const moves = getAllLegalMoves(st);
+      if (moves.length === 0) return null;
+      const isMax = (side === 'b');
+      let bestMove = moves[0], bestPromo = 'AUTO';
+      let bestScore = isMax ? -Infinity : Infinity;
+      moves.sort((a, b) => (b.kind === 'capture' ? 1 : 0) - (a.kind === 'capture' ? 1 : 0));
+      for (const m of moves) {
+        const mp = st.board[m.fr][m.fc];
+        const moveVariants = (m.kind === 'kingSwap')
+          ? getLegalSwapDropCols(st, m).map(dc => ({ ...m, dropCol: dc }))
+          : [m];
+        for (const mv of moveVariants) {
+          const promoOpts = (mp && mp.type === 'P' && mv.kind !== 'kingSwap' && isEnemyBackRank(mp.color, mv.tr))
+            ? getLegalPromoActions(st, mv)
+            : ['AUTO'];
+          for (const pAct of promoOpts) {
+            const after1 = applyMoveToState(st, mv, pAct);
+            const replies = getAllLegalMoves(after1);
+            let score;
+            if (replies.length === 0) {
+              const opp = side === 'w' ? 'b' : 'w';
+              score = isInCheck(after1.board, opp, after1.avengeSquare) ? (isMax ? 99999 : -99999) : 0;
+            } else if (depth <= 1) {
+              score = evaluateBoard(after1) + (Math.random() * 60 - 30);
+            } else {
+              let worstReply = isMax ? Infinity : -Infinity;
+              for (const rm of replies) {
+                const after2 = applyMoveToState(after1, rm, 'AUTO');
+                const ev = evaluateBoard(after2);
+                if (isMax ? (ev < worstReply) : (ev > worstReply)) worstReply = ev;
+              }
+              const jitter = (currentBotLevel === 4) ? 2 : 8;
+              score = worstReply + (Math.random() * jitter - jitter / 2);
+            }
+            if (isMax ? (score > bestScore) : (score < bestScore)) {
+              bestScore = score;
+              bestMove = mv;
+              bestPromo = pAct;
+            }
+          }
+        }
+      }
+      return { move: bestMove, promo: bestPromo };
+    }
+
     function runAIMove() {
       if (state.gameOver || state.turn !== 'b') return;
       const moves = getAllLegalMoves(state);
       if (moves.length === 0) return;
-
+      if (currentBotLevel === 1 && Math.random() < 0.45) {
+        const rnd = moves[Math.floor(Math.random() * moves.length)];
+        commitMove(rnd, 'AUTO');
+        return;
+      }
+      const depth = (currentBotLevel <= 2) ? 1 : 2;
+      const pick = computeBestMoveForSide(state, 'b', depth);
+      if (pick) commitMove(pick.move, pick.promo);
+      return;
       let bestMove = moves[0];
       let bestScore = -Infinity;
-      moves.sort((a, b) => (b.kind === 'capture' ? 1 : 0) - (a.kind === 'capture' ? 1 : 0));
-
       let bestPromo = 'AUTO';
       for (const m of moves) {
         const mp = state.board[m.fr][m.fc];
@@ -2008,8 +2429,14 @@
           const y = sr * sq;
           const light = isLightSquare(r, c);
 
-          ctx.fillStyle = light ? '#e2e8f0' : '#334155';
+          const th = (typeof BOARD_THEMES !== 'undefined' && BOARD_THEMES[currentBoardTheme]) ? BOARD_THEMES[currentBoardTheme] : { light: '#e2e8f0', dark: '#334155', coordL: '#475569', coordD: '#94a3b8' };
+          ctx.fillStyle = light ? th.light : th.dark;
           ctx.fillRect(x, y, sq, sq);
+
+          if (hintMove && ((hintMove.fr === r && hintMove.fc === c) || (hintMove.tr === r && hintMove.tc === c))) {
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+            ctx.fillRect(x, y, sq, sq);
+          }
 
           if (state.lastMove && ((state.lastMove.fr === r && state.lastMove.fc === c) || (state.lastMove.tr === r && state.lastMove.tc === c))) {
             ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
@@ -2028,7 +2455,7 @@
 
           // Coordinates
           ctx.font = `700 ${Math.max(9, sq * 0.17)}px Inter, sans-serif`;
-          ctx.fillStyle = light ? '#475569' : '#94a3b8';
+          ctx.fillStyle = light ? th.coordL : th.coordD;
           if (sc === 0) {
             ctx.textAlign = 'left';
             ctx.textBaseline = 'top';
@@ -2222,6 +2649,7 @@
         <span class="badge-chip ${sw.left ? 'bg-amber-500/15 text-amber-300' : 'bg-slate-800 text-slate-600 line-through'}">←☪</span>
       `;
 
+      if (typeof updateMatchHUD === 'function') updateMatchHUD();
       moveCountEl.textContent = `${state.moveHistory.length}`;
       if (state.moveHistory.length === 0) {
         moveLogEl.innerHTML = `<span class="text-slate-500">${t ? t.matchStart : 'الماتش عاد بدا...'}</span>`;
@@ -2315,6 +2743,7 @@
 
       if (state.gameOver || pendingPromo || pendingSwapDrop) return;
       if (currentGameMode === 'ai' && state.turn === 'b') return;
+      if (currentGameMode === 'spectate' || (typeof replayMode !== 'undefined' && replayMode)) return;
       if (currentGameMode === 'online') {
         if (!onlineOpponentJoined || state.turn !== onlineMyColor) return;
       }
@@ -2694,7 +3123,7 @@
     let fbApp = null, fbAuth = null, fbDb = null, fbReady = false;
     let onlineRoomCode = null, onlineMyColor = null, onlineOpponentJoined = false;
     let onlineRoomRef = null, onlineLastSeq = 0;
-    let onlineOpponentName = '', onlineOpponentElo = 1000;
+    let onlineOpponentName = '', onlineOpponentElo = 1000, onlineOpponentUid = '';
     let isSearchingMatch = false, mmTimerInterval = null, mmSeconds = 0, mmQueueOwned = false;
 
     try {
@@ -2722,7 +3151,7 @@
         const uRef = fbDb.ref('users/' + currentUser.uid);
         uRef.update({
           name: currentUser.name || 'Player',
-          email: currentUser.email || '',
+          email: null,
           elo: currentUser.elo || 1000,
           wins: currentUser.wins || 0,
           losses: currentUser.losses || 0,
@@ -2731,6 +3160,14 @@
           lastSeen: firebase.database.ServerValue.TIMESTAMP
         });
         uRef.onDisconnect().update({ online: false });
+        fbDb.ref('rooms/LEADERBOARD/' + currentUser.uid).set({
+          name: currentUser.name || 'Player',
+          elo: currentUser.elo || 1000,
+          wins: currentUser.wins || 0,
+          losses: currentUser.losses || 0,
+          draws: currentUser.draws || 0,
+          online: true
+        }).catch(() => {});
       } catch (e) {}
     }
 
@@ -2744,7 +3181,8 @@
       mmQueueOwned = false;
       const myUid = currentUser ? currentUser.uid : null;
       try {
-        const qRef = fbDb.ref('rooms/MATCHMAKING_QUEUE');
+        const tcKey = (selectedTimeControl || '5+0').replace('+', '_');
+        const qRef = fbDb.ref('rooms/MATCHMAKING_QUEUE_' + tcKey);
         qRef.onDisconnect().cancel();
         qRef.once('value').then((snap) => {
           const val = snap.val();
@@ -2772,6 +3210,9 @@
       onlineOpponentJoined = false;
       onlineOpponentName = '';
       onlineOpponentElo = 1000;
+      onlineOpponentUid = '';
+      if (typeof stopMatchClock === 'function') stopMatchClock();
+      if (typeof clearDisconnectTimer === 'function') clearDisconnectTimer();
       onlineLastSeq = 0;
     }
 
@@ -2798,6 +3239,7 @@
           if (myColor === 'w' && bData) {
             if (bData.name) onlineOpponentName = bData.name;
             if (typeof bData.elo === 'number') onlineOpponentElo = bData.elo;
+            if (bData.uid) onlineOpponentUid = bData.uid;
           }
           if (isSearchingMatch && myColor === 'w') {
             clearOwnedQueue();
@@ -2873,7 +3315,7 @@
       state.statsRecorded = true;
       const mySide = (currentGameMode === 'online' && onlineMyColor) ? onlineMyColor : 'w';
       const totalGames = (currentUser.wins || 0) + (currentUser.losses || 0) + (currentUser.draws || 0);
-      const oppGer = (currentGameMode === 'online') ? (onlineOpponentElo || 1000) : 1050;
+      const oppGer = (currentGameMode === 'online') ? (onlineOpponentElo || 1000) : (BOT_LEVEL_GER[currentBotLevel] || 1100);
       let score = 0.5;
       if (winner === mySide) {
         score = 1;
@@ -2886,8 +3328,27 @@
         currentUser.draws = (currentUser.draws || 0) + 1;
       }
       const res = computeGerUpdate(currentUser.elo || 1000, oppGer, score, totalGames);
-      currentUser.elo = res.newGer;
-      state.lastGerDelta = res.delta;
+      let appliedDelta = res.delta;
+      let appliedGer = res.newGer;
+      if (currentGameMode === 'online' && onlineOpponentUid && typeof isFarmingMatch === 'function' && isFarmingMatch(onlineOpponentUid)) {
+        appliedDelta = 0;
+        appliedGer = currentUser.elo || 1000;
+      }
+      currentUser.elo = appliedGer;
+      state.lastGerDelta = appliedDelta;
+      if (!Array.isArray(currentUser.gerHistory)) currentUser.gerHistory = [1000];
+      currentUser.gerHistory.push(appliedGer);
+      if (currentUser.gerHistory.length > 20) currentUser.gerHistory = currentUser.gerHistory.slice(-20);
+      if (winner === mySide) {
+        currentUser.winStreak = (currentUser.winStreak || 0) + 1;
+        if (typeof unlockAchievement === 'function') {
+          unlockAchievement('first_win');
+          if (currentUser.winStreak >= 3) unlockAchievement('streak_3');
+          if (appliedGer >= 1500) unlockAchievement('master_1500');
+        }
+      } else {
+        currentUser.winStreak = 0;
+      }
       saveUserProfile();
       syncUserToFirebase();
       renderProfileUI();
@@ -2907,22 +3368,28 @@
       const t = (typeof I18N !== 'undefined' && I18N[currentLang]) ? I18N[currentLang] : null;
       if (!gameModeBadge) return;
       const isOnline = (currentGameMode === 'online');
+      const isBot = (currentGameMode === 'ai');
+      const isSpec = (currentGameMode === 'spectate');
       const btnU = document.getElementById('btnUndo');
       const btnR = document.getElementById('btnRestart');
-      if (btnU) {
-        btnU.disabled = isOnline;
-        btnU.classList.toggle('opacity-40', isOnline);
-        btnU.classList.toggle('pointer-events-none', isOnline);
-      }
-      if (btnR) {
-        btnR.disabled = isOnline;
-        btnR.classList.toggle('opacity-40', isOnline);
-        btnR.classList.toggle('pointer-events-none', isOnline);
-      }
+      const btnH = document.getElementById('btnHint');
+      const btnC = document.getElementById('btnOnlineChat');
+      const btnD = document.getElementById('btnOnlineDraw');
+      const btnRes = document.getElementById('btnOnlineResign');
+      if (btnU) btnU.classList.toggle('hidden', isOnline || isSpec);
+      if (btnR) btnR.classList.toggle('hidden', isOnline || isSpec);
+      if (btnH) btnH.classList.toggle('hidden', !isBot);
+      if (btnC) btnC.classList.toggle('hidden', !isOnline);
+      if (btnD) btnD.classList.toggle('hidden', !isOnline);
+      if (btnRes) btnRes.classList.toggle('hidden', !isOnline);
+      const evalW = document.getElementById('evalBarWrap');
+      if (evalW) evalW.classList.toggle('hidden', isOnline && !replayMode);
       if (isOnline) {
-        gameModeBadge.textContent = onlineRoomCode
-          ? (onlineOpponentJoined ? `${onlineRoomCode} • Live` : `${onlineRoomCode} • ...`)
-          : (t ? t.playOnline : 'أونلاين');
+        gameModeBadge.textContent = onlineOpponentJoined
+          ? '● Live'
+          : (onlineRoomCode ? `${onlineRoomCode} • ...` : (t ? t.playOnline : 'أونلاين'));
+      } else if (isSpec) {
+        gameModeBadge.textContent = '👁 Live';
       } else {
         gameModeBadge.textContent = currentGameMode === 'ai'
           ? (t ? t.vsAI : 'ضد البوت')
@@ -3016,7 +3483,10 @@
         authGuestView.classList.add('hidden');
         authSignedInView.classList.remove('hidden');
         document.getElementById('profileDisplayName').textContent = currentUser.name;
-        document.getElementById('profileDisplayEmail').textContent = currentUser.email || 'player@yharez.app';
+        const emailEl = document.getElementById('profileDisplayEmail');
+        if (emailEl) emailEl.textContent = '';
+        const editNameInp = document.getElementById('editUsernameInput');
+        if (editNameInp && document.activeElement !== editNameInp) editNameInp.value = currentUser.name || '';
         document.getElementById('profileElo').textContent = currentUser.elo;
         document.getElementById('statWins').textContent = currentUser.wins || 0;
         document.getElementById('statLosses').textContent = currentUser.losses || 0;
@@ -3039,7 +3509,19 @@
       homeMenuDrawer.classList.add('hidden');
       homeScreen.classList.add('hidden');
       gameScreen.classList.remove('hidden');
+      if (typeof replayMode !== 'undefined') replayMode = false;
+      if (typeof hintMove !== 'undefined') hintMove = null;
+      const rd = document.getElementById('replayDock'); if (rd) rd.classList.add('hidden');
+      const md = document.getElementById('matchBottomDock'); if (md) md.classList.remove('hidden');
+      const dob = document.getElementById('drawOfferBanner'); if (dob) dob.classList.add('hidden');
+      const dcb = document.getElementById('disconnectBanner'); if (dcb) dcb.classList.add('hidden');
+      const cud = document.getElementById('chatUnreadDot'); if (cud) cud.classList.add('hidden');
+      if (mode !== 'pvp') {
+        if (typeof activePuzzle !== 'undefined') activePuzzle = null;
+        const pb = document.getElementById('puzzleBanner'); if (pb) pb.classList.add('hidden');
+      }
       if (mode) currentGameMode = mode;
+      if (mode !== 'online' && typeof stopMatchClock === 'function') stopMatchClock();
       updateModeBadge();
       resetGame();
       resizeCanvas();
@@ -3048,6 +3530,12 @@
 
     function openHomeScreen() {
       clearTimeout(aiTimeout);
+      ['chatModal','inspectOpponentModal','resignConfirmModal','puzzleBanner','drawOfferBanner','disconnectBanner'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.classList.add('hidden');
+      });
+      if (typeof activePuzzle !== 'undefined') activePuzzle = null;
+      if (typeof replayMode !== 'undefined') replayMode = false;
+      if (typeof stopMatchClock === 'function') stopMatchClock();
       if (currentGameMode === 'online') detachOnlineRoom();
       if (editorMode) {
         editorMode = false;
@@ -3090,7 +3578,9 @@
     });
 
     // Main Play Buttons
-    document.getElementById('homePlayAI').addEventListener('click', () => openGameScreen('ai', false));
+    document.getElementById('homePlayAI').addEventListener('click', () => {
+      document.getElementById('botLadderModal').classList.remove('hidden');
+    });
     document.getElementById('homePlay2P').addEventListener('click', () => openGameScreen('pvp', false));
     document.getElementById('btnBackHome').addEventListener('click', openHomeScreen);
 
@@ -3149,7 +3639,8 @@
       const myUid = currentUser.uid || ('u_' + Date.now());
       const myName = currentUser.name || 'Player';
       const myElo = currentUser.elo || 1000;
-      const queueRef = fbDb.ref('rooms/MATCHMAKING_QUEUE');
+      const tcKey = (selectedTimeControl || '5+0').replace('+', '_');
+      const queueRef = fbDb.ref('rooms/MATCHMAKING_QUEUE_' + tcKey);
 
       try {
         // Step 1: Check if another live player is already waiting in the queue (< 90s fresh)
@@ -3168,6 +3659,7 @@
             if (!isSearchingMatch) return;
             onlineOpponentName = q.hostName || roomData.players.w.name || t.whiteName;
             onlineOpponentElo = (typeof q.hostElo === 'number') ? q.hostElo : ((roomData.players.w && typeof roomData.players.w.elo === 'number') ? roomData.players.w.elo : 1000);
+            onlineOpponentUid = q.hostUid || (roomData.players.w && roomData.players.w.uid) || '';
             if (mmTitle) mmTitle.textContent = t.mmFoundTitle;
             if (mmStatus) mmStatus.textContent = t.mmFoundSub(onlineOpponentName);
             stopMatchmakingTimer();
@@ -3211,7 +3703,10 @@
       }
     }
 
-    homePlayOnlineBtn.addEventListener('click', startAutoMatchmaking);
+    homePlayOnlineBtn.addEventListener('click', () => {
+      if (!currentUser) { openProfileModal(); return; }
+      document.getElementById('timeControlModal').classList.remove('hidden');
+    });
 
     document.getElementById('btnCancelMatchmaking').addEventListener('click', () => {
       detachOnlineRoom();
@@ -3285,6 +3780,34 @@
     const photoFileInput = document.getElementById('photoFileInput');
     document.getElementById('btnUploadAvatar').addEventListener('click', () => photoFileInput.click());
     document.getElementById('btnChangePhotoText').addEventListener('click', () => photoFileInput.click());
+
+    const btnSaveUsername = document.getElementById('btnSaveUsername');
+    if (btnSaveUsername) {
+      btnSaveUsername.addEventListener('click', () => {
+        if (!currentUser) return;
+        const t = I18N[currentLang];
+        const inp = document.getElementById('editUsernameInput');
+        const msg = document.getElementById('usernameSaveMsg');
+        const cleanName = (inp ? inp.value : '').trim().replace(/[<>]/g, '').slice(0, 20);
+        if (cleanName.length < 2) {
+          if (msg) {
+            msg.textContent = t.usernameErrShort;
+            msg.className = 'text-[10px] font-bold text-rose-400';
+          }
+          return;
+        }
+        currentUser.name = cleanName;
+        delete currentUser.email;
+        saveUserProfile();
+        syncUserToFirebase();
+        renderProfileUI();
+        if (msg) {
+          msg.textContent = t.usernameSaved;
+          msg.className = 'text-[10px] font-bold text-emerald-300';
+          setTimeout(() => { msg.classList.add('hidden'); }, 2200);
+        }
+      });
+    }
     photoFileInput.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file || !currentUser) return;
@@ -3314,8 +3837,7 @@
         if (!user) return;
         let profile = {
           uid: user.uid,
-          name: user.displayName || (user.email ? user.email.split('@')[0] : 'Player'),
-          email: user.email || '',
+          name: (currentUser && currentUser.uid === user.uid && currentUser.name) ? currentUser.name : (user.displayName || 'Player'),
           photo: user.photoURL || (currentUser && currentUser.photo) || null,
           elo: 1000, wins: 0, losses: 0, draws: 0
         };
@@ -3374,7 +3896,7 @@
       try {
         const cred = await fbAuth.signInWithEmailAndPassword(emailVal, passVal);
         currentUser = {
-          uid: cred.user.uid, name: cred.user.displayName || nameVal, email: emailVal,
+          uid: cred.user.uid, name: cred.user.displayName || nameVal,
           photo: null, elo: 1000, wins: 0, losses: 0, draws: 0
         };
         saveUserProfile();
@@ -3386,7 +3908,7 @@
             const cred2 = await fbAuth.createUserWithEmailAndPassword(emailVal, passVal);
             await cred2.user.updateProfile({ displayName: nameVal });
             currentUser = {
-              uid: cred2.user.uid, name: nameVal, email: emailVal,
+              uid: cred2.user.uid, name: nameVal,
               photo: null, elo: 1000, wins: 0, losses: 0, draws: 0
             };
             saveUserProfile();
@@ -3438,6 +3960,32 @@
         drawerSignIn: 'تسجيل الدخول',
         drawerProfile: 'ملفي الشخصي',
         changePhoto: 'اختيار صورة من جهازك',
+        emailHiddenBadge: 'الإيميل مخفي 🔒',
+        usernameLabel: 'الاسم المستعار (يظهر للخصوم فقط)',
+        usernamePlaceholder: 'اكتب اسمك المستعار...',
+        saveBtn: 'حفظ',
+        usernameSaved: 'تم حفظ الاسم المستعار ✓',
+        usernameErrShort: 'كتب على الأقل حرفين.',
+        leaderboardBtn: 'لوحة المتصدرين', puzzlesBtn: 'الألغاز اليومية', tutorialBtn: 'التدريب السريع',
+        spectateBtn: 'المشاهدة المباشرة', themeLabel: 'ثيم الرقعة', audioLabel: 'الصوت والاهتزاز',
+        createPrivateBtn: 'إنشاء غرفة خاصة ونسخ الرابط 🔗', copyLinkBtn: 'نسخ الرابط',
+        waitingFriendPrivate: 'صيفط الرابط لصاحبك — غير يبرك عليه يدخل معاك مباشرة!',
+        acceptBtn: 'قبول', declineBtn: 'رفض', tcTitle: 'اختر وقت المباراة',
+        tcSub: 'السيرفر كيلاقيك مع خصم اختار نفس التوقيت.', tcBullet: 'رصاصة', tcBlitz: 'سريع',
+        tcRapid: 'متوازن', tcClassic: 'كلاسيكي', tcUntimed: 'بلا وقت (مفتوح)',
+        botLadderTitle: 'اختر مستوى البوت', botNovice: 'المبتدئ', botNoviceDesc: 'للتعلّم والتجربة',
+        botGuard: 'الحارس', botGuardDesc: 'تكتيكي متوازن', botCmdr: 'القائد', botCmdrDesc: 'قراءة عميقة للرقعة',
+        botSultan: 'السلطان', botSultanDesc: 'أقوى محرك Yharez', addFriendReqBtn: '➕ طلب صداقة',
+        chatTitle: '💬 محادثة المباراة', chatPlaceholder: 'اكتب رسالة للخصم...', sendBtn: 'إرسال',
+        resignTitle: 'تأكيد الاستسلام', resignSub: 'واش متأكد بغيتي تستسلم فهاد المباراة؟',
+        resignConfirmBtn: 'نعم، استسلام', tutTryBoard: 'جرّبها فوق الرقعة',
+        drawOfferReceived: '🤝 الخصم يعرض التعادل', replayBtn: '🎬 إعادة العرض', shareCardBtn: '📤 مشاركة البطاقة',
+        dockHint: 'تلميح', dockChat: 'شات', dockDraw: 'تعادل', dockResign: 'استسلام',
+        rankSoldier: 'جندي', rankKnight: 'فارس', rankSayyaf: 'سياف', rankCmdr: 'قائد', rankVizier: 'وزير', rankSultan: 'سلطان',
+        noLiveMatches: 'ما كاين حتى ماتش لايف دابا — بدا أول ماتش!', watchBtn: 'مشاهدة',
+        puzzleSolved: '🎉 برافو! حليتي اللغز بنجاح!', puzzleWrong: 'حركة غير دقيقة — عاود جرّب!',
+        rematchBtn: '🔄 إعادة مع نفس الخصم', disconnectWarn: (sec) => `⚠️ الخصم قطع الاتصال — الفوز التلقائي بعد ${sec} ثانية`,
+        timeoutWin: (w) => `انتهى الوقت! ${w} ربح`,
         signInPill: 'تسجيل الدخول بـ Google أو الإيميل',
         footerTag: '© 2026 Yharez — استراتيجية الملوك • جميع الحقوق محفوظة', drawerCopyright: '© 2026 Yharez • جميع الحقوق محفوظة',
         close: 'إغلاق',
@@ -3520,6 +4068,32 @@
         drawerSignIn: 'Sign In',
         drawerProfile: 'My Profile',
         changePhoto: 'Choose photo from device',
+        emailHiddenBadge: 'Email hidden 🔒',
+        usernameLabel: 'Username (shown to opponents only)',
+        usernamePlaceholder: 'Enter your username...',
+        saveBtn: 'Save',
+        usernameSaved: 'Username saved ✓',
+        usernameErrShort: 'Enter at least 2 characters.',
+        leaderboardBtn: 'Leaderboard', puzzlesBtn: 'Daily Puzzles', tutorialBtn: 'Quick Tutorial',
+        spectateBtn: 'Live Spectate', themeLabel: 'Board Theme', audioLabel: 'Sound & Haptics',
+        createPrivateBtn: 'Create Private Room & Link 🔗', copyLinkBtn: 'Copy Link',
+        waitingFriendPrivate: 'Send this link to your friend — one tap joins directly!',
+        acceptBtn: 'Accept', declineBtn: 'Decline', tcTitle: 'Choose Time Control',
+        tcSub: 'Matches you with an opponent on the same clock.', tcBullet: 'Bullet', tcBlitz: 'Blitz',
+        tcRapid: 'Rapid', tcClassic: 'Classic', tcUntimed: 'Untimed (Open)',
+        botLadderTitle: 'Choose Bot Level', botNovice: 'Novice', botNoviceDesc: 'Learn & explore',
+        botGuard: 'Guardian', botGuardDesc: 'Balanced tactics', botCmdr: 'Commander', botCmdrDesc: 'Deep board vision',
+        botSultan: 'Sultan', botSultanDesc: 'Strongest Yharez engine', addFriendReqBtn: '➕ Add Friend',
+        chatTitle: '💬 Match Chat', chatPlaceholder: 'Message your opponent...', sendBtn: 'Send',
+        resignTitle: 'Confirm Resign', resignSub: 'Are you sure you want to resign this match?',
+        resignConfirmBtn: 'Yes, Resign', tutTryBoard: 'Try on Board',
+        drawOfferReceived: '🤝 Opponent offers a draw', replayBtn: '🎬 Replay', shareCardBtn: '📤 Share Card',
+        dockHint: 'Hint', dockChat: 'Chat', dockDraw: 'Draw', dockResign: 'Resign',
+        rankSoldier: 'Soldier', rankKnight: 'Knight', rankSayyaf: 'Sayyaf', rankCmdr: 'Commander', rankVizier: 'Vizier', rankSultan: 'Sultan',
+        noLiveMatches: 'No live matches right now — start one!', watchBtn: 'Watch',
+        puzzleSolved: '🎉 Brilliant! Puzzle solved!', puzzleWrong: 'Not the best move — try again!',
+        rematchBtn: '🔄 Rematch', disconnectWarn: (sec) => `⚠️ Opponent disconnected — auto-win in ${sec}s`,
+        timeoutWin: (w) => `Time out! ${w} wins`,
         signInPill: 'Sign in with Google or Email',
         footerTag: '© 2026 Yharez — Strategy of Kings • All Rights Reserved', drawerCopyright: '© 2026 Yharez • All Rights Reserved',
         close: 'Close',
@@ -3602,6 +4176,32 @@
         drawerSignIn: 'Se connecter',
         drawerProfile: 'Mon profil',
         changePhoto: 'Choisir une photo sur l’appareil',
+        emailHiddenBadge: 'E-mail masqué 🔒',
+        usernameLabel: 'Pseudo (visible aux adversaires uniquement)',
+        usernamePlaceholder: 'Entrez votre pseudo...',
+        saveBtn: 'Enregistrer',
+        usernameSaved: 'Pseudo enregistré ✓',
+        usernameErrShort: 'Entrez au moins 2 caractères.',
+        leaderboardBtn: 'Classement', puzzlesBtn: 'Défis du jour', tutorialBtn: 'Tutoriel rapide',
+        spectateBtn: 'Matchs en direct', themeLabel: 'Thème du plateau', audioLabel: 'Son & Vibrations',
+        createPrivateBtn: 'Créer salle privée & lien 🔗', copyLinkBtn: 'Copier lien',
+        waitingFriendPrivate: 'Partagez ce lien — un clic suffit pour rejoindre !',
+        acceptBtn: 'Accepter', declineBtn: 'Refuser', tcTitle: 'Choisir la cadence',
+        tcSub: 'Vous associe à un adversaire sur la même pendule.', tcBullet: 'Bullet', tcBlitz: 'Blitz',
+        tcRapid: 'Rapide', tcClassic: 'Classique', tcUntimed: 'Sans pendule',
+        botLadderTitle: 'Niveau du Bot', botNovice: 'Débutant', botNoviceDesc: 'Pour apprendre',
+        botGuard: 'Gardien', botGuardDesc: 'Tactique équilibrée', botCmdr: 'Commandant', botCmdrDesc: 'Vision profonde',
+        botSultan: 'Sultan', botSultanDesc: 'Moteur Yharez max', addFriendReqBtn: '➕ Ajouter ami',
+        chatTitle: '💬 Chat du match', chatPlaceholder: 'Écrire à l’adversaire...', sendBtn: 'Envoyer',
+        resignTitle: 'Confirmer l’abandon', resignSub: 'Voulez-vous vraiment abandonner cette partie ?',
+        resignConfirmBtn: 'Oui, abandonner', tutTryBoard: 'Essayer sur le plateau',
+        drawOfferReceived: '🤝 L’adversaire propose nulle', replayBtn: '🎬 Revoir', shareCardBtn: '📤 Partager carte',
+        dockHint: 'Indice', dockChat: 'Chat', dockDraw: 'Nulle', dockResign: 'Abandon',
+        rankSoldier: 'Soldat', rankKnight: 'Cavalier', rankSayyaf: 'Sayyaf', rankCmdr: 'Commandant', rankVizier: 'Vizir', rankSultan: 'Sultan',
+        noLiveMatches: 'Aucun match en direct pour le moment.', watchBtn: 'Regarder',
+        puzzleSolved: '🎉 Bravo ! Défi réussi !', puzzleWrong: 'Pas le meilleur coup — réessayez !',
+        rematchBtn: '🔄 Revanche', disconnectWarn: (sec) => `⚠️ Adversaire déconnecté — victoire dans ${sec}s`,
+        timeoutWin: (w) => `Temps écoulé ! ${w} gagnent`,
         signInPill: 'Connexion avec Google ou E-mail',
         footerTag: '© 2026 Yharez — Stratégie des Rois • Tous droits réservés', drawerCopyright: '© 2026 Yharez • Tous droits réservés',
         close: 'Fermer',
@@ -3684,6 +4284,32 @@
         drawerSignIn: 'Iniciar sesión',
         drawerProfile: 'Mi perfil',
         changePhoto: 'Elegir foto del dispositivo',
+        emailHiddenBadge: 'Correo oculto 🔒',
+        usernameLabel: 'Apodo (visible solo para rivales)',
+        usernamePlaceholder: 'Escribe tu apodo...',
+        saveBtn: 'Guardar',
+        usernameSaved: 'Apodo guardado ✓',
+        usernameErrShort: 'Escribe al menos 2 caracteres.',
+        leaderboardBtn: 'Clasificación', puzzlesBtn: 'Retos diarios', tutorialBtn: 'Tutorial rápido',
+        spectateBtn: 'Ver en vivo', themeLabel: 'Tema del tablero', audioLabel: 'Sonido y vibración',
+        createPrivateBtn: 'Crear sala privada y enlace 🔗', copyLinkBtn: 'Copiar enlace',
+        waitingFriendPrivate: 'Envía este enlace a tu amigo para unirse al instante.',
+        acceptBtn: 'Aceptar', declineBtn: 'Rechazar', tcTitle: 'Elegir control de tiempo',
+        tcSub: 'Te empareja con un rival en el mismo reloj.', tcBullet: 'Bala', tcBlitz: 'Blitz',
+        tcRapid: 'Rápida', tcClassic: 'Clásica', tcUntimed: 'Sin reloj',
+        botLadderTitle: 'Nivel del Bot', botNovice: 'Novato', botNoviceDesc: 'Para aprender',
+        botGuard: 'Guardián', botGuardDesc: 'Táctica equilibrada', botCmdr: 'Comandante', botCmdrDesc: 'Visión profunda',
+        botSultan: 'Sultán', botSultanDesc: 'Motor Yharez máximo', addFriendReqBtn: '➕ Añadir amigo',
+        chatTitle: '💬 Chat de partida', chatPlaceholder: 'Escribe al rival...', sendBtn: 'Enviar',
+        resignTitle: 'Confirmar rendición', resignSub: '¿Seguro que quieres rendirte en esta partida?',
+        resignConfirmBtn: 'Sí, rendirse', tutTryBoard: 'Probar en el tablero',
+        drawOfferReceived: '🤝 El rival ofrece tablas', replayBtn: '🎬 Repetición', shareCardBtn: '📤 Compartir tarjeta',
+        dockHint: 'Pista', dockChat: 'Chat', dockDraw: 'Tablas', dockResign: 'Rendirse',
+        rankSoldier: 'Soldado', rankKnight: 'Jinete', rankSayyaf: 'Sayyaf', rankCmdr: 'Comandante', rankVizier: 'Visir', rankSultan: 'Sultán',
+        noLiveMatches: 'No hay partidas en vivo ahora mismo.', watchBtn: 'Ver',
+        puzzleSolved: '🎉 ¡Excelente! ¡Reto resuelto!', puzzleWrong: 'No es la mejor jugada — ¡intenta otra!',
+        rematchBtn: '🔄 Revancha', disconnectWarn: (sec) => `⚠️ Rival desconectado — victoria en ${sec}s`,
+        timeoutWin: (w) => `¡Tiempo agotado! ${w} ganan`,
         signInPill: 'Iniciar sesión con Google o Correo',
         footerTag: '© 2026 Yharez — Estrategia de Reyes • Todos los derechos reservados', drawerCopyright: '© 2026 Yharez • Todos los derechos reservados',
         close: 'Cerrar',
@@ -3771,6 +4397,10 @@
       document.documentElement.dir = t.dir;
       document.title = t.pageTitle;
 
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key]) el.setAttribute('placeholder', t[key]);
+      });
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
         if (t[key] !== undefined && typeof t[key] === 'string') {
@@ -3815,6 +4445,888 @@
         applyLanguage(next, true);
       });
     }
+
+    // =========================================================================
+    // YHAREZ v3.0 ROYAL EDITION MODULE (HUD, CHAT, CLOCK, PUZZLES, LEADERBOARD,
+    // RANK TIERS, ACHIEVEMENTS, REPLAY, SHARE CARD, AUDIO/HAPTICS, SPECTATE)
+    // =========================================================================
+    const BOARD_THEMES = {
+      night:   { light: '#e2e8f0', dark: '#334155', coordL: '#475569', coordD: '#94a3b8' },
+      fez:     { light: '#e0f2fe', dark: '#1e40af', coordL: '#1e3a8a', coordD: '#93c5fd' },
+      emerald: { light: '#ecfdf5', dark: '#065f46', coordL: '#064e3b', coordD: '#6ee7b7' },
+      cedar:   { light: '#f5e6cc', dark: '#7c4a2d', coordL: '#5c3317', coordD: '#e6ccb2' }
+    };
+    let currentBoardTheme = 'night';
+    let audioEnabled = true;
+    try {
+      const st = localStorage.getItem('yharez_theme');
+      if (st && BOARD_THEMES[st]) currentBoardTheme = st;
+      const sa = localStorage.getItem('yharez_audio');
+      if (sa === 'off') audioEnabled = false;
+    } catch (e) {}
+
+    // Web Audio Royal Sound Synth + Haptic Feedback (Zero external files)
+    let yharezAudioCtx = null;
+    function playYharezSound(kind) {
+      if (!audioEnabled) return;
+      try {
+        if (navigator.vibrate) {
+          if (kind === 'capture') navigator.vibrate(25);
+          else if (kind === 'check' || kind === 'gameover') navigator.vibrate([30, 40, 50]);
+          else navigator.vibrate(10);
+        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!yharezAudioCtx) yharezAudioCtx = new AC();
+        if (yharezAudioCtx.state === 'suspended') yharezAudioCtx.resume();
+        const now = yharezAudioCtx.currentTime;
+        const osc = yharezAudioCtx.createOscillator();
+        const gain = yharezAudioCtx.createGain();
+        osc.connect(gain); gain.connect(yharezAudioCtx.destination);
+        if (kind === 'move') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(240, now); osc.frequency.exponentialRampToValueAtTime(110, now + 0.06);
+          gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+          osc.start(now); osc.stop(now + 0.07);
+        } else if (kind === 'capture') {
+          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(340, now); osc.frequency.exponentialRampToValueAtTime(90, now + 0.11);
+          gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now); osc.stop(now + 0.13);
+        } else if (kind === 'check') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(580, now); osc.frequency.setValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (kind === 'gameover') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(440, now); osc.frequency.setValueAtTime(554, now + 0.12); osc.frequency.setValueAtTime(659, now + 0.24);
+          gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now); osc.stop(now + 0.46);
+        }
+      } catch (e) {}
+    }
+
+    function updateAudioToggleUI() {
+      if (typeof soundEnabled !== 'undefined') soundEnabled = audioEnabled;
+      const ic = document.getElementById('audioToggleIcon');
+      const st = document.getElementById('audioToggleState');
+      if (ic) ic.textContent = audioEnabled ? '🔊' : '🔇';
+      if (st) {
+        st.textContent = audioEnabled ? 'ON' : 'OFF';
+        st.className = audioEnabled
+          ? 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-black'
+          : 'text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 font-black';
+      }
+    }
+    const btnAudio = document.getElementById('drawerBtnAudioToggle');
+    if (btnAudio) btnAudio.addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      try { localStorage.setItem('yharez_audio', audioEnabled ? 'on' : 'off'); } catch (e) {}
+      updateAudioToggleUI();
+      if (audioEnabled) playYharezSound('move');
+    });
+    updateAudioToggleUI();
+
+    // Board Theme Switcher
+    function updateThemeButtons() {
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        const active = b.getAttribute('data-theme') === currentBoardTheme;
+        b.classList.toggle('border-amber-400', active);
+        b.classList.toggle('border-2', active);
+        b.classList.toggle('border-slate-700', !active);
+      });
+    }
+    document.querySelectorAll('.theme-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        currentBoardTheme = b.getAttribute('data-theme') || 'night';
+        try { localStorage.setItem('yharez_theme', currentBoardTheme); } catch (e) {}
+        updateThemeButtons();
+        drawBoard();
+      });
+    });
+    updateThemeButtons();
+
+    // Rank Tiers Helper
+    function getGerRank(ger) {
+      const t = (typeof I18N !== 'undefined' && I18N[currentLang]) ? I18N[currentLang] : {};
+      const g = typeof ger === 'number' ? ger : 1000;
+      if (g >= 2000) return { icon: '👑', label: t.rankSultan || 'سلطان' };
+      if (g >= 1750) return { icon: '۞', label: t.rankVizier || 'وزير' };
+      if (g >= 1500) return { icon: '🦅', label: t.rankCmdr || 'قائد' };
+      if (g >= 1300) return { icon: '⚔️', label: t.rankSayyaf || 'سياف' };
+      if (g >= 1100) return { icon: '🐪', label: t.rankKnight || 'فارس' };
+      return { icon: '🛡️', label: t.rankSoldier || 'جندي' };
+    }
+
+    // Achievements & Anti-Farming
+    const ACH_META = {
+      first_win:       { icon: '🏆', label: 'First Win' },
+      vizier_slayer:   { icon: '💀', label: 'Vizier Slayer' },
+      standoff_break:  { icon: '⚔️', label: 'Standoff' },
+      wing_castle:     { icon: '🏰', label: 'Wing Castle' },
+      streak_3:        { icon: '🔥', label: '3x Streak' },
+      master_1500:     { icon: '👑', label: '1500+ Ger' }
+    };
+    function unlockAchievement(id) {
+      if (!currentUser) return;
+      if (!Array.isArray(currentUser.achievements)) currentUser.achievements = [];
+      if (!currentUser.achievements.includes(id)) {
+        currentUser.achievements.push(id);
+        saveUserProfile();
+      }
+    }
+    function trackMoveAchievements(move, promoAction) {
+      if (!currentUser || editorMode) return;
+      if (promoAction === 'KILL_ENEMY_Q') unlockAchievement('vizier_slayer');
+      if (move && move.kind === 'standoff') unlockAchievement('standoff_break');
+      if (move && move.kind === 'kingSwap') unlockAchievement('wing_castle');
+    }
+    function isFarmingMatch(oppUid) {
+      try {
+        const key = 'yharez_opp_today_' + new Date().toISOString().slice(0, 10);
+        const map = JSON.parse(localStorage.getItem(key) || '{}');
+        map[oppUid] = (map[oppUid] || 0) + 1;
+        localStorage.setItem(key, JSON.stringify(map));
+        return map[oppUid] > 5;
+      } catch (e) { return false; }
+    }
+
+    // Enhance Profile Render with Rank Tier, Sparkline & Achievements
+    const origRenderProfileUI = renderProfileUI;
+    renderProfileUI = function() {
+      origRenderProfileUI();
+      if (!currentUser) return;
+      const rk = getGerRank(currentUser.elo || 1000);
+      const rIc = document.getElementById('profileRankIcon');
+      const rTi = document.getElementById('profileRankTitle');
+      const rWr = document.getElementById('profileWinRate');
+      if (rIc) rIc.textContent = rk.icon;
+      if (rTi) rTi.textContent = rk.label;
+      const tot = (currentUser.wins || 0) + (currentUser.losses || 0) + (currentUser.draws || 0);
+      if (rWr) rWr.textContent = tot > 0 ? `${Math.round(((currentUser.wins || 0) / tot) * 100)}% Win (${tot})` : '0%';
+
+      const svg = document.getElementById('gerSparkline');
+      if (svg) {
+        const hist = (Array.isArray(currentUser.gerHistory) && currentUser.gerHistory.length >= 2)
+          ? currentUser.gerHistory : [1000, currentUser.elo || 1000];
+        const minG = Math.min(...hist) - 10, maxG = Math.max(...hist) + 10;
+        const pts = hist.map((v, i) => {
+          const x = (i / Math.max(1, hist.length - 1)) * 116 + 2;
+          const y = 26 - ((v - minG) / Math.max(1, maxG - minG)) * 22;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        svg.innerHTML = `<polyline fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
+      }
+      const achBox = document.getElementById('profileAchievements');
+      if (achBox) {
+        const list = Array.isArray(currentUser.achievements) ? currentUser.achievements : [];
+        achBox.innerHTML = list.map(id => {
+          const m = ACH_META[id];
+          return m ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200 text-[10px] font-bold">${m.icon} ${m.label}</span>` : '';
+        }).join('');
+      }
+    };
+
+    // =========================================================================
+    // LIVE CLOCKS, CAPTURED PIECES, MATERIAL ADVANTAGE & EVAL BAR
+    // =========================================================================
+    let selectedTimeControl = '5+0';
+    let clockWhiteMs = 0, clockBlackMs = 0, clockIncMs = 0, clockInterval = null;
+
+    function formatClock(ms) {
+      const s = Math.max(0, Math.ceil(ms / 1000));
+      const m = Math.floor(s / 60);
+      const sec = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    }
+
+    function stopMatchClock() {
+      if (clockInterval) { clearInterval(clockInterval); clockInterval = null; }
+      const oc = document.getElementById('oppClockBox');
+      const mc = document.getElementById('myClockBox');
+      if (oc) oc.classList.add('hidden');
+      if (mc) mc.classList.add('hidden');
+    }
+
+    function startMatchClock(tcStr) {
+      stopMatchClock();
+      if (!tcStr || tcStr === '0+0') return;
+      const parts = tcStr.split('+');
+      const mins = parseInt(parts[0], 10) || 5;
+      const inc = parseInt(parts[1], 10) || 0;
+      clockWhiteMs = mins * 60 * 1000;
+      clockBlackMs = mins * 60 * 1000;
+      clockIncMs = inc * 1000;
+      const oc = document.getElementById('oppClockBox');
+      const mc = document.getElementById('myClockBox');
+      if (oc) oc.classList.remove('hidden');
+      if (mc) mc.classList.remove('hidden');
+      updateClockDisplays();
+      clockInterval = setInterval(() => {
+        if (state.gameOver || editorMode || replayMode) return;
+        if (currentGameMode === 'online' && !onlineOpponentJoined) return;
+        if (state.turn === 'w') clockWhiteMs = Math.max(0, clockWhiteMs - 250);
+        else clockBlackMs = Math.max(0, clockBlackMs - 250);
+        updateClockDisplays();
+        if (clockWhiteMs <= 0 || clockBlackMs <= 0) {
+          stopMatchClock();
+          state.gameOver = true;
+          state.winner = (clockWhiteMs <= 0) ? 'b' : 'w';
+          recordLocalMatchStats(state.winner);
+          updateUI();
+        }
+      }, 250);
+    }
+
+    function updateClockDisplays() {
+      const mySide = (currentGameMode === 'online' && onlineMyColor) ? onlineMyColor : (flipped ? 'b' : 'w');
+      const myMs = mySide === 'w' ? clockWhiteMs : clockBlackMs;
+      const oppMs = mySide === 'w' ? clockBlackMs : clockWhiteMs;
+      const oc = document.getElementById('oppClockBox');
+      const mc = document.getElementById('myClockBox');
+      if (oc) {
+        oc.textContent = formatClock(oppMs);
+        oc.classList.toggle('border-amber-400', state.turn !== mySide);
+        oc.classList.toggle('text-amber-300', state.turn !== mySide);
+      }
+      if (mc) {
+        mc.textContent = formatClock(myMs);
+        mc.classList.toggle('border-amber-400', state.turn === mySide);
+        mc.classList.toggle('text-amber-300', state.turn === mySide);
+      }
+    }
+
+    function updateMatchHUD() {
+      const t = I18N[currentLang];
+      const isEd = editorMode;
+      const ob = document.getElementById('opponentBar');
+      const pb = document.getElementById('playerBar');
+      if (ob) ob.classList.toggle('hidden', isEd);
+      if (pb) pb.classList.toggle('hidden', isEd);
+      if (isEd) return;
+
+      const mySide = (currentGameMode === 'online' && onlineMyColor) ? onlineMyColor : (flipped ? 'b' : 'w');
+      const oppSide = mySide === 'w' ? 'b' : 'w';
+
+      // Names, Ranks & Ger
+      const myName = currentUser ? currentUser.name : (mySide === 'w' ? t.whiteName : t.blackName);
+      const myGer = currentUser ? (currentUser.elo || 1000) : 1000;
+      const myRk = getGerRank(myGer);
+      let oppName = t.blackName, oppGer = 1000, oppAvatar = '🤖';
+      if (currentGameMode === 'online') {
+        oppName = onlineOpponentName || (oppSide === 'w' ? t.whiteName : t.blackName);
+        oppGer = onlineOpponentElo || 1000;
+        oppAvatar = oppName.charAt(0).toUpperCase();
+      } else if (currentGameMode === 'ai') {
+        const bNames = { 1: t.botNovice, 2: t.botGuard, 3: t.botCmdr, 4: t.botSultan };
+        oppName = bNames[currentBotLevel] || 'Bot';
+        oppGer = BOT_LEVEL_GER[currentBotLevel] || 1100;
+        oppAvatar = '🤖';
+      } else {
+        oppName = oppSide === 'w' ? t.whiteName : t.blackName;
+        oppAvatar = oppSide === 'w' ? '♔' : '♚';
+      }
+      const oppRk = getGerRank(oppGer);
+
+      document.getElementById('oppAvatarBadge').textContent = oppAvatar;
+      document.getElementById('oppRankIcon').textContent = oppRk.icon;
+      document.getElementById('oppNameText').textContent = oppName;
+      document.getElementById('oppGerText').textContent = `${oppGer} ${t.ratingUnit}`;
+
+      document.getElementById('myAvatarBadge').textContent = myName.charAt(0).toUpperCase();
+      document.getElementById('myRankIcon').textContent = myRk.icon;
+      document.getElementById('myNameText').textContent = myName;
+      document.getElementById('myGerText').textContent = `${myGer} ${t.ratingUnit}`;
+
+      // Captured Pieces & Material Advantage
+      const vals = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 0 };
+      let wMat = 0, bMat = 0;
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+        const p = state.board[r][c];
+        if (p) { if (p.color === 'w') wMat += vals[p.type] || 0; else bMat += vals[p.type] || 0; }
+      }
+      const myDiff = (mySide === 'w' ? (wMat - bMat) : (bMat - wMat));
+      const myCaps = (state.captured && state.captured[oppSide]) ? state.captured[oppSide].map(tp => LOG_ICONS[tp] || '').join('') : '';
+      const oppCaps = (state.captured && state.captured[mySide]) ? state.captured[mySide].map(tp => LOG_ICONS[tp] || '').join('') : '';
+      document.getElementById('myCapturedRow').textContent = myCaps + (myDiff > 0 ? ` +${myDiff}` : '');
+      document.getElementById('oppCapturedRow').textContent = oppCaps + (myDiff < 0 ? ` +${-myDiff}` : '');
+
+      // Eval Bar (White advantage %)
+      const evBar = document.getElementById('evalBarWhite');
+      if (evBar && (currentGameMode !== 'online' || replayMode)) {
+        const ev = -evaluateBoard(state); // positive = white better
+        const pct = Math.max(6, Math.min(94, 50 + (ev / 18)));
+        evBar.style.width = `${pct.toFixed(1)}%`;
+      }
+    }
+
+    // =========================================================================
+    // TIME CONTROL & 4-LEVEL BOT LADDER HANDLERS
+    // =========================================================================
+    document.querySelectorAll('.tc-choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedTimeControl = btn.getAttribute('data-tc') || '5+0';
+        document.getElementById('timeControlModal').classList.add('hidden');
+        startAutoMatchmaking();
+      });
+    });
+    document.getElementById('btnCloseTC').addEventListener('click', () => {
+      document.getElementById('timeControlModal').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.bot-lvl-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentBotLevel = parseInt(btn.getAttribute('data-bot-lvl'), 10) || 2;
+        document.getElementById('botLadderModal').classList.add('hidden');
+        openGameScreen('ai', false);
+      });
+    });
+    document.getElementById('btnCloseBotLadder').addEventListener('click', () => {
+      document.getElementById('botLadderModal').classList.add('hidden');
+    });
+
+    // Hint Button in Bot Mode
+    document.getElementById('btnHint').addEventListener('click', () => {
+      if (currentGameMode !== 'ai' || state.gameOver || state.turn !== 'w') return;
+      const pick = computeBestMoveForSide(state, 'w', 2);
+      if (pick && pick.move) {
+        hintMove = pick.move;
+        drawBoard();
+        playYharezSound('move');
+      }
+    });
+
+    // =========================================================================
+    // INSPECT OPPONENT + IN-MATCH CHAT + DRAW OFFER + RESIGN + DISCONNECT
+    // =========================================================================
+    let disconnectInterval = null;
+    function clearDisconnectTimer() {
+      if (disconnectInterval) { clearInterval(disconnectInterval); disconnectInterval = null; }
+      const b = document.getElementById('disconnectBanner');
+      if (b) b.classList.add('hidden');
+    }
+
+    const origAttachRoomListener = attachRoomListener;
+    attachRoomListener = function(code, myColor) {
+      origAttachRoomListener(code, myColor);
+      if (!fbReady || !fbDb || !onlineRoomRef) return;
+      const oppColor = myColor === 'w' ? 'b' : 'w';
+
+      // Register presence & live spectate index
+      onlineRoomRef.child('presence/' + myColor).set(true);
+      onlineRoomRef.child('presence/' + myColor).onDisconnect().set(false);
+      if (myColor === 'w') {
+        const liveRef = fbDb.ref('rooms/LIVE_MATCHES/' + code);
+        liveRef.set({ code, white: currentUser ? currentUser.name : 'White', tc: selectedTimeControl, ts: Date.now() }).catch(() => {});
+        liveRef.onDisconnect().remove();
+      }
+      startMatchClock(selectedTimeControl);
+
+      // Disconnect timer listener
+      onlineRoomRef.child('presence/' + oppColor).on('value', (snap) => {
+        if (!onlineOpponentJoined || state.gameOver || currentGameMode !== 'online') return;
+        if (snap.val() === false) {
+          clearDisconnectTimer();
+          let left = 30;
+          const b = document.getElementById('disconnectBanner');
+          if (b) { b.textContent = I18N[currentLang].disconnectWarn(left); b.classList.remove('hidden'); }
+          disconnectInterval = setInterval(() => {
+            left--;
+            if (b) b.textContent = I18N[currentLang].disconnectWarn(left);
+            if (left <= 0) {
+              clearDisconnectTimer();
+              state.gameOver = true;
+              state.winner = myColor;
+              recordLocalMatchStats(state.winner);
+              updateUI();
+            }
+          }, 1000);
+        } else {
+          clearDisconnectTimer();
+        }
+      });
+
+      // Chat listener
+      const chatList = document.getElementById('chatMessagesList');
+      if (chatList) chatList.innerHTML = '';
+      onlineRoomRef.child('chat').on('child_added', (snap) => {
+        const m = snap.val();
+        if (!m || !chatList) return;
+        const isMe = (m.uid === (currentUser && currentUser.uid));
+        const div = document.createElement('div');
+        div.className = `flex ${isMe ? 'justify-end' : 'justify-start'}`;
+        div.innerHTML = `<div class="max-w-[82%] px-2.5 py-1.5 rounded-xl ${isMe ? 'bg-amber-500/20 text-amber-100 border border-amber-400/30' : 'bg-slate-800 text-slate-200'}"><span class="text-[9px] font-bold text-slate-400 block">${(m.name || '').replace(/</g, '&lt;')}</span>${(m.text || '').replace(/</g, '&lt;')}</div>`;
+        chatList.appendChild(div);
+        chatList.scrollTop = chatList.scrollHeight;
+        const cm = document.getElementById('chatModal');
+        if (!isMe && cm && cm.classList.contains('hidden')) {
+          document.getElementById('chatUnreadDot').classList.remove('hidden');
+        }
+      });
+
+      // Draw offer & Resign listeners
+      onlineRoomRef.child('drawOffer').on('value', (snap) => {
+        const v = snap.val();
+        const banner = document.getElementById('drawOfferBanner');
+        if (!v) { if (banner) banner.classList.add('hidden'); return; }
+        if (v === 'ACCEPTED' && !state.gameOver) {
+          if (banner) banner.classList.add('hidden');
+          state.gameOver = true; state.winner = 'draw';
+          recordLocalMatchStats('draw'); updateUI();
+        } else if (v !== myColor && v !== 'DECLINED' && !state.gameOver) {
+          if (banner) banner.classList.remove('hidden');
+        }
+      });
+
+      onlineRoomRef.child('resign').on('value', (snap) => {
+        const loser = snap.val();
+        if (!loser || state.gameOver) return;
+        state.gameOver = true;
+        state.winner = (loser === 'w') ? 'b' : 'w';
+        recordLocalMatchStats(state.winner);
+        updateUI();
+      });
+    };
+
+    // Chat UI handlers
+    document.getElementById('btnOnlineChat').addEventListener('click', () => {
+      document.getElementById('chatUnreadDot').classList.add('hidden');
+      document.getElementById('chatModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCloseChat').addEventListener('click', () => {
+      document.getElementById('chatModal').classList.add('hidden');
+    });
+    function sendMatchChat(txt) {
+      if (!txt || !onlineRoomRef || !currentUser) return;
+      onlineRoomRef.child('chat').push({ uid: currentUser.uid, name: currentUser.name, text: txt.slice(0, 120), ts: Date.now() }).catch(() => {});
+    }
+    const doSendChat = () => {
+      const inp = document.getElementById('chatInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      sendMatchChat(v);
+      inp.value = '';
+    };
+    document.getElementById('btnSendChat').addEventListener('click', doSendChat);
+    document.getElementById('chatInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); doSendChat(); }
+    });
+    document.querySelectorAll('.quick-chat-btn').forEach(b => {
+      b.addEventListener('click', () => sendMatchChat(b.getAttribute('data-quick-chat')));
+    });
+
+    // Draw & Resign UI handlers
+    document.getElementById('btnOnlineDraw').addEventListener('click', () => {
+      if (!onlineRoomRef || !onlineMyColor || state.gameOver) return;
+      onlineRoomRef.child('drawOffer').set(onlineMyColor).catch(() => {});
+    });
+    document.getElementById('btnAcceptDraw').addEventListener('click', () => {
+      if (!onlineRoomRef) return;
+      onlineRoomRef.child('drawOffer').set('ACCEPTED').catch(() => {});
+    });
+    document.getElementById('btnDeclineDraw').addEventListener('click', () => {
+      document.getElementById('drawOfferBanner').classList.add('hidden');
+      if (onlineRoomRef) onlineRoomRef.child('drawOffer').set('DECLINED').catch(() => {});
+    });
+    document.getElementById('btnOnlineResign').addEventListener('click', () => {
+      if (state.gameOver) return;
+      document.getElementById('resignConfirmModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCancelResign').addEventListener('click', () => {
+      document.getElementById('resignConfirmModal').classList.add('hidden');
+    });
+    document.getElementById('btnConfirmResign').addEventListener('click', () => {
+      document.getElementById('resignConfirmModal').classList.add('hidden');
+      if (onlineRoomRef && onlineMyColor) onlineRoomRef.child('resign').set(onlineMyColor).catch(() => {});
+    });
+
+    // Inspect Opponent Modal
+    document.getElementById('btnInspectOpponent').addEventListener('click', async () => {
+      if (currentGameMode !== 'online' || !onlineOpponentName) return;
+      const t = I18N[currentLang];
+      const rk = getGerRank(onlineOpponentElo || 1000);
+      document.getElementById('inspOppAvatar').textContent = onlineOpponentName.charAt(0).toUpperCase();
+      document.getElementById('inspOppRankIcon').textContent = rk.icon;
+      document.getElementById('inspOppName').textContent = onlineOpponentName;
+      document.getElementById('inspOppTier').textContent = `${rk.label} • ${onlineOpponentElo || 1000} ${t.ratingUnit}`;
+      document.getElementById('inspOppFeedback').classList.add('hidden');
+      document.getElementById('inspOppW').textContent = '—';
+      document.getElementById('inspOppL').textContent = '—';
+      document.getElementById('inspOppD').textContent = '—';
+      document.getElementById('inspectOpponentModal').classList.remove('hidden');
+      if (fbReady && fbDb && onlineOpponentUid) {
+        try {
+          const snap = await fbDb.ref('rooms/LEADERBOARD/' + onlineOpponentUid).once('value');
+          const d = snap.val();
+          if (d) {
+            document.getElementById('inspOppW').textContent = d.wins || 0;
+            document.getElementById('inspOppL').textContent = d.losses || 0;
+            document.getElementById('inspOppD').textContent = d.draws || 0;
+          }
+        } catch (e) {}
+      }
+    });
+    document.getElementById('btnCloseInspectOpp').addEventListener('click', () => {
+      document.getElementById('inspectOpponentModal').classList.add('hidden');
+    });
+    document.getElementById('btnAddOppFriend').addEventListener('click', () => {
+      if (!onlineOpponentName) return;
+      if (!friendsList.some(f => f.name === onlineOpponentName)) {
+        friendsList.unshift({ id: onlineOpponentUid || ('f' + Date.now()), name: onlineOpponentName, elo: onlineOpponentElo || 1000, online: true });
+        saveFriends();
+        renderFriendsList();
+      }
+      if (fbReady && fbDb && onlineOpponentUid && currentUser) {
+        fbDb.ref('rooms/INBOX_' + onlineOpponentUid).set({
+          type: 'friend_req', fromUid: currentUser.uid, fromName: currentUser.name, fromElo: currentUser.elo || 1000, ts: Date.now()
+        }).catch(() => {});
+      }
+      const fb = document.getElementById('inspOppFeedback');
+      fb.textContent = '✓ ' + onlineOpponentName;
+      fb.classList.remove('hidden');
+    });
+
+    // =========================================================================
+    // PRIVATE ROOM CREATE + DEEP INVITE LINK (?join=YH-XXXX)
+    // =========================================================================
+    let createdPrivateCode = null;
+    document.getElementById('btnCreatePrivateRoom').addEventListener('click', async () => {
+      if (!currentUser || !fbReady || !fbDb) return;
+      const code = generateRoomCode();
+      createdPrivateCode = code;
+      try {
+        await fbDb.ref('rooms/' + code).set({
+          createdAt: firebase.database.ServerValue.TIMESTAMP,
+          players: { w: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } },
+          lastAction: null
+        });
+        document.getElementById('privateRoomCodeText').textContent = code;
+        document.getElementById('privateRoomCreatedBox').classList.remove('hidden');
+        attachRoomListener(code, 'w');
+        onlineOpponentJoined = false;
+        const privRef = onlineRoomRef.child('players/b');
+        const onFriendJoin = (snapB) => {
+          if (snapB.exists()) {
+            privRef.off('value', onFriendJoin);
+            onlineModal.classList.add('hidden');
+            document.getElementById('privateRoomCreatedBox').classList.add('hidden');
+            flipped = false;
+            openGameScreen('online', false);
+          }
+        };
+        privRef.on('value', onFriendJoin);
+      } catch (e) {}
+    });
+    document.getElementById('btnCopyInviteLink').addEventListener('click', () => {
+      if (!createdPrivateCode) return;
+      const base = window.location.href.split('?')[0];
+      const url = `${base}?join=${createdPrivateCode}`;
+      const done = () => { document.getElementById('btnCopyInviteLink').textContent = '✓'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(done);
+      else {
+        try { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch (e) {}
+        done();
+      }
+    });
+
+    // Auto-join from ?join=YH-XXXX URL param
+    (function checkJoinParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const jCode = params.get('join');
+        if (jCode) {
+          setTimeout(() => {
+            if (!currentUser) { openProfileModal(); return; }
+            roomCodeInput.value = jCode.toUpperCase();
+            const t = I18N[currentLang];
+            showOnlineInfo(t.roomTitle, t.roomDesc, true);
+            onlineModalPrimary.textContent = t.enterRoomBtn;
+          }, 800);
+        }
+      } catch (e) {}
+    })();
+
+    // =========================================================================
+    // REPLAY MODE & SHARE MATCH CARD PNG
+    // =========================================================================
+    let replayMode = false, replayFrames = [], replayIdx = 0;
+    document.getElementById('btnStartReplay').addEventListener('click', () => {
+      replayFrames = [...historyStack, cloneState(state)];
+      if (replayFrames.length < 2) return;
+      replayMode = true;
+      replayIdx = 0;
+      gameOverModal.classList.add('hidden');
+      document.getElementById('replayDock').classList.remove('hidden');
+      document.getElementById('matchBottomDock').classList.add('hidden');
+      renderReplayStep();
+    });
+    function renderReplayStep() {
+      state = cloneState(replayFrames[replayIdx]);
+      state.gameOver = false;
+      document.getElementById('repStepText').textContent = `${replayIdx}/${replayFrames.length - 1}`;
+      drawBoard();
+      updateMatchHUD();
+    }
+    document.getElementById('btnRepFirst').addEventListener('click', () => { replayIdx = 0; renderReplayStep(); });
+    document.getElementById('btnRepPrev').addEventListener('click', () => { if (replayIdx > 0) { replayIdx--; renderReplayStep(); } });
+    document.getElementById('btnRepNext').addEventListener('click', () => { if (replayIdx < replayFrames.length - 1) { replayIdx++; renderReplayStep(); } });
+    document.getElementById('btnRepExit').addEventListener('click', () => {
+      replayMode = false;
+      state = cloneState(replayFrames[replayFrames.length - 1]);
+      document.getElementById('replayDock').classList.add('hidden');
+      document.getElementById('matchBottomDock').classList.remove('hidden');
+      updateUI(); drawBoard();
+    });
+
+    document.getElementById('btnShareMatchCard').addEventListener('click', () => {
+      const cv = document.createElement('canvas');
+      cv.width = 720; cv.height = 400;
+      const c = cv.getContext('2d');
+      const gr = c.createLinearGradient(0, 0, 720, 400);
+      gr.addColorStop(0, '#070b16'); gr.addColorStop(1, '#111c33');
+      c.fillStyle = gr; c.fillRect(0, 0, 720, 400);
+      c.strokeStyle = '#f59e0b'; c.lineWidth = 4; c.strokeRect(18, 18, 684, 364);
+      c.fillStyle = '#fbbf24'; c.font = '900 44px Inter, sans-serif'; c.textAlign = 'center';
+      c.fillText('YHAREZ', 360, 105);
+      c.fillStyle = '#cbd5e1'; c.font = '700 20px Inter, sans-serif';
+      c.fillText(I18N[currentLang].tagline, 360, 140);
+      c.fillStyle = '#ffffff'; c.font = '900 32px Inter, sans-serif';
+      c.fillText(gameOverTitle.textContent, 360, 215);
+      c.fillStyle = '#fde68a'; c.font = '700 22px Inter, sans-serif';
+      c.fillText(gameOverSub.textContent, 360, 260);
+      if (currentUser) {
+        c.fillStyle = '#94a3b8'; c.font = '700 18px Inter, sans-serif';
+        c.fillText(`${currentUser.name} • ${currentUser.elo} ${I18N[currentLang].ratingUnit}`, 360, 320);
+      }
+      cv.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'yharez-match.png', { type: 'image/png' });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ title: 'Yharez', files: [file] }); return; } catch (e) {}
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'yharez-match.png'; a.click();
+      });
+    });
+
+    // =========================================================================
+    // LEADERBOARD, DAILY PUZZLES, INTERACTIVE TUTORIAL, LIVE SPECTATE & INBOX
+    // =========================================================================
+    document.getElementById('drawerBtnLeaderboard').addEventListener('click', async () => {
+      homeMenuDrawer.classList.add('hidden');
+      const list = document.getElementById('leaderboardList');
+      list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">...</p>';
+      document.getElementById('leaderboardModal').classList.remove('hidden');
+      if (!fbReady || !fbDb) { list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Offline</p>'; return; }
+      try {
+        const snap = await fbDb.ref('rooms/LEADERBOARD').once('value');
+        const raw = snap.val() || {};
+        const arr = Object.values(raw).sort((a, b) => (b.elo || 1000) - (a.elo || 1000)).slice(0, 20);
+        if (arr.length === 0) { list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">—</p>'; return; }
+        list.innerHTML = arr.map((p, idx) => {
+          const rk = getGerRank(p.elo || 1000);
+          return `<div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-5 text-center text-xs font-black ${idx < 3 ? 'text-amber-300' : 'text-slate-500'}">#${idx + 1}</span>
+              <span>${rk.icon}</span>
+              <span class="text-xs font-extrabold text-slate-100 truncate">${(p.name || 'Player').replace(/</g, '&lt;')}</span>
+            </div>
+            <span class="text-xs font-black text-amber-300 shrink-0">${p.elo || 1000} ${I18N[currentLang].ratingUnit}</span>
+          </div>`;
+        }).join('');
+      } catch (e) { list.innerHTML = '<p class="text-xs text-rose-400 text-center py-4">Error</p>'; }
+    });
+    document.getElementById('btnCloseLeaderboard').addEventListener('click', () => document.getElementById('leaderboardModal').classList.add('hidden'));
+
+    // Daily Yharez Puzzles
+    const YHAREZ_PUZZLES = [
+      { id: 1, title: '⚔️ Sayyaf Slide Mate (↔2)', pieces: [{r:0,c:4,t:'K',col:'b'},{r:1,c:3,t:'P',col:'b'},{r:1,c:5,t:'P',col:'b'},{r:0,c:0,t:'B',col:'w'},{r:7,c:4,t:'K',col:'w'},{r:2,c:4,t:'R',col:'w'}], desc: 'White to move — find the winning strike!' },
+      { id: 2, title: '🐪 Camel Royal Diagonal', pieces: [{r:0,c:7,t:'K',col:'b'},{r:1,c:6,t:'P',col:'b'},{r:1,c:7,t:'P',col:'b'},{r:2,c:5,t:'N',col:'w'},{r:2,c:6,t:'Q',col:'w'},{r:7,c:4,t:'K',col:'w'}], desc: 'Use the Camel + Vizier checkmate!' },
+      { id: 3, title: '♜ Al-Sarh Vertical Strike', pieces: [{r:0,c:0,t:'K',col:'b'},{r:1,c:1,t:'P',col:'b'},{r:4,c:0,t:'R',col:'w'},{r:2,c:2,t:'K',col:'w'}], desc: 'Light-square Al-Sarh slides vertically!' }
+    ];
+    let activePuzzle = null;
+    function getPuzzleStreak() { try { return parseInt(localStorage.getItem('yharez_puz_streak') || '0', 10); } catch (e) { return 0; } }
+    function updatePuzzleBadge() {
+      const b = document.getElementById('puzzleStreakBadge');
+      if (b) b.textContent = `🔥 ${getPuzzleStreak()}`;
+    }
+    updatePuzzleBadge();
+
+    document.getElementById('drawerBtnPuzzles').addEventListener('click', () => {
+      homeMenuDrawer.classList.add('hidden');
+      document.getElementById('puzzlesStreakText').textContent = `🔥 Streak: ${getPuzzleStreak()}`;
+      const list = document.getElementById('puzzlesList');
+      list.innerHTML = YHAREZ_PUZZLES.map(pz => `
+        <button type="button" data-puz-id="${pz.id}" class="puz-start-btn w-full royal-card rounded-xl p-3 text-start transition active:scale-95">
+          <div class="text-xs font-black text-amber-200">${pz.title}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">${pz.desc}</div>
+        </button>`).join('');
+      list.querySelectorAll('.puz-start-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pid = parseInt(btn.getAttribute('data-puz-id'), 10);
+          const pz = YHAREZ_PUZZLES.find(x => x.id === pid);
+          if (!pz) return;
+          activePuzzle = pz;
+          document.getElementById('puzzlesModal').classList.add('hidden');
+          openGameScreen('pvp', false);
+          state.board = Array.from({ length: 8 }, () => Array(8).fill(null));
+          for (const pc of pz.pieces) state.board[pc.r][pc.c] = { type: pc.t, color: pc.col, moved: true };
+          state.turn = 'w';
+          document.getElementById('puzzleBannerText').textContent = pz.title;
+          document.getElementById('puzzleBanner').classList.remove('hidden');
+          updateUI(); drawBoard();
+        });
+      });
+      document.getElementById('puzzlesModal').classList.remove('hidden');
+    });
+    document.getElementById('btnClosePuzzles').addEventListener('click', () => document.getElementById('puzzlesModal').classList.add('hidden'));
+    document.getElementById('btnExitPuzzle').addEventListener('click', () => {
+      activePuzzle = null;
+      document.getElementById('puzzleBanner').classList.add('hidden');
+      openHomeScreen();
+    });
+    function checkActivePuzzleProgress() {
+      if (!activePuzzle) return;
+      if (state.gameOver && state.winner === 'w') {
+        const ns = getPuzzleStreak() + 1;
+        try { localStorage.setItem('yharez_puz_streak', String(ns)); } catch (e) {}
+        updatePuzzleBadge();
+        document.getElementById('puzzleBannerText').textContent = I18N[currentLang].puzzleSolved;
+        activePuzzle = null;
+      }
+    }
+
+    // Interactive Quick Tutorial (5 Steps)
+    const TUT_STEPS = [
+      { emoji: '🐪', ar: ['الجمل (Camel)', 'يقفز بحرف L مثل الفارس + يقدر يتحرك خطوة قطرية واحدة لنفس اللون!'], en: ['Camel', 'Jumps in an L-shape PLUS can step 1 square diagonally!'] },
+      { emoji: '⚔️', ar: ['السياف (Sayyaf)', 'يتحرك على الأقطار + انزلاق مستقيم مربعين بدون قفز (مربع أبيض ↔2، مربع أسود ↕2).'], en: ['Sayyaf', 'Slides diagonally PLUS a 2-square color-preserving straight slide (light ↔2, dark ↕2).'] },
+      { emoji: '♜', ar: ['الصّرح (Al-Sarh)', 'على المربع الأبيض عمودياً ↕، وعلى الأسود أفقياً ↔ + خطوة ملك فـ 8 اتجاهات!'], en: ['Al-Sarh', 'Slides vertically ↕ on light squares, horizontally ↔ on dark squares + 1-step King move!'] },
+      { emoji: '🛡️', ar: ['البيدق وكسر الجمود', 'قفزة للأمام ↑2 أو للخلف ↓2 مرة واحدة، وتجنب جانبي ↔، وكسر الجمود فـ نصفك الدفاعي!'], en: ['Pawn & Standoff', 'One-time ↑2 or ↓2 leap, side-step ↔, flank break, and Home-Territory Standoff!'] },
+      { emoji: '👑', ar: ['تبييت الأجنحة والترقية الملكية', 'الملك كيبيّت مرة يمين ومرة يسار، والبيدق فآخر صف كيختار بين 4 ترقيات ملكية!'], en: ['Wing Castling & Royal Promotion', 'King can Wing-Castle once right & left; Pawns choose from 4 Royal Promotions!'] }
+    ];
+    let tutIdx = 0;
+    function renderTutorialStep() {
+      const st = TUT_STEPS[tutIdx];
+      const txt = (currentLang === 'ar') ? st.ar : st.en;
+      document.getElementById('tutStepCounter').textContent = `${tutIdx + 1} / ${TUT_STEPS.length}`;
+      document.getElementById('tutEmoji').textContent = st.emoji;
+      document.getElementById('tutTitle').textContent = txt[0];
+      document.getElementById('tutBody').textContent = txt[1];
+    }
+    document.getElementById('drawerBtnTutorial').addEventListener('click', () => {
+      homeMenuDrawer.classList.add('hidden');
+      tutIdx = 0; renderTutorialStep();
+      document.getElementById('tutorialModal').classList.remove('hidden');
+    });
+    document.getElementById('btnTutPrev').addEventListener('click', () => { tutIdx = (tutIdx - 1 + TUT_STEPS.length) % TUT_STEPS.length; renderTutorialStep(); });
+    document.getElementById('btnTutNext').addEventListener('click', () => { tutIdx = (tutIdx + 1) % TUT_STEPS.length; renderTutorialStep(); });
+    document.getElementById('btnTutPractice').addEventListener('click', () => {
+      document.getElementById('tutorialModal').classList.add('hidden');
+      openGameScreen('pvp', false);
+    });
+    document.getElementById('btnCloseTutorial').addEventListener('click', () => document.getElementById('tutorialModal').classList.add('hidden'));
+
+    // Live Spectate
+    document.getElementById('drawerBtnSpectate').addEventListener('click', async () => {
+      homeMenuDrawer.classList.add('hidden');
+      const list = document.getElementById('spectateList');
+      list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">...</p>';
+      document.getElementById('spectateModal').classList.remove('hidden');
+      if (!fbReady || !fbDb) { list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${I18N[currentLang].noLiveMatches}</p>`; return; }
+      try {
+        const snap = await fbDb.ref('rooms/LIVE_MATCHES').once('value');
+        const raw = snap.val() || {};
+        const arr = Object.values(raw).filter(m => Date.now() - (m.ts || 0) < 1800000);
+        if (arr.length === 0) {
+          list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${I18N[currentLang].noLiveMatches}</p>`;
+          return;
+        }
+        list.innerHTML = arr.map(m => `
+          <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
+            <div><div class="text-xs font-extrabold text-amber-200">⚔️ ${(m.white || 'Live').replace(/</g, '&lt;')}</div><div class="text-[10px] text-slate-400">${m.tc || '5+0'}</div></div>
+            <button type="button" data-spec-code="${m.code}" class="spec-watch-btn gold-cta text-slate-950 font-black text-[10px] px-3 py-1 rounded-lg">${I18N[currentLang].watchBtn}</button>
+          </div>`).join('');
+        list.querySelectorAll('.spec-watch-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const code = b.getAttribute('data-spec-code');
+            document.getElementById('spectateModal').classList.add('hidden');
+            detachOnlineRoom();
+            openGameScreen('spectate', false);
+            onlineRoomRef = fbDb.ref('rooms/' + code);
+            onlineRoomRef.child('lastAction').on('value', (s2) => {
+              const act = s2.val();
+              if (!act || !act.seq || act.seq <= onlineLastSeq) return;
+              onlineLastSeq = act.seq;
+              if (act.move) commitMove(act.move, act.promoAction || 'AUTO', true);
+            });
+          });
+        });
+      } catch (e) { list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${I18N[currentLang].noLiveMatches}</p>`; }
+    });
+    document.getElementById('btnCloseSpectate').addEventListener('click', () => document.getElementById('spectateModal').classList.add('hidden'));
+
+    // Live Inbox Listener (Incoming Friend Requests & Match Challenges)
+    let pendingInboxMsg = null;
+    if (fbReady && fbAuth) {
+      fbAuth.onAuthStateChanged((u) => {
+        if (!u || !fbDb) return;
+        fbDb.ref('rooms/INBOX_' + u.uid).on('value', (snap) => {
+          const msg = snap.val();
+          if (!msg || !msg.fromName) return;
+          pendingInboxMsg = msg;
+          document.getElementById('liveChallengeTitle').textContent = msg.type === 'challenge' ? '⚔️ Challenge!' : '➕ Friend Request';
+          document.getElementById('liveChallengeSub').textContent = `${msg.fromName} (${msg.fromElo || 1000} ${I18N[currentLang].ratingUnit})`;
+          document.getElementById('liveChallengeBanner').classList.remove('hidden');
+        });
+      });
+    }
+    document.getElementById('btnAcceptChallenge').addEventListener('click', () => {
+      document.getElementById('liveChallengeBanner').classList.add('hidden');
+      if (pendingInboxMsg && currentUser) {
+        if (!friendsList.some(f => f.name === pendingInboxMsg.fromName)) {
+          friendsList.unshift({ id: pendingInboxMsg.fromUid || ('f' + Date.now()), name: pendingInboxMsg.fromName, elo: pendingInboxMsg.fromElo || 1000, online: true });
+          saveFriends(); renderFriendsList();
+        }
+        if (fbReady && fbDb) fbDb.ref('rooms/INBOX_' + currentUser.uid).remove().catch(() => {});
+      }
+      pendingInboxMsg = null;
+    });
+    document.getElementById('btnDeclineChallenge').addEventListener('click', () => {
+      document.getElementById('liveChallengeBanner').classList.add('hidden');
+      if (fbReady && fbDb && currentUser) fbDb.ref('rooms/INBOX_' + currentUser.uid).remove().catch(() => {});
+      pendingInboxMsg = null;
+    });
+
+    // Smooth Pointer Drag-and-Drop Support on Board Canvas (alongside tap)
+    let dragStartSq = null;
+    canvas.addEventListener('pointerdown', (e) => {
+      if (editorMode || state.gameOver || replayMode) return;
+      const rect = canvas.getBoundingClientRect();
+      const sc = Math.floor(((e.clientX - rect.left) / rect.width) * 8);
+      const sr = Math.floor(((e.clientY - rect.top) / rect.height) * 8);
+      if (sr >= 0 && sr < 8 && sc >= 0 && sc < 8) dragStartSq = screenToBoard(sr, sc);
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      if (!dragStartSq || editorMode || state.gameOver || replayMode) { dragStartSq = null; return; }
+      const rect = canvas.getBoundingClientRect();
+      const sc = Math.floor(((e.clientX - rect.left) / rect.width) * 8);
+      const sr = Math.floor(((e.clientY - rect.top) / rect.height) * 8);
+      if (sr >= 0 && sr < 8 && sc >= 0 && sc < 8) {
+        const endSq = screenToBoard(sr, sc);
+        if (endSq.r !== dragStartSq.r || endSq.c !== dragStartSq.c) {
+          if (selected && selected.r === dragStartSq.r && selected.c === dragStartSq.c) {
+            const mv = legalMovesForSelected.find(m => m.tr === endSq.r && m.tc === endSq.c);
+            if (mv) {
+              if (currentGameMode === 'spectate') { dragStartSq = null; return; }
+              if (currentGameMode === 'online' && (!onlineOpponentJoined || state.turn !== onlineMyColor)) { dragStartSq = null; return; }
+              const mp = state.board[mv.fr][mv.fc];
+              const needsPromo = mp && mp.type === 'P' && mv.kind !== 'kingSwap' && isEnemyBackRank(mp.color, mv.tr);
+              if (needsPromo || mv.kind === 'kingSwap') { dragStartSq = null; return; }
+              selected = null; legalMovesForSelected = [];
+              commitMove(mv, 'AUTO');
+            }
+          }
+        }
+      }
+      dragStartSq = null;
+    });
 
     drawHomePieceIcons();
     applyLanguage(currentLang, false);
