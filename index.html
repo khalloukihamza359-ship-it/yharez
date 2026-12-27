@@ -99,6 +99,12 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes radarPing {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    .radar-ring { animation: radarPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    .radar-ring-2 { animation: radarPing 1.8s cubic-bezier(0, 0, 0.2, 1) 0.9s infinite; }
       input, textarea { user-select: text; -webkit-user-select: text; }
   </style>
   <link rel="manifest" href="manifest.json" />
@@ -157,7 +163,7 @@
       <div class="w-full grid grid-cols-2 gap-3 mb-3.5">
         <button id="homePlayAI" class="royal-card rounded-2xl py-4 px-3 flex flex-col items-center justify-center gap-1.5 transition active:scale-[0.985]">
           <canvas id="iconHomeAI" width="84" height="66" class="w-[74px] h-[58px]"></canvas>
-          <span data-i18n="vsAI" class="text-base font-extrabold text-amber-50">ضد AI</span>
+          <span data-i18n="vsAI" class="text-base font-extrabold text-amber-50">ضد البوت</span>
         </button>
         <button id="homePlay2P" class="royal-card rounded-2xl py-4 px-3 flex flex-col items-center justify-center gap-1.5 transition active:scale-[0.985]">
           <canvas id="iconHome2P" width="120" height="66" class="w-[106px] h-[58px]"></canvas>
@@ -297,6 +303,33 @@
     </div>
   </div>
 
+  <!-- Live Auto-Matchmaking Modal ("Searching for Opponent...") -->
+  <div id="matchmakingModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-6 text-center space-y-4 shadow-2xl">
+      <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+        <span class="radar-ring absolute inset-0 rounded-full border-2 border-amber-400/60"></span>
+        <span class="radar-ring-2 absolute inset-0 rounded-full border-2 border-amber-300/40"></span>
+        <div class="relative w-14 h-14 rounded-full bg-amber-500/15 border border-amber-400/60 text-amber-300 flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19L19 5"/><path d="M14.5 5H19v4.5"/><path d="M19 19L5 5"/><path d="M9.5 5H5v4.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <h2 id="matchmakingTitle" data-i18n="mmSearchingTitle" class="text-lg font-black text-amber-300">جاري البحث عن خصم...</h2>
+        <p id="matchmakingStatus" data-i18n="mmSearchingSub" class="text-xs text-slate-300 leading-relaxed">كنقلبو ليك على لاعب متصل دابا، أو صيفط كود الغرفة لصاحبك باش يدخل مباشرة.</p>
+      </div>
+
+      <div class="inline-flex items-center gap-2 bg-slate-950/90 border border-slate-800 rounded-full px-3.5 py-1 text-xs font-mono font-bold text-amber-200/90">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="matchmakingTimer">00:00</span>
+      </div>
+
+      <button id="btnCancelMatchmaking" type="button" data-i18n="mmCancel" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition active:scale-95">إلغاء البحث</button>
+    </div>
+  </div>
+
   <!-- Online / Room Code Modal -->
   <div id="onlineModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-5 text-center space-y-3 shadow-2xl">
@@ -312,7 +345,7 @@
         <p id="roomCodeFeedback" class="hidden text-[11px] text-amber-300/90 font-bold"></p>
       </div>
       <div class="flex gap-2 pt-1">
-        <button id="onlineModalPrimary" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition">العب دابا ضد AI</button>
+        <button id="onlineModalPrimary" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition">العب دابا ضد البوت</button>
         <button id="onlineModalClose" data-i18n="close" class="px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl border border-slate-700 transition">إغلاق</button>
       </div>
     </div>
@@ -420,7 +453,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="yharez-title-gold text-base font-black tracking-wider leading-none">YHAREZ</span>
-            <span id="gameModeBadge" class="bg-slate-900/90 border border-amber-400/35 text-amber-200 text-[10px] rounded-md px-2 py-0.5 font-extrabold">ضد AI</span>
+            <span id="gameModeBadge" class="bg-slate-900/90 border border-amber-400/35 text-amber-200 text-[10px] rounded-md px-2 py-0.5 font-extrabold">ضد البوت</span>
             <span id="editorHeaderBadge" data-i18n="boardEditor" class="hidden bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] rounded-md px-2 py-0.5 font-extrabold">تعديل الرقعة</span>
           </div>
           <p data-i18n="tagline" class="text-[10px] text-amber-100/65 font-semibold truncate">استراتيجية الملوك</p>
@@ -559,7 +592,7 @@
           <button id="edTurnB" data-i18n="edBlack" class="px-2.5 py-1 rounded-lg font-extrabold bg-slate-800 text-slate-400 border border-slate-700">أسود</button>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="btnStartEditorAI" data-i18n="edPlayAI" class="gold-cta text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg transition active:scale-95">▶ ضد AI</button>
+          <button id="btnStartEditorAI" data-i18n="edPlayAI" class="gold-cta text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg transition active:scale-95">▶ ضد البوت</button>
           <button id="btnStartFromEditor" data-i18n="edPlay2P" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg transition active:scale-95">▶ لاعبين (2P)</button>
         </div>
       </div>
@@ -2163,9 +2196,16 @@
         gameOverModal.classList.remove('hidden');
         gameOverIcon.textContent = state.winner === 'draw' ? '🤝' : '🏆';
         gameOverTitle.textContent = state.winner === 'draw' ? (t ? t.drawTitle : 'تعادل!') : (t ? t.checkmateTitle : 'كش مات!');
-        gameOverSub.textContent = state.winner === 'draw'
+        const baseSub = state.winner === 'draw'
           ? (t ? t.drawSub : 'لا توجد حركات قانونية')
           : (t ? t.winSub(winName) : `${winName} فاز بالمباراة`);
+        if (typeof state.lastGerDelta === 'number' && currentUser) {
+          const sign = state.lastGerDelta > 0 ? '+' : '';
+          const unit = t ? t.ratingUnit : 'جير';
+          gameOverSub.textContent = `${baseSub} • ${sign}${state.lastGerDelta} ${unit} (${currentUser.elo})`;
+        } else {
+          gameOverSub.textContent = baseSub;
+        }
       } else {
         gameOverModal.classList.add('hidden');
         const turnLbl = isWhite ? (t ? t.whiteTurn : 'دور الأبيض') : (t ? t.blackTurn : 'دور الأسود');
@@ -2543,10 +2583,17 @@
       drawBoard();
     }
 
-    document.getElementById('btnRestart').addEventListener('click', resetGame);
-    document.getElementById('btnPlayAgain').addEventListener('click', resetGame);
+    document.getElementById('btnRestart').addEventListener('click', () => {
+      if (currentGameMode === 'online') return;
+      resetGame();
+    });
+    document.getElementById('btnPlayAgain').addEventListener('click', () => {
+      if (currentGameMode === 'online') { openHomeScreen(); return; }
+      resetGame();
+    });
 
     document.getElementById('btnUndo').addEventListener('click', () => {
+      if (currentGameMode === 'online') return;
       clearTimeout(aiTimeout);
       if (historyStack.length === 0) return;
       if (currentGameMode === 'ai' && state.turn === 'w' && historyStack.length >= 2) {
@@ -2644,6 +2691,8 @@
     let fbApp = null, fbAuth = null, fbDb = null, fbReady = false;
     let onlineRoomCode = null, onlineMyColor = null, onlineOpponentJoined = false;
     let onlineRoomRef = null, onlineLastSeq = 0;
+    let onlineOpponentName = '', onlineOpponentElo = 1000;
+    let isSearchingMatch = false, mmTimerInterval = null, mmSeconds = 0, mmQueueOwned = false;
 
     try {
       if (typeof firebase !== 'undefined') {
@@ -2682,7 +2731,35 @@
       } catch (e) {}
     }
 
+    function stopMatchmakingTimer() {
+      if (mmTimerInterval) { clearInterval(mmTimerInterval); mmTimerInterval = null; }
+      mmSeconds = 0;
+    }
+
+    function clearOwnedQueue() {
+      if (!mmQueueOwned || !fbReady || !fbDb) return;
+      mmQueueOwned = false;
+      const myUid = currentUser ? currentUser.uid : null;
+      try {
+        const qRef = fbDb.ref('rooms/MATCHMAKING_QUEUE');
+        qRef.onDisconnect().cancel();
+        qRef.once('value').then((snap) => {
+          const val = snap.val();
+          if (val && val.hostUid === myUid) qRef.remove().catch(() => {});
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function closeMatchmakingModal() {
+      isSearchingMatch = false;
+      stopMatchmakingTimer();
+      const mm = document.getElementById('matchmakingModal');
+      if (mm) mm.classList.add('hidden');
+    }
+
     function detachOnlineRoom() {
+      clearOwnedQueue();
+      closeMatchmakingModal();
       if (onlineRoomRef) {
         try { onlineRoomRef.off(); } catch (e) {}
         onlineRoomRef = null;
@@ -2690,6 +2767,8 @@
       onlineRoomCode = null;
       onlineMyColor = null;
       onlineOpponentJoined = false;
+      onlineOpponentName = '';
+      onlineOpponentElo = 1000;
       onlineLastSeq = 0;
     }
 
@@ -2709,9 +2788,33 @@
       onlineRoomRef = fbDb.ref('rooms/' + code);
 
       onlineRoomRef.child('players/b').on('value', (snap) => {
+        const wasJoined = onlineOpponentJoined;
         onlineOpponentJoined = snap.exists();
+        if (snap.exists()) {
+          const bData = snap.val();
+          if (myColor === 'w' && bData) {
+            if (bData.name) onlineOpponentName = bData.name;
+            if (typeof bData.elo === 'number') onlineOpponentElo = bData.elo;
+          }
+          if (isSearchingMatch && myColor === 'w') {
+            clearOwnedQueue();
+            const t = I18N[currentLang];
+            const titleEl = document.getElementById('matchmakingTitle');
+            const statusEl = document.getElementById('matchmakingStatus');
+            if (titleEl) titleEl.textContent = t.mmFoundTitle;
+            if (statusEl) statusEl.textContent = t.mmFoundSub(onlineOpponentName || t.blackName);
+            stopMatchmakingTimer();
+            isSearchingMatch = false;
+            setTimeout(() => {
+              closeMatchmakingModal();
+              flipped = false;
+              openGameScreen('online', false);
+            }, 650);
+            return;
+          }
+        }
         updateModeBadge();
-        updateUI();
+        if (wasJoined !== onlineOpponentJoined) updateUI();
       });
 
       onlineRoomRef.child('lastAction').on('value', (snap) => {
@@ -2747,19 +2850,41 @@
       } catch (e) {}
     }
 
+    // Yharez Mathematical Ger Rating Formula:
+    // P_A = 1 / (1 + 10^((G_B - G_A) / 400))
+    // K = 40 (n < 15), 16 (G_A >= 2000), 24 (standard)
+    // G_new = max(100, G_A + round(K * (S - P_A)))
+    function computeGerUpdate(myGer, oppGer, score, totalGames) {
+      const gA = (typeof myGer === 'number' && !isNaN(myGer)) ? myGer : 1000;
+      const gB = (typeof oppGer === 'number' && !isNaN(oppGer)) ? oppGer : 1000;
+      const expected = 1 / (1 + Math.pow(10, (gB - gA) / 400));
+      const K = (totalGames < 15) ? 40 : (gA >= 2000 ? 16 : 24);
+      const rawDelta = Math.round(K * (score - expected));
+      const newGer = Math.max(100, gA + rawDelta);
+      return { newGer, delta: newGer - gA };
+    }
+
     function recordLocalMatchStats(winner) {
       if (!currentUser || editorMode || (currentGameMode !== 'ai' && currentGameMode !== 'online')) return;
       if (state.statsRecorded) return;
       state.statsRecorded = true;
-      if (winner === 'w') {
+      const mySide = (currentGameMode === 'online' && onlineMyColor) ? onlineMyColor : 'w';
+      const totalGames = (currentUser.wins || 0) + (currentUser.losses || 0) + (currentUser.draws || 0);
+      const oppGer = (currentGameMode === 'online') ? (onlineOpponentElo || 1000) : 1050;
+      let score = 0.5;
+      if (winner === mySide) {
+        score = 1;
         currentUser.wins = (currentUser.wins || 0) + 1;
-        currentUser.elo = (currentUser.elo || 1000) + 12;
-      } else if (winner === 'b') {
+      } else if (winner === 'w' || winner === 'b') {
+        score = 0;
         currentUser.losses = (currentUser.losses || 0) + 1;
-        currentUser.elo = Math.max(100, (currentUser.elo || 1000) - 8);
       } else if (winner === 'draw') {
+        score = 0.5;
         currentUser.draws = (currentUser.draws || 0) + 1;
       }
+      const res = computeGerUpdate(currentUser.elo || 1000, oppGer, score, totalGames);
+      currentUser.elo = res.newGer;
+      state.lastGerDelta = res.delta;
       saveUserProfile();
       syncUserToFirebase();
       renderProfileUI();
@@ -2778,13 +2903,26 @@
     function updateModeBadge() {
       const t = (typeof I18N !== 'undefined' && I18N[currentLang]) ? I18N[currentLang] : null;
       if (!gameModeBadge) return;
-      if (currentGameMode === 'online') {
+      const isOnline = (currentGameMode === 'online');
+      const btnU = document.getElementById('btnUndo');
+      const btnR = document.getElementById('btnRestart');
+      if (btnU) {
+        btnU.disabled = isOnline;
+        btnU.classList.toggle('opacity-40', isOnline);
+        btnU.classList.toggle('pointer-events-none', isOnline);
+      }
+      if (btnR) {
+        btnR.disabled = isOnline;
+        btnR.classList.toggle('opacity-40', isOnline);
+        btnR.classList.toggle('pointer-events-none', isOnline);
+      }
+      if (isOnline) {
         gameModeBadge.textContent = onlineRoomCode
           ? (onlineOpponentJoined ? `${onlineRoomCode} • Live` : `${onlineRoomCode} • ...`)
           : (t ? t.playOnline : 'أونلاين');
       } else {
         gameModeBadge.textContent = currentGameMode === 'ai'
-          ? (t ? t.vsAI : 'ضد AI')
+          ? (t ? t.vsAI : 'ضد البوت')
           : (t ? t.twoPlayers : 'لاعبين (2P)');
       }
     }
@@ -2974,30 +3112,109 @@
       renderFriendsList();
     });
 
-    // Signed-in Real Firebase Online / Room Code Handlers
-    homePlayOnlineBtn.addEventListener('click', async () => {
+    // Signed-in Real Firebase Auto-Matchmaking + Room Code Handlers
+    async function startAutoMatchmaking() {
       if (!currentUser) { openProfileModal(); return; }
+      const t = I18N[currentLang];
       if (!fbReady || !fbDb) {
-        showOnlineInfo('أونلاين غير متصل', 'تعذر الاتصال بـ Firebase — تأكد من الإنترنت.', false);
+        showOnlineInfo(t.mmOfflineTitle, t.mmOfflineDesc, false);
+        onlineModalPrimary.textContent = t.playLocalNow;
         return;
       }
-      const code = generateRoomCode();
+      detachOnlineRoom();
+      isSearchingMatch = true;
+
+      const mmModal = document.getElementById('matchmakingModal');
+      const mmTitle = document.getElementById('matchmakingTitle');
+      const mmStatus = document.getElementById('matchmakingStatus');
+      const mmTimer = document.getElementById('matchmakingTimer');
+
+      if (mmTitle) mmTitle.textContent = t.mmSearchingTitle;
+      if (mmStatus) mmStatus.textContent = t.mmSearchingSub;
+      if (mmTimer) mmTimer.textContent = '00:00';
+      if (mmModal) mmModal.classList.remove('hidden');
+
+      stopMatchmakingTimer();
+      mmSeconds = 0;
+      mmTimerInterval = setInterval(() => {
+        mmSeconds++;
+        const m = String(Math.floor(mmSeconds / 60)).padStart(2, '0');
+        const s = String(mmSeconds % 60).padStart(2, '0');
+        if (mmTimer) mmTimer.textContent = `${m}:${s}`;
+      }, 1000);
+
+      const myUid = currentUser.uid || ('u_' + Date.now());
+      const myName = currentUser.name || 'Player';
+      const myElo = currentUser.elo || 1000;
+      const queueRef = fbDb.ref('rooms/MATCHMAKING_QUEUE');
+
       try {
+        // Step 1: Check if another live player is already waiting in the queue (< 90s fresh)
+        const qSnap = await queueRef.once('value');
+        const q = qSnap.val();
+        const isFresh = q && q.code && q.hostUid && q.hostUid !== myUid && (Date.now() - (q.ts || 0) < 90000);
+
+        if (isFresh) {
+          const roomSnap = await fbDb.ref('rooms/' + q.code).once('value');
+          const roomData = roomSnap.val();
+          if (roomData && roomData.players && roomData.players.w && !roomData.players.b) {
+            await queueRef.remove().catch(() => {});
+            await fbDb.ref('rooms/' + q.code + '/players/b').set({
+              uid: myUid, name: myName, elo: myElo
+            });
+            if (!isSearchingMatch) return;
+            onlineOpponentName = q.hostName || roomData.players.w.name || t.whiteName;
+            onlineOpponentElo = (typeof q.hostElo === 'number') ? q.hostElo : ((roomData.players.w && typeof roomData.players.w.elo === 'number') ? roomData.players.w.elo : 1000);
+            if (mmTitle) mmTitle.textContent = t.mmFoundTitle;
+            if (mmStatus) mmStatus.textContent = t.mmFoundSub(onlineOpponentName);
+            stopMatchmakingTimer();
+            isSearchingMatch = false;
+            attachRoomListener(q.code, 'b');
+            onlineOpponentJoined = true;
+            setTimeout(() => {
+              closeMatchmakingModal();
+              flipped = true;
+              openGameScreen('online', false);
+            }, 650);
+            return;
+          }
+        }
+
+        // Step 2: No waiting opponent yet — create room & register in live queue
+        const code = generateRoomCode();
         await fbDb.ref('rooms/' + code).set({
           createdAt: firebase.database.ServerValue.TIMESTAMP,
-          players: {
-            w: { uid: currentUser.uid || 'host', name: currentUser.name || 'Player', elo: currentUser.elo || 1000 }
-          },
+          players: { w: { uid: myUid, name: myName, elo: myElo } },
           lastAction: null
         });
+        if (!isSearchingMatch) return;
+
+        await queueRef.set({
+          code,
+          hostUid: myUid,
+          hostName: myName,
+          hostElo: myElo,
+          ts: Date.now()
+        });
+        queueRef.onDisconnect().remove();
+        mmQueueOwned = true;
+
         attachRoomListener(code, 'w');
         onlineOpponentJoined = false;
-        flipped = false;
-        openGameScreen('online', false);
       } catch (e) {
-        showOnlineInfo('خطأ فـ إنشاء الغرفة', 'تأكد من تفعيل Realtime Database Rules فـ Firebase.', false);
+        detachOnlineRoom();
+        showOnlineInfo(t.mmErrorTitle, t.mmErrorDesc, false);
+        onlineModalPrimary.textContent = t.playLocalNow;
       }
+    }
+
+    homePlayOnlineBtn.addEventListener('click', startAutoMatchmaking);
+
+    document.getElementById('btnCancelMatchmaking').addEventListener('click', () => {
+      detachOnlineRoom();
     });
+
+
 
     document.getElementById('homeJoinRoom').addEventListener('click', () => {
       if (!currentUser) { openProfileModal(); return; }
@@ -3033,6 +3250,9 @@
             name: currentUser.name || 'Player',
             elo: currentUser.elo || 1000
           });
+          const rVal = snap.val();
+          onlineOpponentElo = (rVal && rVal.players && rVal.players.w && typeof rVal.players.w.elo === 'number') ? rVal.players.w.elo : 1000;
+          onlineOpponentName = (rVal && rVal.players && rVal.players.w && rVal.players.w.name) ? rVal.players.w.name : '';
           onlineModal.classList.add('hidden');
           attachRoomListener(code, 'b');
           onlineOpponentJoined = true;
@@ -3199,7 +3419,7 @@
         tagline: 'استراتيجية الملوك', ratingUnit: 'جير',
         langLabel: 'اللغة',
         playOnline: 'العب أونلاين',
-        vsAI: 'ضد AI',
+        vsAI: 'ضد البوت',
         twoPlayers: 'لاعبين (2P)',
         joinRoom: 'دخول غرفة بكود',
         boardEditor: 'تعديل الرقعة',
@@ -3218,12 +3438,24 @@
         signInPill: 'تسجيل الدخول بـ Google أو الإيميل',
         footerTag: '© 2026 Yharez — استراتيجية الملوك • جميع الحقوق محفوظة', drawerCopyright: '© 2026 Yharez • جميع الحقوق محفوظة',
         close: 'إغلاق',
-        playLocalNow: 'العب دابا ضد AI',
+        playLocalNow: 'العب دابا ضد البوت',
         enterRoomBtn: 'دخول للغرفة',
-        onlineTitle: 'اللعب أونلاين (Firebase Ready)',
-        onlineDesc: 'الواجهة جاهزة — غير نربطو مشروع Firebase المجاني (Realtime Database + Google Auth)، غتقدر تلعب ماتش سريع بتصنيف جير أو تصاوب غرفة خاصة.',
+        onlineTitle: 'اللعب أونلاين',
+        onlineDesc: 'ابحث عن خصم متصل الآن أو شارك كود الغرفة مع صاحبك.',
         roomTitle: 'دخول غرفة بكود',
-        roomDesc: 'دخل كود الغرفة لي صيفط ليك صاحبك (غيشتغل الربط المباشر غير نفعّلو Firebase Realtime Database).',
+        roomDesc: 'دخل كود الغرفة لي صيفط ليك صاحبك باش تدخل معاه مباشرة فالماتش.',
+        mmSearchingTitle: 'جاري البحث عن خصم...',
+        mmSearchingSub: 'كنقلبو ليك على خصم متصل دابا باش تبدا المباراة فوراً...',
+        mmFoundTitle: 'تم إيجاد خصم!',
+        mmFoundSub: (n) => `غتبدا المباراة الآن ضد ${n}...`,
+        mmRoomCodeLabel: 'كود الغرفة المباشر',
+        mmCopyCode: 'نسخ',
+        mmCopied: 'تم النسخ ✓',
+        mmCancel: 'إلغاء البحث',
+        mmOfflineTitle: 'أونلاين غير متصل',
+        mmOfflineDesc: 'تعذر الاتصال بالسيرفر — تأكد من الإنترنت وجرّب من جديد.',
+        mmErrorTitle: 'تعذر بدء البحث',
+        mmErrorDesc: 'وقع مشكل مؤقت فالاتصال — عاود جرّب بعد لحظة.',
         roomPlaceholder: 'مثلاً: YH-4821',
         roomNeedCode: 'كتب كود الغرفة أولاً (مثلاً YH-4821).',
         roomReadyMsg: (code) => `الكود ${code} جاهز — فعل Firebase فـ الخطوة الجاية باش يتصل بالغرفة مباشرة.`,
@@ -3239,7 +3471,7 @@
         signOut: 'تسجيل الخروج',
         backHome: 'رجوع للواجهة',
         dockUndo: 'تراجع', dockFlip: 'قلب', dockRestart: 'إعادة',
-        edWhite: 'أبيض', edBlack: 'أسود', edErase: 'مسح', edClear: 'مسح الكل', edReset: 'ترتيب البداية', edTurnLabel: 'الدور:', edPlayAI: '▶ ضد AI', edPlay2P: '▶ لاعبين (2P)',
+        edWhite: 'أبيض', edBlack: 'أسود', edErase: 'مسح', edClear: 'مسح الكل', edReset: 'ترتيب البداية', edTurnLabel: 'الدور:', edPlayAI: '▶ ضد البوت', edPlay2P: '▶ لاعبين (2P)',
         edErrKings: 'خاص يكون ملك أبيض وملك أسود فوق الرقعة باش تبدا اللعب!',
         edErrCheck: 'وضعية غير قانونية: ملك الخصم راه أصلاً فكش! بدّل الدور ولا حرّك القطعة.',
         legendTitle: 'دليل الألوان على الرقعة',
@@ -3269,7 +3501,7 @@
         tagline: 'Strategy of Kings', ratingUnit: 'Ger',
         langLabel: 'Language',
         playOnline: 'Play Online',
-        vsAI: 'vs AI',
+        vsAI: 'vs Bot',
         twoPlayers: '2 Players (2P)',
         joinRoom: 'Join Room Code',
         boardEditor: 'Board Editor',
@@ -3288,12 +3520,24 @@
         signInPill: 'Sign in with Google or Email',
         footerTag: '© 2026 Yharez — Strategy of Kings • All Rights Reserved', drawerCopyright: '© 2026 Yharez • All Rights Reserved',
         close: 'Close',
-        playLocalNow: 'Play vs AI Now',
+        playLocalNow: 'Play vs Bot Now',
         enterRoomBtn: 'Join Room',
-        onlineTitle: 'Play Online (Firebase Ready)',
-        onlineDesc: 'The lobby is ready — once connected to a free Firebase project (Realtime Database + Google Auth), you can play ranked Ger matches or private rooms.',
+        onlineTitle: 'Play Online',
+        onlineDesc: 'Match with an online player now or share your room code with a friend.',
         roomTitle: 'Join Room by Code',
-        roomDesc: 'Enter the room code shared by your friend (live connection activates once Firebase Realtime Database is linked).',
+        roomDesc: 'Enter the room code shared by your friend to jump straight into the match.',
+        mmSearchingTitle: 'Searching for Opponent...',
+        mmSearchingSub: 'Looking for an online opponent right now to start your match...',
+        mmFoundTitle: 'Opponent Found!',
+        mmFoundSub: (n) => `Starting match against ${n}...`,
+        mmRoomCodeLabel: 'Live Room Code',
+        mmCopyCode: 'Copy',
+        mmCopied: 'Copied ✓',
+        mmCancel: 'Cancel Search',
+        mmOfflineTitle: 'Offline',
+        mmOfflineDesc: 'Could not reach the match server — check your internet connection.',
+        mmErrorTitle: 'Connection Error',
+        mmErrorDesc: 'Temporary matchmaking error — please try again in a moment.',
         roomPlaceholder: 'e.g. YH-4821',
         roomNeedCode: 'Please enter a room code first (e.g. YH-4821).',
         roomReadyMsg: (code) => `Room ${code} is ready — enable Firebase in the next step to connect live.`,
@@ -3309,7 +3553,7 @@
         signOut: 'Sign Out',
         backHome: 'Back to Lobby',
         dockUndo: 'Undo', dockFlip: 'Flip', dockRestart: 'Restart',
-        edWhite: 'White', edBlack: 'Black', edErase: 'Erase', edClear: 'Clear', edReset: 'Reset', edTurnLabel: 'Turn:', edPlayAI: '▶ vs AI', edPlay2P: '▶ 2 Players',
+        edWhite: 'White', edBlack: 'Black', edErase: 'Erase', edClear: 'Clear', edReset: 'Reset', edTurnLabel: 'Turn:', edPlayAI: '▶ vs Bot', edPlay2P: '▶ 2 Players',
         edErrKings: 'Both White and Black Kings are required on the board!',
         edErrCheck: 'Illegal position: opponent King is already in check! Switch turn or move the piece.',
         legendTitle: 'Board Color Guide',
@@ -3339,7 +3583,7 @@
         tagline: 'Stratégie des Rois', ratingUnit: 'Ger',
         langLabel: 'Langue',
         playOnline: 'Jouer en ligne',
-        vsAI: 'Contre IA',
+        vsAI: 'Contre Bot',
         twoPlayers: '2 Joueurs (2P)',
         joinRoom: 'Rejoindre une salle',
         boardEditor: 'Éditeur de plateau',
@@ -3358,12 +3602,24 @@
         signInPill: 'Connexion avec Google ou E-mail',
         footerTag: '© 2026 Yharez — Stratégie des Rois • Tous droits réservés', drawerCopyright: '© 2026 Yharez • Tous droits réservés',
         close: 'Fermer',
-        playLocalNow: 'Jouer contre IA',
+        playLocalNow: 'Jouer contre Bot',
         enterRoomBtn: 'Rejoindre',
-        onlineTitle: 'Jeu en ligne (Prêt pour Firebase)',
-        onlineDesc: 'Le lobby est prêt — dès la connexion à un projet Firebase gratuit (Realtime Database + Google Auth), vous pourrez jouer en Ger ou en salle privée.',
+        onlineTitle: 'Jeu en ligne',
+        onlineDesc: 'Trouvez un adversaire en ligne ou partagez votre code de salle avec un ami.',
         roomTitle: 'Rejoindre par code',
-        roomDesc: 'Saisissez le code partagé par votre ami (la connexion en direct s’activera avec Firebase Realtime Database).',
+        roomDesc: 'Saisissez le code partagé par votre ami pour rejoindre la partie en direct.',
+        mmSearchingTitle: 'Recherche d’un adversaire...',
+        mmSearchingSub: 'Recherche d’un adversaire en ligne pour lancer la partie...',
+        mmFoundTitle: 'Adversaire trouvé !',
+        mmFoundSub: (n) => `Début de la partie contre ${n}...`,
+        mmRoomCodeLabel: 'Code de salle en direct',
+        mmCopyCode: 'Copier',
+        mmCopied: 'Copié ✓',
+        mmCancel: 'Annuler la recherche',
+        mmOfflineTitle: 'Hors ligne',
+        mmOfflineDesc: 'Impossible de joindre le serveur — vérifiez votre connexion Internet.',
+        mmErrorTitle: 'Erreur de connexion',
+        mmErrorDesc: 'Erreur temporaire de recherche — réessayez dans un instant.',
         roomPlaceholder: 'ex. YH-4821',
         roomNeedCode: 'Saisissez d’abord un code de salle (ex. YH-4821).',
         roomReadyMsg: (code) => `Code ${code} prêt — activez Firebase à l’étape suivante pour vous connecter en direct.`,
@@ -3379,7 +3635,7 @@
         signOut: 'Déconnexion',
         backHome: 'Retour au menu',
         dockUndo: 'Annuler', dockFlip: 'Inverser', dockRestart: 'Rejouer',
-        edWhite: 'Blanc', edBlack: 'Noir', edErase: 'Effacer', edClear: 'Vider', edReset: 'Initial', edTurnLabel: 'Tour :', edPlayAI: '▶ Contre IA', edPlay2P: '▶ 2 Joueurs',
+        edWhite: 'Blanc', edBlack: 'Noir', edErase: 'Effacer', edClear: 'Vider', edReset: 'Initial', edTurnLabel: 'Tour :', edPlayAI: '▶ Contre Bot', edPlay2P: '▶ 2 Joueurs',
         edErrKings: 'Les deux Rois (Blanc et Noir) doivent être sur le plateau !',
         edErrCheck: 'Position illégale : le Roi adverse est déjà en échec ! Changez le tour ou déplacez la pièce.',
         legendTitle: 'Code couleur du plateau',
@@ -3409,7 +3665,7 @@
         tagline: 'Estrategia de Reyes', ratingUnit: 'Ger',
         langLabel: 'Idioma',
         playOnline: 'Jugar en línea',
-        vsAI: 'Contra IA',
+        vsAI: 'Contra Bot',
         twoPlayers: '2 Jugadores (2P)',
         joinRoom: 'Unirse con código',
         boardEditor: 'Editor de tablero',
@@ -3428,12 +3684,24 @@
         signInPill: 'Iniciar sesión con Google o Correo',
         footerTag: '© 2026 Yharez — Estrategia de Reyes • Todos los derechos reservados', drawerCopyright: '© 2026 Yharez • Todos los derechos reservados',
         close: 'Cerrar',
-        playLocalNow: 'Jugar contra IA',
+        playLocalNow: 'Jugar contra Bot',
         enterRoomBtn: 'Entrar',
-        onlineTitle: 'Juego en línea (Listo para Firebase)',
-        onlineDesc: 'El lobby está listo — al conectar tu proyecto gratuito de Firebase (Realtime Database + Google Auth), podrás jugar partidas Ger o salas privadas.',
+        onlineTitle: 'Juego en línea',
+        onlineDesc: 'Busca un rival en línea ahora o comparte tu código de sala con un amigo.',
         roomTitle: 'Unirse por código',
-        roomDesc: 'Introduce el código compartido por tu amigo (la conexión en vivo se activará con Firebase Realtime Database).',
+        roomDesc: 'Introduce el código compartido por tu amigo para entrar directo a la partida.',
+        mmSearchingTitle: 'Buscando rival...',
+        mmSearchingSub: 'Buscando un rival en línea para iniciar la partida...',
+        mmFoundTitle: '¡Rival encontrado!',
+        mmFoundSub: (n) => `Iniciando partida contra ${n}...`,
+        mmRoomCodeLabel: 'Código de sala en vivo',
+        mmCopyCode: 'Copiar',
+        mmCopied: 'Copiado ✓',
+        mmCancel: 'Cancelar búsqueda',
+        mmOfflineTitle: 'Sin conexión',
+        mmOfflineDesc: 'No se pudo conectar al servidor — comprueba tu conexión a Internet.',
+        mmErrorTitle: 'Error de conexión',
+        mmErrorDesc: 'Error temporal al buscar partida — inténtalo de nuevo en un momento.',
         roomPlaceholder: 'ej. YH-4821',
         roomNeedCode: 'Introduce primero un código de sala (ej. YH-4821).',
         roomReadyMsg: (code) => `Código ${code} listo — activa Firebase en el siguiente paso para conectar en vivo.`,
@@ -3449,7 +3717,7 @@
         signOut: 'Cerrar sesión',
         backHome: 'Volver al inicio',
         dockUndo: 'Deshacer', dockFlip: 'Girar', dockRestart: 'Reiniciar',
-        edWhite: 'Blancas', edBlack: 'Negras', edErase: 'Borrar', edClear: 'Limpiar', edReset: 'Inicial', edTurnLabel: 'Turno:', edPlayAI: '▶ Contra IA', edPlay2P: '▶ 2 Jugadores',
+        edWhite: 'Blancas', edBlack: 'Negras', edErase: 'Borrar', edClear: 'Limpiar', edReset: 'Inicial', edTurnLabel: 'Turno:', edPlayAI: '▶ Contra Bot', edPlay2P: '▶ 2 Jugadores',
         edErrKings: '¡Se requieren ambos Reyes (Blanco y Negro) en el tablero!',
         edErrCheck: 'Posición ilegal: ¡el Rey rival ya está en jaque! Cambia el turno o mueve la pieza.',
         legendTitle: 'Guía de colores del tablero',
