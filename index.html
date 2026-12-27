@@ -110,13 +110,6 @@
     }
       input, textarea { user-select: text; -webkit-user-select: text; }
   </style>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#070b16" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Yharez" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
 </head>
 <body class="min-h-screen flex flex-col items-center select-none bg-[#090e1c]">
 
@@ -341,7 +334,7 @@
 
       <!-- Add Friend Input -->
       <div class="flex gap-1.5">
-        <input id="addFriendInput" type="text" maxlength="18" placeholder="اسم الصديق..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-slate-100 focus:outline-none" />
+        <input id="addFriendInput" type="text" maxlength="14" placeholder="اسم الصديق..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-slate-100 focus:outline-none" />
         <button id="btnAddFriend" data-i18n="addFriendBtn" class="gold-cta text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl transition shrink-0">إضافة</button>
       </div>
 
@@ -432,7 +425,7 @@
       <div class="royal-card rounded-2xl p-4 space-y-3.5 text-start">
         <div class="space-y-1.5">
           <label for="onbUsernameInput" data-i18n="usernameLabel" class="block text-[11px] font-bold text-amber-200/85">الاسم المستعار</label>
-          <input id="onbUsernameInput" type="text" maxlength="20" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="w-full bg-slate-950 border border-amber-400/35 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-100 focus:outline-none focus:border-amber-300" />
+          <input id="onbUsernameInput" type="text" maxlength="14" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="w-full bg-slate-950 border border-amber-400/35 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-100 focus:outline-none focus:border-amber-300" />
           <p id="onbErrorMsg" class="hidden text-[11px] font-bold text-rose-400"></p>
         </div>
 
@@ -483,7 +476,7 @@
         </div>
 
         <div class="space-y-2.5 text-start">
-          <input id="authNameInput" type="text" maxlength="18" placeholder="اسم اللاعب" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-100 focus:outline-none focus:border-amber-400" />
+          <input id="authNameInput" type="text" maxlength="14" placeholder="اسم اللاعب" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-100 focus:outline-none focus:border-amber-400" />
           <input id="authEmailInput" type="email" placeholder="البريد الإلكتروني" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400" />
           <input id="authPassInput" type="password" placeholder="كلمة السر (6 أحرف على الأقل)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400" />
           <p id="authErrorMsg" class="hidden text-[11px] font-bold text-rose-400 text-center bg-rose-500/10 border border-rose-400/30 rounded-xl py-2 px-3"></p>
@@ -508,15 +501,12 @@
         </button>
       </div>
 
-      <!-- Hero Avatar + Username + Rank Pill -->
+      <!-- Hero Avatar + Username + Rank Pill (Pure Display — Editing is in Dedicated Screen) -->
       <div class="flex flex-col items-center text-center pt-1 space-y-2.5">
-        <button id="btnUploadAvatar" type="button" class="relative w-24 h-24 rounded-full bg-slate-900 border-2 border-amber-400/75 overflow-hidden flex items-center justify-center shadow-2xl transition active:scale-95">
+        <div class="relative w-24 h-24 rounded-full bg-slate-900 border-2 border-amber-400/75 overflow-hidden flex items-center justify-center shadow-2xl">
           <img id="profileAvatarImg" alt="" class="hidden w-full h-full object-cover" />
           <svg id="profileAvatarSvg" class="w-10 h-10 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-          <span class="absolute bottom-1 end-1 w-7 h-7 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-md">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-          </span>
-        </button>
+        </div>
         <div>
           <div id="profileDisplayName" class="text-xl font-black text-slate-50 tracking-tight">لاعب Yharez</div>
           <div id="profileDisplayEmail" class="hidden"></div>
@@ -525,16 +515,7 @@
             <span id="profileRankTitle">جندي</span>
           </div>
         </div>
-      </div>
-
-      <!-- Collapsible Username Editor (Opens ONLY when pencil icon is tapped!) -->
-      <div id="editProfilePanel" class="hidden royal-card rounded-2xl p-3.5 space-y-2">
-        <label for="editUsernameInput" data-i18n="usernameLabel" class="block text-[11px] font-bold text-slate-300">تعديل الاسم المستعار</label>
-        <div class="flex gap-2">
-          <input id="editUsernameInput" type="text" maxlength="20" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="flex-1 min-w-0 bg-slate-950 border border-amber-400/35 rounded-xl px-3 py-2 text-xs font-bold text-slate-100 focus:outline-none focus:border-amber-300" />
-          <button id="btnSaveUsername" type="button" data-i18n="saveBtn" class="gold-cta text-slate-950 font-black text-xs px-4 py-2 rounded-xl transition active:scale-95 shrink-0">حفظ</button>
-        </div>
-        <p id="usernameSaveMsg" class="hidden text-[11px] font-bold text-emerald-300"></p>
+        <p id="profileSavedToast" class="hidden text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 rounded-full px-3.5 py-1"></p>
       </div>
 
       <!-- Ger Rating Hero Card + Rank Progress Bar -->
@@ -546,7 +527,6 @@
           </div>
           <div class="text-end">
             <div id="profileWinRate" class="text-xs font-black text-emerald-300">0%</div>
-            <div id="profileNextRankText" class="text-[10px] text-slate-400 font-bold mt-0.5"></div>
           </div>
         </div>
         <div class="w-full h-2 rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
@@ -590,7 +570,43 @@
         <button id="btnProfileSignOut" data-i18n="signOut" class="w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 font-extrabold text-xs py-3 rounded-2xl transition">تسجيل الخروج</button>
       </div>
     </div>
+
+    <!-- Dedicated Full-Screen Edit Profile Page -->
+    <div id="profileEditView" class="hidden min-h-screen w-full max-w-md mx-auto px-4 pt-4 pb-10 flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <button id="btnEditProfileBack" type="button" class="royal-pill h-10 px-3 rounded-xl text-amber-200 flex items-center gap-2 text-xs font-extrabold transition active:scale-95">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span data-i18n="backHome">رجوع</span>
+        </button>
+        <h2 data-i18n="editProfileTitle" class="text-sm font-black tracking-wide text-amber-300">تعديل البروفايل</h2>
+        <div class="w-10"></div>
+      </div>
+
+      <div class="flex flex-col items-center text-center pt-4 space-y-3">
+        <button id="btnUploadAvatar" type="button" class="relative w-28 h-28 rounded-full bg-slate-900 border-2 border-amber-400/80 overflow-hidden flex items-center justify-center shadow-2xl transition active:scale-95">
+          <img id="editAvatarImg" alt="" class="hidden w-full h-full object-cover" />
+          <svg id="editAvatarSvg" class="w-12 h-12 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span class="absolute bottom-1 end-1 w-8 h-8 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-lg">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </span>
+        </button>
+        <button id="btnChangePhotoBtn" type="button" data-i18n="changePhotoBtn" class="royal-pill px-4 py-2 rounded-xl text-xs font-extrabold text-amber-200 transition active:scale-95">تغيير الصورة</button>
+      </div>
+
+      <div class="royal-card rounded-2xl p-4 space-y-3">
+        <label for="editUsernameInput" data-i18n="usernameLabel" class="block text-xs font-extrabold text-slate-200">الاسم المستعار</label>
+        <input id="editUsernameInput" type="text" maxlength="14" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="w-full bg-slate-950 border border-amber-400/40 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-100 focus:outline-none focus:border-amber-300" />
+        <p id="usernameSaveMsg" class="hidden text-xs font-bold text-rose-400"></p>
+      </div>
+
+      <div class="mt-auto pt-2 space-y-2.5">
+        <button id="btnSaveUsername" type="button" data-i18n="saveChangesBtn" class="w-full gold-cta text-slate-950 font-black text-sm py-3.5 rounded-2xl shadow-lg transition active:scale-95">حفظ التغييرات</button>
+      </div>
+    </div>
   </div>
+
+  <!-- Android Back-to-Exit Toast -->
+  <div id="exitToast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] bg-slate-900/95 border border-amber-400/40 text-slate-100 text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap pointer-events-none"></div>
 
   <!-- Live Incoming Challenge / Friend Request Toast -->
   <div id="liveChallengeBanner" class="hidden fixed top-3 inset-x-3 z-[60] max-w-sm mx-auto bg-slate-900/95 border border-amber-400/60 rounded-2xl p-3 shadow-2xl backdrop-blur-md">
@@ -3194,6 +3210,7 @@
         uRef.update({
           name: currentUser.name || 'Player',
           email: null,
+          photo: currentUser.photo || null,
           setupDone: !!currentUser.setupDone,
           elo: currentUser.elo || 1000,
           wins: currentUser.wins || 0,
@@ -3809,6 +3826,8 @@
 
     // Profile / Auth & Device Gallery Photo Upload Handlers
     function openProfileModal() {
+      const pev = document.getElementById('profileEditView');
+      if (pev) pev.classList.add('hidden');
       renderProfileUI();
       profileModal.classList.remove('hidden');
     }
@@ -3818,16 +3837,43 @@
     document.getElementById('btnProfileCloseUser').addEventListener('click', () => profileModal.classList.add('hidden'));
 
     const photoFileInput = document.getElementById('photoFileInput');
+    const profileEditView = document.getElementById('profileEditView');
+    let pendingEditPhoto = null;
+
+    function openEditProfileView() {
+      if (!currentUser) return;
+      pendingEditPhoto = currentUser.photo || null;
+      const inp = document.getElementById('editUsernameInput');
+      if (inp) inp.value = currentUser.name || '';
+      const msg = document.getElementById('usernameSaveMsg');
+      if (msg) msg.classList.add('hidden');
+      const ei = document.getElementById('editAvatarImg');
+      const es = document.getElementById('editAvatarSvg');
+      if (ei && es) {
+        if (pendingEditPhoto) {
+          ei.src = pendingEditPhoto; ei.classList.remove('hidden'); es.classList.add('hidden');
+        } else {
+          ei.classList.add('hidden'); es.classList.remove('hidden');
+        }
+      }
+      authSignedInView.classList.add('hidden');
+      if (profileEditView) profileEditView.classList.remove('hidden');
+    }
+
+    function closeEditProfileView() {
+      pendingEditPhoto = null;
+      if (profileEditView) profileEditView.classList.add('hidden');
+      if (currentUser) authSignedInView.classList.remove('hidden');
+    }
+
     document.getElementById('btnUploadAvatar').addEventListener('click', () => photoFileInput.click());
-    
+    const btnChangePhotoBtn = document.getElementById('btnChangePhotoBtn');
+    if (btnChangePhotoBtn) btnChangePhotoBtn.addEventListener('click', () => photoFileInput.click());
 
     const btnToggleEditProfile = document.getElementById('btnToggleEditProfile');
-    if (btnToggleEditProfile) {
-      btnToggleEditProfile.addEventListener('click', () => {
-        const panel = document.getElementById('editProfilePanel');
-        if (panel) panel.classList.toggle('hidden');
-      });
-    }
+    if (btnToggleEditProfile) btnToggleEditProfile.addEventListener('click', openEditProfileView);
+    const btnEditProfileBack = document.getElementById('btnEditProfileBack');
+    if (btnEditProfileBack) btnEditProfileBack.addEventListener('click', closeEditProfileView);
 
     const btnOnbAvatar = document.getElementById('btnOnbAvatar');
     if (btnOnbAvatar) btnOnbAvatar.addEventListener('click', () => photoFileInput.click());
@@ -3853,7 +3899,7 @@
         const t = I18N[currentLang];
         const inp = document.getElementById('onbUsernameInput');
         const err = document.getElementById('onbErrorMsg');
-        const clean = (inp ? inp.value : '').trim().replace(/[<>]/g, '').slice(0, 20);
+        const clean = sanitizeUsername(inp ? inp.value : '');
         if (clean.length < 2) {
           if (err) { err.textContent = t.usernameErrShort; err.classList.remove('hidden'); }
           return;
@@ -3875,34 +3921,39 @@
         const t = I18N[currentLang];
         const inp = document.getElementById('editUsernameInput');
         const msg = document.getElementById('usernameSaveMsg');
-        const cleanName = (inp ? inp.value : '').trim().replace(/[<>]/g, '').slice(0, 20);
+        const cleanName = sanitizeUsername(inp ? inp.value : '');
         if (cleanName.length < 2) {
           if (msg) {
             msg.textContent = t.usernameErrShort;
-            msg.className = 'text-[10px] font-bold text-rose-400';
+            msg.className = 'text-xs font-bold text-rose-400';
+            msg.classList.remove('hidden');
           }
           return;
         }
         currentUser.name = cleanName;
+        if (pendingEditPhoto) currentUser.photo = pendingEditPhoto;
         delete currentUser.email;
         saveUserProfile();
         syncUserToFirebase();
         renderProfileUI();
-        if (msg) {
-          msg.textContent = t.usernameSaved;
-          msg.className = 'text-[10px] font-bold text-emerald-300';
-          setTimeout(() => { msg.classList.add('hidden'); }, 2200);
+        closeEditProfileView();
+        const toast = document.getElementById('profileSavedToast');
+        if (toast) {
+          toast.textContent = t.usernameSaved;
+          toast.classList.remove('hidden');
+          setTimeout(() => { toast.classList.add('hidden'); }, 2200);
         }
       });
     }
+
     photoFileInput.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
+      photoFileInput.value = '';
       if (!file || !currentUser) return;
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
-          // Compress nicely to 128x128 square thumbnail for fast localStorage persistence
           const c = document.createElement('canvas');
           c.width = 128; c.height = 128;
           const ctx2 = c.getContext('2d');
@@ -3910,32 +3961,46 @@
           const sx = (img.width - minSide) / 2;
           const sy = (img.height - minSide) / 2;
           ctx2.drawImage(img, sx, sy, minSide, minSide, 0, 0, 128, 128);
-          currentUser.photo = c.toDataURL('image/jpeg', 0.82);
-          saveUserProfile();
-          renderProfileUI();
-          const oi = document.getElementById('onbAvatarImg');
-          const os = document.getElementById('onbAvatarSvg');
-          if (oi && os) { oi.src = currentUser.photo; oi.classList.remove('hidden'); os.classList.add('hidden'); }
+          const dataUrl = c.toDataURL('image/jpeg', 0.82);
+          if (profileEditView && !profileEditView.classList.contains('hidden')) {
+            pendingEditPhoto = dataUrl;
+            const ei = document.getElementById('editAvatarImg');
+            const es = document.getElementById('editAvatarSvg');
+            if (ei && es) { ei.src = dataUrl; ei.classList.remove('hidden'); es.classList.add('hidden'); }
+          } else {
+            currentUser.photo = dataUrl;
+            saveUserProfile();
+            syncUserToFirebase();
+            renderProfileUI();
+            const oi = document.getElementById('onbAvatarImg');
+            const os = document.getElementById('onbAvatarSvg');
+            if (oi && os) { oi.src = dataUrl; oi.classList.remove('hidden'); os.classList.add('hidden'); }
+          }
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
     });
 
+    // Also ensure opening profile always starts on main Profile view (not Edit view)
+    const origOpenProfileModal = openProfileModal;
+
     if (fbReady && fbAuth) {
       fbAuth.onAuthStateChanged(async (user) => {
         if (!user) return;
+        const localPhoto = (currentUser && currentUser.uid === user.uid && currentUser.photo) ? currentUser.photo : null;
         let profile = {
           uid: user.uid,
-          name: (currentUser && currentUser.uid === user.uid && currentUser.name) ? currentUser.name : (user.displayName || 'Player'),
-          photo: user.photoURL || (currentUser && currentUser.photo) || null,
+          name: sanitizeUsername((currentUser && currentUser.uid === user.uid && currentUser.name) ? currentUser.name : (user.displayName || 'Player')) || 'Player',
+          photo: localPhoto || user.photoURL || null,
           elo: 1000, wins: 0, losses: 0, draws: 0
         };
         try {
           const snap = await fbDb.ref('users/' + user.uid).once('value');
           const dbData = snap.val();
           if (dbData) {
-            profile.name = dbData.name || profile.name;
+            profile.name = sanitizeUsername(dbData.name || profile.name) || 'Player';
+            if (dbData.photo) profile.photo = dbData.photo;
             profile.elo = typeof dbData.elo === 'number' ? dbData.elo : 1000;
             profile.wins = dbData.wins || 0;
             profile.losses = dbData.losses || 0;
@@ -3975,7 +4040,7 @@
 
     document.getElementById('btnDemoEmailLogin').addEventListener('click', async () => {
       showAuthError('');
-      const nameVal = document.getElementById('authNameInput').value.trim() || 'Player';
+      const nameVal = sanitizeUsername(document.getElementById('authNameInput').value) || 'Player';
       const emailVal = document.getElementById('authEmailInput').value.trim();
       const passVal = document.getElementById('authPassInput').value;
       if (!emailVal || !passVal || passVal.length < 6) {
@@ -3987,26 +4052,14 @@
         return;
       }
       try {
-        const cred = await fbAuth.signInWithEmailAndPassword(emailVal, passVal);
-        currentUser = {
-          uid: cred.user.uid, name: cred.user.displayName || nameVal,
-          photo: null, elo: 1000, wins: 0, losses: 0, draws: 0
-        };
-        saveUserProfile();
-        syncUserToFirebase();
-        renderProfileUI();
+        await fbAuth.signInWithEmailAndPassword(emailVal, passVal);
+        showAuthError('');
       } catch (err) {
         if (err && (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential')) {
           try {
             const cred2 = await fbAuth.createUserWithEmailAndPassword(emailVal, passVal);
             await cred2.user.updateProfile({ displayName: nameVal });
-            currentUser = {
-              uid: cred2.user.uid, name: nameVal,
-              photo: null, elo: 1000, wins: 0, losses: 0, draws: 0
-            };
-            saveUserProfile();
-            syncUserToFirebase();
-            renderProfileUI();
+            showAuthError('');
           } catch (err2) {
             showAuthError('خطأ فـ إنشاء الحساب: ' + (err2.message || err2.code || ''));
           }
@@ -4024,6 +4077,8 @@
         if (fbReady && fbAuth) await fbAuth.signOut();
       } catch (e) {}
       detachOnlineRoom();
+      pendingEditPhoto = null;
+      if (profileEditView) profileEditView.classList.add('hidden');
       currentUser = null;
       saveUserProfile();
       renderProfileUI();
@@ -4057,7 +4112,11 @@
         usernameLabel: 'الاسم المستعار (يظهر للخصوم فقط)',
         usernamePlaceholder: 'اكتب اسمك المستعار...',
         saveBtn: 'حفظ',
-        usernameSaved: 'تم حفظ الاسم المستعار ✓',
+        usernameSaved: 'تم حفظ التغييرات ✓',
+        editProfileTitle: 'تعديل البروفايل',
+        changePhotoBtn: 'تغيير الصورة',
+        saveChangesBtn: 'حفظ التغييرات',
+        pressBackAgain: 'اضغط رجوع مرة أخرى للخروج',
         usernameErrShort: 'كتب على الأقل حرفين.',
         leaderboardBtn: 'لوحة المتصدرين', puzzlesBtn: 'الألغاز اليومية', tutorialBtn: 'التدريب السريع',
         spectateBtn: 'المشاهدة المباشرة', themeLabel: 'ثيم الرقعة', audioLabel: 'الصوت والاهتزاز',
@@ -4165,7 +4224,11 @@
         usernameLabel: 'Username (shown to opponents only)',
         usernamePlaceholder: 'Enter your username...',
         saveBtn: 'Save',
-        usernameSaved: 'Username saved ✓',
+        usernameSaved: 'Profile saved ✓',
+        editProfileTitle: 'Edit Profile',
+        changePhotoBtn: 'Change Photo',
+        saveChangesBtn: 'Save Changes',
+        pressBackAgain: 'Press back again to exit',
         usernameErrShort: 'Enter at least 2 characters.',
         leaderboardBtn: 'Leaderboard', puzzlesBtn: 'Daily Puzzles', tutorialBtn: 'Quick Tutorial',
         spectateBtn: 'Live Spectate', themeLabel: 'Board Theme', audioLabel: 'Sound & Haptics',
@@ -4273,7 +4336,11 @@
         usernameLabel: 'Pseudo (visible aux adversaires uniquement)',
         usernamePlaceholder: 'Entrez votre pseudo...',
         saveBtn: 'Enregistrer',
-        usernameSaved: 'Pseudo enregistré ✓',
+        usernameSaved: 'Profil enregistré ✓',
+        editProfileTitle: 'Modifier le profil',
+        changePhotoBtn: 'Changer la photo',
+        saveChangesBtn: 'Enregistrer',
+        pressBackAgain: 'Appuyez encore pour quitter',
         usernameErrShort: 'Entrez au moins 2 caractères.',
         leaderboardBtn: 'Classement', puzzlesBtn: 'Défis du jour', tutorialBtn: 'Tutoriel rapide',
         spectateBtn: 'Matchs en direct', themeLabel: 'Thème du plateau', audioLabel: 'Son & Vibrations',
@@ -4381,7 +4448,11 @@
         usernameLabel: 'Apodo (visible solo para rivales)',
         usernamePlaceholder: 'Escribe tu apodo...',
         saveBtn: 'Guardar',
-        usernameSaved: 'Apodo guardado ✓',
+        usernameSaved: 'Perfil guardado ✓',
+        editProfileTitle: 'Editar perfil',
+        changePhotoBtn: 'Cambiar foto',
+        saveChangesBtn: 'Guardar cambios',
+        pressBackAgain: 'Pulsa atrás de nuevo para salir',
         usernameErrShort: 'Escribe al menos 2 caracteres.',
         leaderboardBtn: 'Clasificación', puzzlesBtn: 'Retos diarios', tutorialBtn: 'Tutorial rápido',
         spectateBtn: 'Ver en vivo', themeLabel: 'Tema del tablero', audioLabel: 'Sonido y vibración',
@@ -4640,12 +4711,11 @@
     function getGerRank(ger) {
       const t = (typeof I18N !== 'undefined' && I18N[currentLang]) ? I18N[currentLang] : {};
       const g = typeof ger === 'number' ? ger : 1000;
-      if (g >= 2000) return { icon: 'VI', label: t.rankSultan || 'سلطان', min: 2000, next: null, nextLabel: null };
-      if (g >= 1750) return { icon: 'V', label: t.rankVizier || 'وزير', min: 1750, next: 2000, nextLabel: t.rankSultan || 'سلطان' };
-      if (g >= 1500) return { icon: 'IV', label: t.rankCmdr || 'قائد', min: 1500, next: 1750, nextLabel: t.rankVizier || 'وزير' };
-      if (g >= 1300) return { icon: 'III', label: t.rankSayyaf || 'سياف', min: 1300, next: 1500, nextLabel: t.rankCmdr || 'قائد' };
-      if (g >= 1100) return { icon: 'II', label: t.rankKnight || 'فارس', min: 1100, next: 1300, nextLabel: t.rankSayyaf || 'سياف' };
-      return { icon: 'I', label: t.rankSoldier || 'جندي', min: 0, next: 1100, nextLabel: t.rankKnight || 'فارس' };
+      if (g >= 2000) return { icon: 'V', label: t.rankSultan || 'سلطان', min: 2000, next: null, nextLabel: null };
+      if (g >= 1650) return { icon: 'IV', label: t.rankVizier || 'وزير', min: 1650, next: 2000, nextLabel: t.rankSultan || 'سلطان' };
+      if (g >= 1350) return { icon: 'III', label: t.rankCmdr || 'قائد', min: 1350, next: 1650, nextLabel: t.rankVizier || 'وزير' };
+      if (g >= 1150) return { icon: 'II', label: t.rankSayyaf || 'سياف', min: 1150, next: 1350, nextLabel: t.rankCmdr || 'قائد' };
+      return { icon: 'I', label: t.rankSoldier || 'جندي', min: 0, next: 1150, nextLabel: t.rankSayyaf || 'سياف' };
     }
 
     // Achievements & Anti-Farming (ZERO Emojis!)
@@ -4691,7 +4761,6 @@
       const rk = getGerRank(ger);
       const rTi = document.getElementById('profileRankTitle');
       const rWr = document.getElementById('profileWinRate');
-      const rNext = document.getElementById('profileNextRankText');
       const rBar = document.getElementById('rankProgressBar');
       if (rTi) rTi.textContent = rk.label;
       const tot = (currentUser.wins || 0) + (currentUser.losses || 0) + (currentUser.draws || 0);
@@ -4700,10 +4769,8 @@
         const span = Math.max(1, rk.next - Math.max(900, rk.min));
         const pct = Math.max(5, Math.min(100, ((ger - Math.max(900, rk.min)) / span) * 100));
         if (rBar) rBar.style.width = `${pct.toFixed(1)}%`;
-        if (rNext) rNext.textContent = `${Math.max(0, rk.next - ger)} ${t.ratingUnit} -> ${rk.nextLabel}`;
       } else {
         if (rBar) rBar.style.width = '100%';
-        if (rNext) rNext.textContent = rk.label;
       }
 
       const svg = document.getElementById('gerSparkline');
@@ -5015,8 +5082,9 @@
       document.getElementById('chatModal').classList.add('hidden');
     });
     function sendMatchChat(txt) {
-      if (!txt || !onlineRoomRef || !currentUser) return;
-      onlineRoomRef.child('chat').push({ uid: currentUser.uid, name: currentUser.name, text: txt.slice(0, 120), ts: Date.now() }).catch(() => {});
+      const cleanTxt = stripEmojis(txt).trim().slice(0, 120);
+      if (!cleanTxt || !onlineRoomRef || !currentUser) return;
+      onlineRoomRef.child('chat').push({ uid: currentUser.uid, name: currentUser.name, text: cleanTxt, ts: Date.now() }).catch(() => {});
     }
     const doSendChat = () => {
       const inp = document.getElementById('chatInput');
@@ -5393,17 +5461,124 @@
 
     drawHomePieceIcons();
     applyLanguage(currentLang, false);
-  </script>
-  <script>
-    if (window.navigator.standalone) {
-      document.documentElement.style.overscrollBehaviorY = 'none';
-      document.body.style.overscrollBehaviorY = 'none';
+
+    
+    // === STRICT NO-EMOJI INPUT GUARD ACROSS ENTIRE APP ===
+    function stripEmojis(str) {
+      if (!str) return '';
+      try {
+        return String(str).replace(/[\p{Extended_Pictographic}\p{Emoji_Presentation}\u200D\uFE0F\u2600-\u27BF]/gu, '');
+      } catch (e) {
+        return String(str).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F\u200D]/g, '');
+      }
     }
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    function sanitizeUsername(str) {
+      return stripEmojis(str || '').replace(/\s+/g, '').replace(/[<>]/g, '').slice(0, 14);
+    }
+    const USERNAME_INPUT_IDS = new Set(['editUsernameInput', 'onbUsernameInput', 'authNameInput', 'addFriendInput']);
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (!el || (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA')) return;
+      if (el.type === 'file' || el.type === 'password' || el.type === 'email') return;
+      const cleaned = USERNAME_INPUT_IDS.has(el.id) ? sanitizeUsername(el.value) : stripEmojis(el.value);
+      if (cleaned !== el.value) {
+        const pos = el.selectionStart;
+        el.value = cleaned;
+        try { if (typeof pos === 'number') el.setSelectionRange(Math.max(0, pos - 1), Math.max(0, pos - 1)); } catch (_) {}
+      }
+    }, true);
+
+    // === ANDROID HARDWARE BACK / SWIPE-BACK NAVIGATION GUARD ===
+    (function initAndroidBackNav() {
+      let lastBackPress = 0;
+      let exitToastTimer = null;
+      function pushNavGuard() {
+        try { window.history.pushState({ yharezGuard: true }, ''); } catch (e) {}
+      }
+      try {
+        window.history.replaceState({ yharezRoot: true }, '');
+        pushNavGuard();
+      } catch (e) {}
+
+      function isVisible(id) {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      }
+
+      window.addEventListener('popstate', () => {
+        // 0. Block accidental exit during mandatory first-time setup or piece promotion
+        if (isVisible('onboardingScreen') || isVisible('promoModal') || isVisible('swapDropModal')) {
+          pushNavGuard();
+          return;
+        }
+        // 1. Dedicated Edit Profile view -> back to Profile view
+        if (isVisible('profileModal') && isVisible('profileEditView')) {
+          closeEditProfileView();
+          pushNavGuard();
+          return;
+        }
+        // 2. Profile page -> back to Lobby
+        if (isVisible('profileModal')) {
+          profileModal.classList.add('hidden');
+          pushNavGuard();
+          return;
+        }
+        // 3. Modals & Overlays (highest priority first)
+        const closeableModals = [
+          'resignConfirmModal', 'chatModal', 'inspectOpponentModal',
+          'gameOverModal', 'leaderboardModal', 'spectateModal',
+          'tutorialModal', 'botLadderModal', 'timeControlModal',
+          'onlineModal', 'friendsModal'
+        ];
+        for (const mid of closeableModals) {
+          if (isVisible(mid)) {
+            document.getElementById(mid).classList.add('hidden');
+            pushNavGuard();
+            return;
+          }
+        }
+        if (isVisible('matchmakingModal')) {
+          if (typeof closeMatchmakingModal === 'function') closeMatchmakingModal();
+          else document.getElementById('matchmakingModal').classList.add('hidden');
+          pushNavGuard();
+          return;
+        }
+        if (isVisible('homeMenuDrawer')) {
+          document.getElementById('homeMenuDrawer').classList.add('hidden');
+          pushNavGuard();
+          return;
+        }
+        // 4. Active Game Screen -> confirm resign if live online match, else back to Lobby
+        if (isVisible('gameScreen')) {
+          const inLiveOnline = (typeof onlineMode !== 'undefined' && onlineMode && (typeof isSpectating === 'undefined' || !isSpectating) && !gameOver);
+          if (inLiveOnline && document.getElementById('resignConfirmModal')) {
+            document.getElementById('resignConfirmModal').classList.remove('hidden');
+          } else {
+            const btnBack = document.getElementById('btnBackHome');
+            if (btnBack) btnBack.click();
+          }
+          pushNavGuard();
+          return;
+        }
+        // 5. Already on Lobby -> Double-back within 2s to exit app
+        const now = Date.now();
+        if (now - lastBackPress < 2000) {
+          // Allow native Android exit on 2nd press
+          try { window.history.back(); } catch (e) {}
+          return;
+        }
+        lastBackPress = now;
+        pushNavGuard();
+        const toast = document.getElementById('exitToast');
+        if (toast) {
+          const t = I18N[currentLang] || I18N.ar;
+          toast.textContent = t.pressBackAgain || 'اضغط رجوع مرة أخرى للخروج';
+          toast.classList.remove('hidden');
+          if (exitToastTimer) clearTimeout(exitToastTimer);
+          exitToastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 2000);
+        }
       });
-    }
+    })();
   </script>
 </body>
 </html>
