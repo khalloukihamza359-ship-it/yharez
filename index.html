@@ -105,6 +105,9 @@
     }
     .radar-ring { animation: radarPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
     .radar-ring-2 { animation: radarPing 1.8s cubic-bezier(0, 0, 0.2, 1) 0.9s infinite; }
+    @media (display-mode: standalone), (display-mode: fullscreen) {
+      html, body { overscroll-behavior-y: none; }
+    }
       input, textarea { user-select: text; -webkit-user-select: text; }
   </style>
   <link rel="manifest" href="manifest.json" />
@@ -3817,6 +3820,10 @@
     applyLanguage(currentLang, false);
   </script>
   <script>
+    if (window.navigator.standalone) {
+      document.documentElement.style.overscrollBehaviorY = 'none';
+      document.body.style.overscrollBehaviorY = 'none';
+    }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
