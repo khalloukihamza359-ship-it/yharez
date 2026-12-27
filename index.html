@@ -247,28 +247,19 @@
 
           <!-- Global Leaderboard -->
           <button id="drawerBtnLeaderboard" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
-            <span class="text-sm shrink-0">🏆</span>
+            <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
             <span data-i18n="leaderboardBtn">لوحة المتصدرين</span>
-          </button>
-
-          <!-- Daily Yharez Puzzles -->
-          <button id="drawerBtnPuzzles" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-extrabold text-amber-100 transition">
-            <span class="flex items-center gap-3">
-              <span class="text-sm shrink-0">🧩</span>
-              <span data-i18n="puzzlesBtn">الألغاز اليومية</span>
-            </span>
-            <span id="puzzleStreakBadge" class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-400/40 rounded-full px-2 py-0.5 font-bold">🔥 0</span>
           </button>
 
           <!-- Interactive Quick Tutorial -->
           <button id="drawerBtnTutorial" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
-            <span class="text-sm shrink-0">🎓</span>
+            <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             <span data-i18n="tutorialBtn">التدريب السريع</span>
           </button>
 
           <!-- Live Spectate -->
           <button id="drawerBtnSpectate" class="w-full royal-card rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs font-extrabold text-amber-100 transition">
-            <span class="text-sm shrink-0">👁</span>
+            <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
             <span data-i18n="spectateBtn">المشاهدة المباشرة</span>
           </button>
 
@@ -309,7 +300,7 @@
           <!-- Audio & Haptics Toggle -->
           <button id="drawerBtnAudioToggle" type="button" class="w-full royal-card rounded-xl px-3.5 py-2 flex items-center justify-between text-xs font-extrabold text-amber-100 transition">
             <span class="flex items-center gap-2.5">
-              <span id="audioToggleIcon">🔊</span>
+              <svg id="audioToggleIcon" class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
               <span data-i18n="audioLabel">الصوت والاهتزاز</span>
             </span>
             <span id="audioToggleState" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-black">ON</span>
@@ -402,7 +393,7 @@
         <input id="roomCodeInput" type="text" maxlength="8" placeholder="مثلاً: YH-4821" class="w-full bg-slate-950 border border-amber-400/35 rounded-xl px-3 py-2 text-center text-sm font-bold tracking-widest text-amber-200 focus:outline-none focus:border-amber-300" />
         <p id="roomCodeFeedback" class="hidden text-[11px] text-amber-300/90 font-bold"></p>
         <div class="border-t border-slate-800 pt-2.5 space-y-2">
-          <button id="btnCreatePrivateRoom" type="button" data-i18n="createPrivateBtn" class="w-full py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-extrabold text-xs transition active:scale-95">إنشاء غرفة خاصة ونسخ الرابط 🔗</button>
+          <button id="btnCreatePrivateRoom" type="button" data-i18n="createPrivateBtn" class="w-full py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-extrabold text-xs transition active:scale-95">إنشاء غرفة خاصة ونسخ الرابط</button>
           <div id="privateRoomCreatedBox" class="hidden bg-slate-950/90 border border-emerald-400/40 rounded-xl p-2.5 space-y-1.5">
             <div class="flex items-center justify-center gap-2">
               <span id="privateRoomCodeText" class="text-sm font-mono font-black tracking-widest text-amber-300">YH-0000</span>
@@ -419,24 +410,63 @@
     </div>
   </div>
 
-  <!-- Player Account / Profile Modal (User Uploads Own Gallery Photo — ZERO Piece Avatars!) -->
-  <div id="profileModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-5 space-y-4 shadow-2xl">
-      <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+  <!-- Full-Screen First-Time Onboarding Screen (Shown right after first Sign-In!) -->
+  <div id="onboardingScreen" class="hidden fixed inset-0 yharez-home-bg z-[65] overflow-y-auto flex flex-col items-center justify-center px-5 py-8">
+    <div class="w-full max-w-sm space-y-6 text-center">
+      <div class="space-y-1">
+        <div class="yharez-title-gold text-2xl font-black tracking-[0.14em]">YHAREZ</div>
+        <h2 data-i18n="onbTitle" class="text-lg font-black text-slate-100">إعداد ملفك الشخصي</h2>
+        <p data-i18n="onbSub" class="text-xs text-slate-400">اختار صورتك واسمك المستعار اللي غيبان للخصوم.</p>
+      </div>
 
-      <!-- Guest Sign-In View -->
-      <div id="authGuestView" class="space-y-3.5 text-center">
-        <div class="w-12 h-12 mx-auto rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 flex items-center justify-center">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>
-          </svg>
+      <div class="flex flex-col items-center">
+        <button id="btnOnbAvatar" type="button" class="relative w-24 h-24 rounded-full bg-slate-900 border-2 border-amber-400/70 overflow-hidden flex items-center justify-center shadow-2xl transition active:scale-95">
+          <img id="onbAvatarImg" alt="" class="hidden w-full h-full object-cover" />
+          <svg id="onbAvatarSvg" class="w-10 h-10 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span class="absolute bottom-1 end-1 w-7 h-7 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-md">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="royal-card rounded-2xl p-4 space-y-3.5 text-start">
+        <div class="space-y-1.5">
+          <label for="onbUsernameInput" data-i18n="usernameLabel" class="block text-[11px] font-bold text-amber-200/85">الاسم المستعار</label>
+          <input id="onbUsernameInput" type="text" maxlength="20" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="w-full bg-slate-950 border border-amber-400/35 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-100 focus:outline-none focus:border-amber-300" />
+          <p id="onbErrorMsg" class="hidden text-[11px] font-bold text-rose-400"></p>
+        </div>
+
+        <div class="space-y-1.5">
+          <div data-i18n="langLabel" class="text-[11px] font-bold text-amber-200/85">اللغة</div>
+          <div id="onbLangSwitcher" class="grid grid-cols-4 gap-1.5" dir="ltr">
+            <button type="button" data-lang="ar" class="lang-btn py-2 rounded-xl text-xs font-black transition">AR</button>
+            <button type="button" data-lang="en" class="lang-btn py-2 rounded-xl text-xs font-black transition">EN</button>
+            <button type="button" data-lang="fr" class="lang-btn py-2 rounded-xl text-xs font-black transition">FR</button>
+            <button type="button" data-lang="es" class="lang-btn py-2 rounded-xl text-xs font-black transition">ES</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnCompleteOnboarding" type="button" data-i18n="onbStartBtn" class="w-full gold-cta text-slate-950 font-black text-sm py-3.5 rounded-2xl shadow-xl transition active:scale-95">ابدأ اللعب</button>
+    </div>
+  </div>
+
+  <!-- Dedicated Full-Screen Profile & Sign-In Page (Chess.com-style Clean Full Screen!) -->
+  <div id="profileModal" class="hidden fixed inset-0 yharez-home-bg z-50 overflow-y-auto">
+    <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+
+    <!-- Guest Sign-In View (Centered Full Screen) -->
+    <div id="authGuestView" class="min-h-screen flex items-center justify-center p-5">
+      <div class="w-full max-w-sm bg-slate-900/95 border border-amber-400/40 rounded-3xl p-6 space-y-4 shadow-2xl text-center">
+        <div class="w-14 h-14 mx-auto rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 flex items-center justify-center">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
         </div>
         <div>
           <h2 data-i18n="accountTitle" class="text-lg font-black text-amber-300">حساب لاعب Yharez</h2>
-          <p data-i18n="accountSub" class="text-[11px] text-slate-400 mt-0.5">سجّل الدخول باش تفتح اللعب أونلاين وقائمة الأصدقاء ودعوة صحابك.</p>
+          <p data-i18n="accountSub" class="text-xs text-slate-400 mt-1">سجّل الدخول باش تفتح اللعب أونلاين وقائمة الأصدقاء.</p>
         </div>
 
-        <button id="btnDemoGoogleLogin" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 transition">
+        <button id="btnDemoGoogleLogin" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88z"/>
             <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.01c-1.08.72-2.46 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.28v3.11A12 12 0 0 0 12 24z"/>
@@ -446,86 +476,118 @@
           <span data-i18n="continueGoogle">متابعة بحساب Google</span>
         </button>
 
-        <div class="flex items-center gap-2 text-[11px] text-slate-500">
+        <div class="flex items-center gap-2 text-[10px] text-slate-500 font-bold">
           <span class="flex-1 h-px bg-slate-800"></span>
           <span data-i18n="orEmail">أو بالإيميل واسم اللاعب</span>
           <span class="flex-1 h-px bg-slate-800"></span>
         </div>
 
-        <div class="space-y-2 text-right">
-          <input id="authNameInput" type="text" maxlength="18" placeholder="اسم اللاعب" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-slate-100 focus:outline-none" />
-          <input id="authEmailInput" type="email" placeholder="البريد الإلكتروني" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none" />
-          <input id="authPassInput" type="password" placeholder="كلمة المرور (6+ أحرف)" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none" />
-          <p id="authErrorMsg" class="hidden text-[11px] font-bold text-rose-300 bg-rose-500/10 border border-rose-400/30 rounded-lg py-1.5 px-2 text-center"></p>
+        <div class="space-y-2.5 text-start">
+          <input id="authNameInput" type="text" maxlength="18" placeholder="اسم اللاعب" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-100 focus:outline-none focus:border-amber-400" />
+          <input id="authEmailInput" type="email" placeholder="البريد الإلكتروني" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400" />
+          <input id="authPassInput" type="password" placeholder="كلمة السر (6 أحرف على الأقل)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400" />
+          <p id="authErrorMsg" class="hidden text-[11px] font-bold text-rose-400 text-center bg-rose-500/10 border border-rose-400/30 rounded-xl py-2 px-3"></p>
+          <button id="btnDemoEmailLogin" type="button" data-i18n="signInBtn" class="w-full py-3 rounded-xl gold-cta text-slate-950 font-black text-xs transition">دخول للحساب</button>
         </div>
 
-        <div class="flex gap-2 pt-1">
-          <button id="btnDemoEmailLogin" data-i18n="signInBtn" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition">دخول للحساب</button>
-          <button id="btnProfileCloseGuest" data-i18n="close" class="px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl border border-slate-700 transition">إغلاق</button>
+        <button id="btnProfileCloseGuest" data-i18n="close" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">إغلاق</button>
+      </div>
+    </div>
+
+    <!-- Signed-In Full-Screen Player Profile Page -->
+    <div id="authSignedInView" class="hidden min-h-screen w-full max-w-md mx-auto px-4 pt-4 pb-10 flex flex-col gap-4">
+      <!-- Top Navigation Bar -->
+      <div class="flex items-center justify-between">
+        <button id="btnProfileCloseUser" type="button" class="royal-pill h-10 px-3 rounded-xl text-amber-200 flex items-center gap-2 text-xs font-extrabold transition active:scale-95">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span data-i18n="backHome">رجوع</span>
+        </button>
+        <h2 data-i18n="drawerProfile" class="text-sm font-black tracking-wide text-amber-300">ملفي الشخصي</h2>
+        <button id="btnToggleEditProfile" type="button" class="royal-pill w-10 h-10 rounded-xl text-amber-200 flex items-center justify-center transition active:scale-95" title="Edit">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+        </button>
+      </div>
+
+      <!-- Hero Avatar + Username + Rank Pill -->
+      <div class="flex flex-col items-center text-center pt-1 space-y-2.5">
+        <button id="btnUploadAvatar" type="button" class="relative w-24 h-24 rounded-full bg-slate-900 border-2 border-amber-400/75 overflow-hidden flex items-center justify-center shadow-2xl transition active:scale-95">
+          <img id="profileAvatarImg" alt="" class="hidden w-full h-full object-cover" />
+          <svg id="profileAvatarSvg" class="w-10 h-10 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span class="absolute bottom-1 end-1 w-7 h-7 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-md">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </span>
+        </button>
+        <div>
+          <div id="profileDisplayName" class="text-xl font-black text-slate-50 tracking-tight">لاعب Yharez</div>
+          <div id="profileDisplayEmail" class="hidden"></div>
+          <div class="inline-flex items-center gap-1.5 mt-1 px-3 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-extrabold">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span id="profileRankTitle">جندي</span>
+          </div>
         </div>
       </div>
 
-      <!-- Signed-In Player Dashboard View (With Gallery Photo Upload!) -->
-      <div id="authSignedInView" class="hidden space-y-3.5">
-        <div class="flex items-center gap-3 bg-slate-950/80 border border-amber-400/35 rounded-xl p-3">
-          <button id="btnUploadAvatar" type="button" class="relative w-12 h-12 rounded-full bg-slate-900 border-2 border-amber-400/60 overflow-hidden flex items-center justify-center shrink-0 group" title="تغيير الصورة">
-            <img id="profileAvatarImg" alt="" class="hidden w-full h-full object-cover" />
-            <svg id="profileAvatarSvg" class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-            <span class="absolute inset-x-0 bottom-0 bg-slate-950/75 text-[9px] text-amber-200 font-bold py-0.5">+</span>
-          </button>
-          <div class="flex-1 min-w-0">
-            <div id="profileDisplayName" class="text-sm font-black text-amber-200 truncate">لاعب Yharez</div>
-            <div id="profileDisplayEmail" class="hidden"></div>
-            <div data-i18n="emailHiddenBadge" class="text-[10px] text-emerald-300/85 font-bold mt-0.5">الإيميل مخفي 🔒</div>
-            <button id="btnChangePhotoText" type="button" data-i18n="changePhoto" class="text-[10px] font-bold text-amber-300/90 hover:text-amber-200 underline mt-0.5">اختيار صورة من جهازك</button>
-          </div>
-          <div class="text-center bg-amber-500/15 border border-amber-400/40 rounded-lg px-2.5 py-1">
-            <div data-i18n="ratingUnit" class="text-[10px] text-amber-200/80 font-bold">جير</div>
-            <div id="profileElo" class="text-sm font-black text-amber-300">1000</div>
-          </div>
-        </div>
-
-        <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
-          <label for="editUsernameInput" data-i18n="usernameLabel" class="block text-[10px] font-bold text-slate-400">الاسم المستعار (يظهر للخصوم فقط)</label>
-          <div class="flex gap-1.5">
-            <input id="editUsernameInput" type="text" maxlength="20" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="flex-1 min-w-0 bg-slate-900 border border-amber-400/30 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-100 focus:outline-none focus:border-amber-300" />
-            <button id="btnSaveUsername" type="button" data-i18n="saveBtn" class="gold-cta text-slate-950 font-black text-xs px-3 py-1.5 rounded-lg transition active:scale-95 shrink-0">حفظ</button>
-          </div>
-          <p id="usernameSaveMsg" class="hidden text-[10px] font-bold text-emerald-300"></p>
-        </div>
-
-        <div class="flex items-center justify-between bg-slate-950/75 border border-amber-400/25 rounded-xl px-3 py-2">
-          <div class="flex items-center gap-2">
-            <span id="profileRankIcon" class="text-lg">🛡️</span>
-            <div>
-              <div id="profileRankTitle" class="text-xs font-black text-amber-300">جندي</div>
-              <div id="profileWinRate" class="text-[10px] text-slate-400 font-bold">0%</div>
-            </div>
-          </div>
-          <svg id="gerSparkline" viewBox="0 0 120 30" class="w-28 h-7 overflow-visible"></svg>
-        </div>
-
-        <div id="profileAchievements" class="flex flex-wrap gap-1.5 justify-center"></div>
-
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl py-2">
-            <div id="statWins" class="text-base font-black text-emerald-400">0</div>
-            <div data-i18n="wins" class="text-[10px] text-slate-400 font-bold">انتصارات</div>
-          </div>
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl py-2">
-            <div id="statLosses" class="text-base font-black text-rose-400">0</div>
-            <div data-i18n="losses" class="text-[10px] text-slate-400 font-bold">خسارات</div>
-          </div>
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl py-2">
-            <div id="statDraws" class="text-base font-black text-amber-300">0</div>
-            <div data-i18n="draws" class="text-[10px] text-slate-400 font-bold">تعادل</div>
-          </div>
-        </div>
-
+      <!-- Collapsible Username Editor (Opens ONLY when pencil icon is tapped!) -->
+      <div id="editProfilePanel" class="hidden royal-card rounded-2xl p-3.5 space-y-2">
+        <label for="editUsernameInput" data-i18n="usernameLabel" class="block text-[11px] font-bold text-slate-300">تعديل الاسم المستعار</label>
         <div class="flex gap-2">
-          <button id="btnProfileSignOut" data-i18n="signOut" class="flex-1 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 font-bold text-xs py-2.5 rounded-xl transition">تسجيل الخروج</button>
-          <button id="btnProfileCloseUser" data-i18n="backHome" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs py-2.5 rounded-xl border border-slate-700 transition">رجوع للواجهة</button>
+          <input id="editUsernameInput" type="text" maxlength="20" autocomplete="off" data-i18n-placeholder="usernamePlaceholder" placeholder="اكتب اسمك المستعار..." class="flex-1 min-w-0 bg-slate-950 border border-amber-400/35 rounded-xl px-3 py-2 text-xs font-bold text-slate-100 focus:outline-none focus:border-amber-300" />
+          <button id="btnSaveUsername" type="button" data-i18n="saveBtn" class="gold-cta text-slate-950 font-black text-xs px-4 py-2 rounded-xl transition active:scale-95 shrink-0">حفظ</button>
         </div>
+        <p id="usernameSaveMsg" class="hidden text-[11px] font-bold text-emerald-300"></p>
+      </div>
+
+      <!-- Ger Rating Hero Card + Rank Progress Bar -->
+      <div class="royal-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-end justify-between">
+          <div>
+            <div data-i18n="ratingUnit" class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">جير</div>
+            <div id="profileElo" class="text-3xl font-black text-amber-300 leading-none mt-0.5">1000</div>
+          </div>
+          <div class="text-end">
+            <div id="profileWinRate" class="text-xs font-black text-emerald-300">0%</div>
+            <div id="profileNextRankText" class="text-[10px] text-slate-400 font-bold mt-0.5"></div>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
+          <div id="rankProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-500" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <!-- 3-Column Match Statistics -->
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="royal-card rounded-2xl py-3">
+          <div id="statWins" class="text-xl font-black text-emerald-400">0</div>
+          <div data-i18n="wins" class="text-[11px] text-slate-400 font-bold mt-0.5">انتصارات</div>
+        </div>
+        <div class="royal-card rounded-2xl py-3">
+          <div id="statLosses" class="text-xl font-black text-rose-400">0</div>
+          <div data-i18n="losses" class="text-[11px] text-slate-400 font-bold mt-0.5">خسارات</div>
+        </div>
+        <div class="royal-card rounded-2xl py-3">
+          <div id="statDraws" class="text-xl font-black text-amber-300">0</div>
+          <div data-i18n="draws" class="text-[11px] text-slate-400 font-bold mt-0.5">تعادل</div>
+        </div>
+      </div>
+
+      <!-- Full-Width Ger Progression Area Chart Card -->
+      <div class="royal-card rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span data-i18n="gerChartTitle" class="text-xs font-extrabold text-slate-200">تطور تصنيف جير</span>
+          <span id="gerChartRange" class="text-[10px] font-mono font-bold text-slate-400">1000</span>
+        </div>
+        <svg id="gerSparkline" viewBox="0 0 300 84" class="w-full h-24 overflow-visible"></svg>
+      </div>
+
+      <!-- Achievements Card -->
+      <div id="achievementsSection" class="royal-card rounded-2xl p-4 space-y-2.5">
+        <div data-i18n="achTitle" class="text-xs font-extrabold text-slate-200">الأوسمة</div>
+        <div id="profileAchievements" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Sign Out Footer -->
+      <div class="pt-2 mt-auto">
+        <button id="btnProfileSignOut" data-i18n="signOut" class="w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 font-extrabold text-xs py-3 rounded-2xl transition">تسجيل الخروج</button>
       </div>
     </div>
   </div>
@@ -551,19 +613,19 @@
       <p data-i18n="tcSub" class="text-[11px] text-slate-400">السيرفر كيلاقيك مع خصم اختار نفس التوقيت.</p>
       <div class="grid grid-cols-2 gap-2" dir="ltr">
         <button type="button" data-tc="1+0" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
-          <span class="text-base font-black text-amber-300">⚡ 1+0</span>
+          <span class="text-base font-black text-amber-300">1+0</span>
           <span data-i18n="tcBullet" class="text-[10px] text-slate-400 font-bold">رصاصة</span>
         </button>
         <button type="button" data-tc="3+2" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
-          <span class="text-base font-black text-amber-300">🔥 3+2</span>
+          <span class="text-base font-black text-amber-300">3+2</span>
           <span data-i18n="tcBlitz" class="text-[10px] text-slate-400 font-bold">سريع</span>
         </button>
         <button type="button" data-tc="5+0" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
-          <span class="text-base font-black text-amber-300">⚔️ 5+0</span>
+          <span class="text-base font-black text-amber-300">5+0</span>
           <span data-i18n="tcRapid" class="text-[10px] text-slate-400 font-bold">متوازن</span>
         </button>
         <button type="button" data-tc="10+0" class="tc-choice royal-card rounded-xl py-3 px-2 flex flex-col items-center gap-0.5 hover:border-amber-400 transition active:scale-95">
-          <span class="text-base font-black text-amber-300">👑 10+0</span>
+          <span class="text-base font-black text-amber-300">10+0</span>
           <span data-i18n="tcClassic" class="text-[10px] text-slate-400 font-bold">كلاسيكي</span>
         </button>
       </div>
@@ -581,19 +643,19 @@
       </div>
       <div class="space-y-2">
         <button type="button" data-bot-lvl="1" class="bot-lvl-btn w-full royal-card rounded-xl p-3 flex items-center justify-between text-start transition active:scale-95">
-          <div class="flex items-center gap-2.5"><span class="text-xl">🛡️</span><div><div data-i18n="botNovice" class="text-xs font-black text-slate-100">المبتدئ</div><div data-i18n="botNoviceDesc" class="text-[10px] text-slate-400">للتعلّم والتجربة</div></div></div>
+          <div class="flex items-center gap-2.5"><span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-black text-xs flex items-center justify-center shrink-0">I</span><div><div data-i18n="botNovice" class="text-xs font-black text-slate-100">المبتدئ</div><div data-i18n="botNoviceDesc" class="text-[10px] text-slate-400">للتعلّم والتجربة</div></div></div>
           <span class="text-xs font-black text-emerald-300">800 <span data-i18n="ratingUnit">جير</span></span>
         </button>
         <button type="button" data-bot-lvl="2" class="bot-lvl-btn w-full royal-card rounded-xl p-3 flex items-center justify-between text-start transition active:scale-95">
-          <div class="flex items-center gap-2.5"><span class="text-xl">⚔️</span><div><div data-i18n="botGuard" class="text-xs font-black text-slate-100">الحارس</div><div data-i18n="botGuardDesc" class="text-[10px] text-slate-400">تكتيكي متوازن</div></div></div>
+          <div class="flex items-center gap-2.5"><span class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 font-black text-xs flex items-center justify-center shrink-0">II</span><div><div data-i18n="botGuard" class="text-xs font-black text-slate-100">الحارس</div><div data-i18n="botGuardDesc" class="text-[10px] text-slate-400">تكتيكي متوازن</div></div></div>
           <span class="text-xs font-black text-amber-300">1100 <span data-i18n="ratingUnit">جير</span></span>
         </button>
         <button type="button" data-bot-lvl="3" class="bot-lvl-btn w-full royal-card rounded-xl p-3 flex items-center justify-between text-start transition active:scale-95">
-          <div class="flex items-center gap-2.5"><span class="text-xl">🐪</span><div><div data-i18n="botCmdr" class="text-xs font-black text-slate-100">القائد</div><div data-i18n="botCmdrDesc" class="text-[10px] text-slate-400">قراءة عميقة للرقعة</div></div></div>
+          <div class="flex items-center gap-2.5"><span class="w-8 h-8 rounded-lg bg-orange-500/15 border border-orange-400/40 text-orange-300 font-black text-xs flex items-center justify-center shrink-0">III</span><div><div data-i18n="botCmdr" class="text-xs font-black text-slate-100">القائد</div><div data-i18n="botCmdrDesc" class="text-[10px] text-slate-400">قراءة عميقة للرقعة</div></div></div>
           <span class="text-xs font-black text-orange-300">1400 <span data-i18n="ratingUnit">جير</span></span>
         </button>
         <button type="button" data-bot-lvl="4" class="bot-lvl-btn w-full royal-card rounded-xl p-3 flex items-center justify-between text-start transition active:scale-95 border-amber-400/50">
-          <div class="flex items-center gap-2.5"><span class="text-xl">👑</span><div><div data-i18n="botSultan" class="text-xs font-black text-amber-300">السلطان</div><div data-i18n="botSultanDesc" class="text-[10px] text-slate-400">أقوى محرك Yharez</div></div></div>
+          <div class="flex items-center gap-2.5"><span class="w-8 h-8 rounded-lg bg-rose-500/15 border border-rose-400/40 text-rose-300 font-black text-xs flex items-center justify-center shrink-0">IV</span><div><div data-i18n="botSultan" class="text-xs font-black text-amber-300">السلطان</div><div data-i18n="botSultanDesc" class="text-[10px] text-slate-400">أقوى محرك Yharez</div></div></div>
           <span class="text-xs font-black text-rose-300">1800 <span data-i18n="ratingUnit">جير</span></span>
         </button>
       </div>
@@ -606,7 +668,7 @@
       <div class="w-14 h-14 mx-auto rounded-full bg-amber-500/15 border-2 border-amber-400/60 text-amber-300 font-black text-xl flex items-center justify-center" id="inspOppAvatar">?</div>
       <div>
         <div class="flex items-center justify-center gap-1.5">
-          <span id="inspOppRankIcon">🛡️</span>
+          <span id="inspOppRankIcon" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">I</span>
           <h2 id="inspOppName" class="text-base font-black text-amber-200">الخصم</h2>
         </div>
         <div id="inspOppTier" class="text-[11px] font-bold text-slate-400">1000 جير</div>
@@ -618,7 +680,7 @@
       </div>
       <p id="inspOppFeedback" class="hidden text-[11px] font-bold text-emerald-300"></p>
       <div class="flex gap-2">
-        <button id="btnAddOppFriend" type="button" data-i18n="addFriendReqBtn" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition">➕ طلب صداقة</button>
+        <button id="btnAddOppFriend" type="button" data-i18n="addFriendReqBtn" class="flex-1 gold-cta text-slate-950 font-black text-xs py-2.5 rounded-xl transition">طلب صداقة</button>
         <button id="btnCloseInspectOpp" type="button" data-i18n="close" class="px-4 bg-slate-800 text-slate-200 font-bold text-xs py-2.5 rounded-xl border border-slate-700">إغلاق</button>
       </div>
     </div>
@@ -628,15 +690,14 @@
   <div id="chatModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-3">
     <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-2.5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <h2 data-i18n="chatTitle" class="text-sm font-black text-amber-300">💬 محادثة المباراة</h2>
+        <h2 data-i18n="chatTitle" class="text-sm font-black text-amber-300">محادثة المباراة</h2>
         <button id="btnCloseChat" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
       </div>
       <div id="chatMessagesList" class="h-44 overflow-y-auto space-y-1.5 bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 text-xs"></div>
-      <div class="flex items-center justify-center gap-1.5">
-        <button type="button" data-quick-chat="🔥" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">🔥</button>
-        <button type="button" data-quick-chat="👏" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">👏</button>
-        <button type="button" data-quick-chat="🤝" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">🤝</button>
-        <button type="button" data-quick-chat="⚔️" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">⚔️</button>
+      <div class="flex items-center justify-center gap-1.5 flex-wrap">
+        <button type="button" data-quick-chat="GG!" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-amber-200">GG!</button>
+        <button type="button" data-quick-chat="Nice move!" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200">Nice move!</button>
+        <button type="button" data-quick-chat="Well played" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200">Well played</button>
       </div>
       <div class="flex gap-1.5">
         <input id="chatInput" type="text" maxlength="120" data-i18n-placeholder="chatPlaceholder" placeholder="اكتب رسالة للخصم..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-400" />
@@ -648,7 +709,7 @@
   <!-- Resign Confirmation Modal -->
   <div id="resignConfirmModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="w-full max-w-xs bg-slate-900 border border-rose-400/45 rounded-2xl p-5 text-center space-y-3 shadow-2xl">
-      <div class="text-3xl">🏳️</div>
+      <div class="w-12 h-12 mx-auto rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-300 flex items-center justify-center"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div>
       <h2 data-i18n="resignTitle" class="text-base font-black text-rose-300">تأكيد الاستسلام</h2>
       <p data-i18n="resignSub" class="text-xs text-slate-300">واش متأكد بغيتي تستسلم فهاد المباراة؟</p>
       <div class="flex gap-2 pt-1">
@@ -662,22 +723,10 @@
   <div id="leaderboardModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h2 data-i18n="leaderboardBtn" class="text-base font-black text-amber-300">🏆 لوحة المتصدرين</h2>
+        <h2 data-i18n="leaderboardBtn" class="text-base font-black text-amber-300">لوحة المتصدرين</h2>
         <button id="btnCloseLeaderboard" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
       </div>
       <div id="leaderboardList" class="max-h-72 overflow-y-auto space-y-1.5"></div>
-    </div>
-  </div>
-
-  <!-- Daily Yharez Puzzles Modal -->
-  <div id="puzzlesModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-3 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h2 data-i18n="puzzlesBtn" class="text-base font-black text-amber-300">🧩 الألغاز اليومية</h2>
-        <button id="btnClosePuzzles" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
-      </div>
-      <p id="puzzlesStreakText" class="text-[11px] text-amber-200/85 font-bold text-center"></p>
-      <div id="puzzlesList" class="space-y-2 max-h-72 overflow-y-auto"></div>
     </div>
   </div>
 
@@ -685,10 +734,10 @@
   <div id="tutorialModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-5 space-y-3.5 shadow-2xl text-center">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <h2 data-i18n="tutorialBtn" class="text-sm font-black text-amber-300">🎓 التدريب السريع</h2>
+        <h2 data-i18n="tutorialBtn" class="text-sm font-black text-amber-300">التدريب السريع</h2>
         <span id="tutStepCounter" class="text-[11px] font-bold text-slate-400">1 / 5</span>
       </div>
-      <div id="tutEmoji" class="text-4xl py-1">🐪</div>
+      <div id="tutEmoji" class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-300 font-black text-lg flex items-center justify-center">N</div>
       <h3 id="tutTitle" class="text-base font-black text-amber-200"></h3>
       <p id="tutBody" class="text-xs text-slate-300 leading-relaxed min-h-[60px]"></p>
       <div class="flex gap-2 pt-1">
@@ -704,7 +753,7 @@
   <div id="spectateModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h2 data-i18n="spectateBtn" class="text-base font-black text-amber-300">👁 المشاهدة المباشرة</h2>
+        <h2 data-i18n="spectateBtn" class="text-base font-black text-amber-300">المشاهدة المباشرة</h2>
         <button id="btnCloseSpectate" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
       </div>
       <div id="spectateList" class="max-h-64 overflow-y-auto space-y-2"></div>
@@ -759,26 +808,20 @@
     <!-- Online Banners (Disconnect Countdown & Draw Offer) -->
     <div id="disconnectBanner" class="hidden w-full max-w-[520px] mb-1.5 bg-rose-500/20 border border-rose-400/50 rounded-xl px-3 py-1.5 text-center text-[11px] font-extrabold text-rose-200"></div>
     <div id="drawOfferBanner" class="hidden w-full max-w-[520px] mb-1.5 bg-amber-500/20 border border-amber-400/50 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
-      <span data-i18n="drawOfferReceived" class="text-[11px] font-extrabold text-amber-200">🤝 الخصم يعرض التعادل</span>
+      <span data-i18n="drawOfferReceived" class="text-[11px] font-extrabold text-amber-200">الخصم يعرض التعادل</span>
       <div class="flex gap-1.5">
         <button id="btnAcceptDraw" type="button" data-i18n="acceptBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-[10px]">قبول</button>
         <button id="btnDeclineDraw" type="button" data-i18n="declineBtn" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-200 font-bold text-[10px]">رفض</button>
       </div>
     </div>
 
-    <!-- Puzzle Active Banner -->
-    <div id="puzzleBanner" class="hidden w-full max-w-[520px] mb-1.5 bg-amber-500/15 border border-amber-400/45 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
-      <span id="puzzleBannerText" class="text-[11px] font-extrabold text-amber-200">🧩 لغز اليوم</span>
-      <button id="btnExitPuzzle" type="button" data-i18n="close" class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">إغلاق</button>
-    </div>
-
     <!-- Opponent Strip (Clickable in Online Mode to Inspect & Add Friend!) -->
     <div id="opponentBar" class="w-full max-w-[520px] flex items-center justify-between bg-slate-900/90 border border-slate-800/90 rounded-xl px-2.5 py-1.5 mb-1.5 gap-2">
       <button id="btnInspectOpponent" type="button" class="flex items-center gap-2 min-w-0 text-start transition active:scale-95">
-        <div id="oppAvatarBadge" class="w-7 h-7 rounded-full bg-slate-800 border border-amber-400/40 text-amber-300 font-black text-xs flex items-center justify-center shrink-0">🤖</div>
+        <div id="oppAvatarBadge" class="w-7 h-7 rounded-full bg-slate-800 border border-amber-400/40 text-amber-300 font-black text-xs flex items-center justify-center shrink-0">B</div>
         <div class="min-w-0">
           <div class="flex items-center gap-1">
-            <span id="oppRankIcon" class="text-[11px]">⚔️</span>
+            <span id="oppRankIcon" class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">II</span>
             <span id="oppNameText" class="text-xs font-extrabold text-slate-100 truncate">البوت</span>
             <span id="oppGerText" class="text-[10px] font-bold text-amber-300/90 shrink-0">1100</span>
           </div>
@@ -804,22 +847,22 @@
           <p data-i18n="promoSub" class="text-[11px] text-slate-400 mb-3">اختار مكافأة وصول البيدق لآخر مربع:</p>
           <div class="grid grid-cols-2 gap-2" id="promoChoices">
             <button id="promoReviveQ" data-promo="REVIVE_Q" class="promo-btn bg-slate-800 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-amber-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
-              <span class="text-xl">۞</span>
+              <span class="text-xs font-black tracking-widest text-amber-300">Q</span>
               <span data-i18n="promoReviveQ">إرجاع الوزير</span>
               <span class="text-[10px] font-normal text-slate-400" id="promoReviveQSub">إلى كان مات</span>
             </button>
             <button id="promoRevive2" data-promo="REVIVE_2_MINORS" class="promo-btn bg-slate-800 hover:bg-emerald-500/20 border border-slate-700 hover:border-emerald-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-emerald-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
-              <span class="text-xl">⚔🐪</span>
+              <span class="text-xs font-black tracking-widest text-emerald-300">B + N</span>
               <span data-i18n="promoRevive2">تفييق 2 خفاف</span>
               <span class="text-[10px] font-normal text-slate-400" id="promoRevive2Sub">سياف / جمل</span>
             </button>
             <button id="promoKillQ" data-promo="KILL_ENEMY_Q" class="promo-btn bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-rose-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
-              <span class="text-xl">💀</span>
+              <span class="text-xs font-black tracking-widest text-rose-300">-Q</span>
               <span data-i18n="promoKillQ">قتل وزير الخصم</span>
               <span class="text-[10px] font-normal text-slate-400" id="promoKillQSub">يزيلو من اللوحة</span>
             </button>
             <button id="promoRook" data-promo="PROMOTE_R" class="promo-btn bg-slate-800 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-400 rounded-xl py-2.5 px-2 text-xs font-extrabold text-sky-300 transition flex flex-col items-center gap-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
-              <span class="text-xl">♜♟</span>
+              <span class="text-xs font-black tracking-widest text-sky-300">R + P</span>
               <span data-i18n="promoRook">صرح + بيدق</span>
               <span class="text-[10px] font-normal text-slate-400" id="promoRookSub">صرح + بيدق مات</span>
             </button>
@@ -839,7 +882,7 @@
       <!-- Game Over Overlay -->
       <div id="gameOverModal" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm rounded-xl flex items-center justify-center p-4 z-20">
         <div class="bg-slate-900 border border-amber-400/60 rounded-2xl p-5 text-center shadow-2xl w-full max-w-xs">
-          <div id="gameOverIcon" class="text-4xl mb-2">🏆</div>
+          <div id="gameOverIcon" class="w-14 h-14 mx-auto mb-2 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-300 flex items-center justify-center"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
           <h2 id="gameOverTitle" class="text-xl font-extrabold text-amber-400 mb-1">كش مات!</h2>
           <p id="gameOverSub" class="text-sm text-slate-300 mb-4">الأبيض ربح الماتش</p>
           <div class="space-y-2">
@@ -847,8 +890,8 @@
               لعب ماتش جديد
             </button>
             <div class="grid grid-cols-2 gap-2">
-              <button id="btnStartReplay" type="button" data-i18n="replayBtn" class="royal-card rounded-xl py-2 text-xs font-extrabold text-amber-200 transition active:scale-95">🎬 إعادة العرض</button>
-              <button id="btnShareMatchCard" type="button" data-i18n="shareCardBtn" class="royal-card rounded-xl py-2 text-xs font-extrabold text-emerald-300 transition active:scale-95">📤 مشاركة البطاقة</button>
+              <button id="btnStartReplay" type="button" data-i18n="replayBtn" class="royal-card rounded-xl py-2 text-xs font-extrabold text-amber-200 transition active:scale-95">إعادة العرض</button>
+              <button id="btnShareMatchCard" type="button" data-i18n="shareCardBtn" class="royal-card rounded-xl py-2 text-xs font-extrabold text-emerald-300 transition active:scale-95">مشاركة البطاقة</button>
             </div>
           </div>
         </div>
@@ -917,10 +960,10 @@
     <!-- My Player Strip -->
     <div id="playerBar" class="w-full max-w-[520px] flex items-center justify-between bg-slate-900/90 border border-slate-800/90 rounded-xl px-2.5 py-1.5 mt-1.5 gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <div id="myAvatarBadge" class="w-7 h-7 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 font-black text-xs flex items-center justify-center shrink-0">👤</div>
+        <div id="myAvatarBadge" class="w-7 h-7 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 font-black text-xs flex items-center justify-center shrink-0">P</div>
         <div class="min-w-0">
           <div class="flex items-center gap-1">
-            <span id="myRankIcon" class="text-[11px]">🛡️</span>
+            <span id="myRankIcon" class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">I</span>
             <span id="myNameText" class="text-xs font-extrabold text-slate-100 truncate">أنت</span>
             <span id="myGerText" class="text-[10px] font-bold text-amber-300/90 shrink-0">1000</span>
           </div>
@@ -932,7 +975,7 @@
 
     <!-- Replay Controls Dock (Shown ONLY during Match Replay) -->
     <div id="replayDock" class="hidden w-full max-w-[520px] grid grid-cols-5 gap-1.5 mt-2">
-      <button id="btnRepFirst" type="button" class="royal-card rounded-xl py-2 text-xs font-black text-amber-200">⏮</button>
+      <button id="btnRepFirst" type="button" class="royal-card rounded-xl py-2 text-xs font-black text-amber-200">|&lt;</button>
       <button id="btnRepPrev" type="button" class="royal-card rounded-xl py-2 text-xs font-black text-amber-200">◀</button>
       <span id="repStepText" class="flex items-center justify-center text-xs font-mono font-bold text-slate-300">0/0</span>
       <button id="btnRepNext" type="button" class="royal-card rounded-xl py-2 text-xs font-black text-amber-200">▶</button>
@@ -954,16 +997,16 @@
         <span data-i18n="dockUndo">تراجع</span>
       </button>
       <button id="btnHint" type="button" class="hidden flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-200 transition active:scale-95">
-        <span class="text-sm leading-none">💡</span>
+        <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
         <span data-i18n="dockHint">تلميح</span>
       </button>
       <button id="btnOnlineChat" type="button" class="hidden relative flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
         <span id="chatUnreadDot" class="hidden absolute top-1.5 end-2.5 w-2 h-2 rounded-full bg-rose-500"></span>
-        <span class="text-sm leading-none">💬</span>
+        <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span data-i18n="dockChat">شات</span>
       </button>
       <button id="btnOnlineDraw" type="button" class="hidden flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
-        <span class="text-sm leading-none">🤝</span>
+        <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8"/><circle cx="12" cy="12" r="9"/></svg>
         <span data-i18n="dockDraw">تعادل</span>
       </button>
       <button id="btnFlip" class="flex-1 royal-card rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-100/90 transition active:scale-95">
@@ -971,7 +1014,7 @@
         <span data-i18n="dockFlip">قلب</span>
       </button>
       <button id="btnOnlineResign" type="button" class="hidden flex-1 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-rose-200 transition active:scale-95">
-        <span class="text-sm leading-none">🏳️</span>
+        <svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
         <span data-i18n="dockResign">استسلام</span>
       </button>
       <button id="btnRestart" class="flex-1 gold-cta rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black text-slate-950 transition active:scale-95">
@@ -988,7 +1031,7 @@
     // YHAREZ CUSTOM STRATEGY ENGINE — v2 (BALANCED + CRESCENT VECTOR PIECES)
     // =========================================================================
     const LOG_ICONS = {
-      K: '☪', Q: '۞', R: '♜', B: '⚔', N: '🐪', P: '🛡'
+      K: 'K', Q: 'Q', R: 'R', B: 'B', N: 'N', P: 'P'
     };
 
     const PIECE_NAMES_AR = {
@@ -1702,9 +1745,9 @@
             const spawn = findEmptySpawnSquare(next.board, piece.color);
             if (spawn) {
               next.board[spawn.r][spawn.c] = { type: secondType, color: piece.color, uid: nextPieceUid++ };
-              promoNote = ` [⚔🐪 تفييق 2 خفاف + ${squareLabel(spawn.r, spawn.c)}]`;
+              promoNote = ` [تفييق 2 خفاف + ${squareLabel(spawn.r, spawn.c)}]`;
             } else {
-              promoNote = ' [⚔🐪 تفييق خفيف]';
+              promoNote = ' [تفييق خفيف]';
             }
           } else if (chosen === 'KILL_ENEMY_Q') {
             const enemy = piece.color === 'w' ? 'b' : 'w';
@@ -1715,7 +1758,7 @@
             }
             // Pawn sacrifices itself to assassinate enemy Vizier
             next.board[move.tr][move.tc] = null;
-            promoNote = ' [💀 قتل وزير الخصم]';
+            promoNote = ' [قتل وزير الخصم]';
           } else {
             next.board[move.tr][move.tc] = { type: 'R', color: piece.color, uid: piece.uid };
             const pIdx = next.captured[piece.color].indexOf('P');
@@ -1724,12 +1767,12 @@
               if (pSpawn) {
                 next.captured[piece.color].splice(pIdx, 1);
                 next.board[pSpawn.r][pSpawn.c] = { type: 'P', color: piece.color, uid: nextPieceUid++, usedFwd2: false, usedBack2: false, standoffMemory: {} };
-                promoNote = ` [♜♟ صرح + بيدق فـ ${squareLabel(pSpawn.r, pSpawn.c)}]`;
+                promoNote = ` [صرح + بيدق فـ ${squareLabel(pSpawn.r, pSpawn.c)}]`;
               } else {
-                promoNote = ' [♜ الصّرح]';
+                promoNote = ' [الصّرح]';
               }
             } else {
-              promoNote = ' [♜ الصّرح]';
+              promoNote = ' [الصّرح]';
             }
           }
         }
@@ -1894,7 +1937,6 @@
           playSound('move', isOpp);
         }
         if (typeof recordLocalMatchStats === 'function') recordLocalMatchStats(state.winner);
-        if (typeof checkActivePuzzleProgress === 'function') checkActivePuzzleProgress();
       } else if (enemyInCheck) {
         playSound('check', isOpp);
       } else if (move.kind === 'kingSwap') {
@@ -2528,7 +2570,7 @@
             ctx.fillText(isLightSquare(r, c) ? '↔2' : '↕2', sc * sq + sq - sq * 0.17, sr * sq + sq * 0.16);
           }
 
-          // Dynamic standoff badge on Pawns (hidden while Avenge ⚔ is active so badges never conflict!)
+          // Dynamic standoff badge on Pawns (hidden while Avenge is active so badges never conflict!)
           if (p.type === 'P') {
             const pdir = p.color === 'w' ? -1 : 1;
             const nrB = r + pdir;
@@ -2550,7 +2592,7 @@
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
               ctx.fillStyle = unlocked ? '#ffffff' : '#0f172a';
-              ctx.fillText(unlocked ? '⚔' : `${curTurns}/${reqTurns}`, bx, by + 0.5);
+              ctx.fillText(unlocked ? '' : `${curTurns}/${reqTurns}`, bx, by + 0.5);
             }
           }
         }
@@ -2581,7 +2623,7 @@
         let standoffBadge = '';
         inspectorText.textContent = `${name} (${sqName}) — ${ (openL || openR) ? (t ? t.inspPawnSideOpen : 'تجنب جانبي متاح (↔)') : (t ? t.inspPawnSideClosed : 'تقدم للأمام / أكل قطري') }`;
         if (reqI !== null) {
-          standoffBadge = `<span class="badge-chip ${pliesI >= reqI ? 'bg-rose-500/25 text-rose-300 border border-rose-400/60' : 'bg-amber-500/20 text-amber-300 border border-amber-400/40'}">${pliesI >= reqI ? (t ? t.inspBreakReady : '⚔ أكل أمامي!') : `${Math.floor(pliesI / 2)}/${reqI / 2}`}</span>`;
+          standoffBadge = `<span class="badge-chip ${pliesI >= reqI ? 'bg-rose-500/25 text-rose-300 border border-rose-400/60' : 'bg-amber-500/20 text-amber-300 border border-amber-400/40'}">${pliesI >= reqI ? (t ? t.inspBreakReady : 'أكل أمامي!') : `${Math.floor(pliesI / 2)}/${reqI / 2}`}</span>`;
         }
         inspectorBadges.innerHTML = `
           ${standoffBadge}
@@ -2602,8 +2644,8 @@
         const sw = state.swaps[p.color];
         inspectorText.textContent = `${name} (${sqName}) — ${t ? t.inspKing : 'خطوة لكل اتجاه + تبييت الأجنحة'}`;
         inspectorBadges.innerHTML = `
-          <span class="badge-chip ${sw.right ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-slate-800 text-slate-500 line-through'}">☪→</span>
-          <span class="badge-chip ${sw.left ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-slate-800 text-slate-500 line-through'}">←☪</span>
+          <span class="badge-chip ${sw.right ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-slate-800 text-slate-500 line-through'}">→</span>
+          <span class="badge-chip ${sw.left ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-slate-800 text-slate-500 line-through'}">←</span>
         `;
       } else {
         inspectorText.textContent = `${name} (${sqName}) — ${t ? t.inspQueen : 'أفقي + عمودي + قطري'}`;
@@ -2624,7 +2666,7 @@
           ? (t ? t.drawTitle : 'تعادل!')
           : (t ? t.checkmateWin(winName) : `كش مات! ${winName} ربح`);
         gameOverModal.classList.remove('hidden');
-        gameOverIcon.textContent = state.winner === 'draw' ? '🤝' : '🏆';
+        /* SVG icon already styled */
         gameOverTitle.textContent = state.winner === 'draw' ? (t ? t.drawTitle : 'تعادل!') : (t ? t.checkmateTitle : 'كش مات!');
         const baseSub = state.winner === 'draw'
           ? (t ? t.drawSub : 'لا توجد حركات قانونية')
@@ -2645,8 +2687,8 @@
 
       const sw = state.swaps[state.turn];
       kingSwapsHud.innerHTML = `
-        <span class="badge-chip ${sw.right ? 'bg-amber-500/15 text-amber-300' : 'bg-slate-800 text-slate-600 line-through'}">☪→</span>
-        <span class="badge-chip ${sw.left ? 'bg-amber-500/15 text-amber-300' : 'bg-slate-800 text-slate-600 line-through'}">←☪</span>
+        <span class="badge-chip ${sw.right ? 'bg-amber-500/15 text-amber-300' : 'bg-slate-800 text-slate-600 line-through'}">→</span>
+        <span class="badge-chip ${sw.left ? 'bg-amber-500/15 text-amber-300' : 'bg-slate-800 text-slate-600 line-through'}">←</span>
       `;
 
       if (typeof updateMatchHUD === 'function') updateMatchHUD();
@@ -3152,6 +3194,7 @@
         uRef.update({
           name: currentUser.name || 'Player',
           email: null,
+          setupDone: !!currentUser.setupDone,
           elo: currentUser.elo || 1000,
           wins: currentUser.wins || 0,
           losses: currentUser.losses || 0,
@@ -3389,7 +3432,7 @@
           ? '● Live'
           : (onlineRoomCode ? `${onlineRoomCode} • ...` : (t ? t.playOnline : 'أونلاين'));
       } else if (isSpec) {
-        gameModeBadge.textContent = '👁 Live';
+        gameModeBadge.textContent = 'Live';
       } else {
         gameModeBadge.textContent = currentGameMode === 'ai'
           ? (t ? t.vsAI : 'ضد البوت')
@@ -3517,8 +3560,6 @@
       const dcb = document.getElementById('disconnectBanner'); if (dcb) dcb.classList.add('hidden');
       const cud = document.getElementById('chatUnreadDot'); if (cud) cud.classList.add('hidden');
       if (mode !== 'pvp') {
-        if (typeof activePuzzle !== 'undefined') activePuzzle = null;
-        const pb = document.getElementById('puzzleBanner'); if (pb) pb.classList.add('hidden');
       }
       if (mode) currentGameMode = mode;
       if (mode !== 'online' && typeof stopMatchClock === 'function') stopMatchClock();
@@ -3530,10 +3571,9 @@
 
     function openHomeScreen() {
       clearTimeout(aiTimeout);
-      ['chatModal','inspectOpponentModal','resignConfirmModal','puzzleBanner','drawOfferBanner','disconnectBanner'].forEach(id => {
+      ['chatModal','inspectOpponentModal','resignConfirmModal','drawOfferBanner','disconnectBanner'].forEach(id => {
         const el = document.getElementById(id); if (el) el.classList.add('hidden');
       });
-      if (typeof activePuzzle !== 'undefined') activePuzzle = null;
       if (typeof replayMode !== 'undefined') replayMode = false;
       if (typeof stopMatchClock === 'function') stopMatchClock();
       if (currentGameMode === 'online') detachOnlineRoom();
@@ -3779,7 +3819,54 @@
 
     const photoFileInput = document.getElementById('photoFileInput');
     document.getElementById('btnUploadAvatar').addEventListener('click', () => photoFileInput.click());
-    document.getElementById('btnChangePhotoText').addEventListener('click', () => photoFileInput.click());
+    
+
+    const btnToggleEditProfile = document.getElementById('btnToggleEditProfile');
+    if (btnToggleEditProfile) {
+      btnToggleEditProfile.addEventListener('click', () => {
+        const panel = document.getElementById('editProfilePanel');
+        if (panel) panel.classList.toggle('hidden');
+      });
+    }
+
+    const btnOnbAvatar = document.getElementById('btnOnbAvatar');
+    if (btnOnbAvatar) btnOnbAvatar.addEventListener('click', () => photoFileInput.click());
+
+    function openOnboardingScreen() {
+      if (!currentUser) return;
+      const inp = document.getElementById('onbUsernameInput');
+      if (inp) inp.value = (currentUser.name && currentUser.name !== 'Player') ? currentUser.name : '';
+      const img = document.getElementById('onbAvatarImg');
+      const svg = document.getElementById('onbAvatarSvg');
+      if (currentUser.photo && img && svg) {
+        img.src = currentUser.photo; img.classList.remove('hidden'); svg.classList.add('hidden');
+      }
+      document.getElementById('onbErrorMsg').classList.add('hidden');
+      profileModal.classList.add('hidden');
+      document.getElementById('onboardingScreen').classList.remove('hidden');
+    }
+
+    const btnCompleteOnboarding = document.getElementById('btnCompleteOnboarding');
+    if (btnCompleteOnboarding) {
+      btnCompleteOnboarding.addEventListener('click', () => {
+        if (!currentUser) return;
+        const t = I18N[currentLang];
+        const inp = document.getElementById('onbUsernameInput');
+        const err = document.getElementById('onbErrorMsg');
+        const clean = (inp ? inp.value : '').trim().replace(/[<>]/g, '').slice(0, 20);
+        if (clean.length < 2) {
+          if (err) { err.textContent = t.usernameErrShort; err.classList.remove('hidden'); }
+          return;
+        }
+        currentUser.name = clean;
+        currentUser.setupDone = true;
+        delete currentUser.email;
+        saveUserProfile();
+        syncUserToFirebase();
+        renderProfileUI();
+        document.getElementById('onboardingScreen').classList.add('hidden');
+      });
+    }
 
     const btnSaveUsername = document.getElementById('btnSaveUsername');
     if (btnSaveUsername) {
@@ -3826,6 +3913,9 @@
           currentUser.photo = c.toDataURL('image/jpeg', 0.82);
           saveUserProfile();
           renderProfileUI();
+          const oi = document.getElementById('onbAvatarImg');
+          const os = document.getElementById('onbAvatarSvg');
+          if (oi && os) { oi.src = currentUser.photo; oi.classList.remove('hidden'); os.classList.add('hidden'); }
         };
         img.src = reader.result;
       };
@@ -3850,12 +3940,15 @@
             profile.wins = dbData.wins || 0;
             profile.losses = dbData.losses || 0;
             profile.draws = dbData.draws || 0;
+            profile.setupDone = !!dbData.setupDone;
           }
         } catch (e) {}
+        if (currentUser && currentUser.uid === user.uid && currentUser.setupDone) profile.setupDone = true;
         currentUser = profile;
         saveUserProfile();
         syncUserToFirebase();
         renderProfileUI();
+        if (!currentUser.setupDone) openOnboardingScreen();
       });
     }
 
@@ -3960,7 +4053,7 @@
         drawerSignIn: 'تسجيل الدخول',
         drawerProfile: 'ملفي الشخصي',
         changePhoto: 'اختيار صورة من جهازك',
-        emailHiddenBadge: 'الإيميل مخفي 🔒',
+        emailHiddenBadge: 'الإيميل مخفي',
         usernameLabel: 'الاسم المستعار (يظهر للخصوم فقط)',
         usernamePlaceholder: 'اكتب اسمك المستعار...',
         saveBtn: 'حفظ',
@@ -3968,23 +4061,23 @@
         usernameErrShort: 'كتب على الأقل حرفين.',
         leaderboardBtn: 'لوحة المتصدرين', puzzlesBtn: 'الألغاز اليومية', tutorialBtn: 'التدريب السريع',
         spectateBtn: 'المشاهدة المباشرة', themeLabel: 'ثيم الرقعة', audioLabel: 'الصوت والاهتزاز',
-        createPrivateBtn: 'إنشاء غرفة خاصة ونسخ الرابط 🔗', copyLinkBtn: 'نسخ الرابط',
+        createPrivateBtn: 'إنشاء غرفة خاصة ونسخ الرابط', copyLinkBtn: 'نسخ الرابط',
         waitingFriendPrivate: 'صيفط الرابط لصاحبك — غير يبرك عليه يدخل معاك مباشرة!',
         acceptBtn: 'قبول', declineBtn: 'رفض', tcTitle: 'اختر وقت المباراة',
         tcSub: 'السيرفر كيلاقيك مع خصم اختار نفس التوقيت.', tcBullet: 'رصاصة', tcBlitz: 'سريع',
         tcRapid: 'متوازن', tcClassic: 'كلاسيكي', tcUntimed: 'بلا وقت (مفتوح)',
         botLadderTitle: 'اختر مستوى البوت', botNovice: 'المبتدئ', botNoviceDesc: 'للتعلّم والتجربة',
         botGuard: 'الحارس', botGuardDesc: 'تكتيكي متوازن', botCmdr: 'القائد', botCmdrDesc: 'قراءة عميقة للرقعة',
-        botSultan: 'السلطان', botSultanDesc: 'أقوى محرك Yharez', addFriendReqBtn: '➕ طلب صداقة',
-        chatTitle: '💬 محادثة المباراة', chatPlaceholder: 'اكتب رسالة للخصم...', sendBtn: 'إرسال',
+        botSultan: 'السلطان', botSultanDesc: 'أقوى محرك Yharez', addFriendReqBtn: 'طلب صداقة',
+        chatTitle: 'محادثة المباراة', chatPlaceholder: 'اكتب رسالة للخصم...', sendBtn: 'إرسال',
         resignTitle: 'تأكيد الاستسلام', resignSub: 'واش متأكد بغيتي تستسلم فهاد المباراة؟',
         resignConfirmBtn: 'نعم، استسلام', tutTryBoard: 'جرّبها فوق الرقعة',
-        drawOfferReceived: '🤝 الخصم يعرض التعادل', replayBtn: '🎬 إعادة العرض', shareCardBtn: '📤 مشاركة البطاقة',
+        drawOfferReceived: 'الخصم يعرض التعادل', replayBtn: 'إعادة العرض', shareCardBtn: 'مشاركة البطاقة',
         dockHint: 'تلميح', dockChat: 'شات', dockDraw: 'تعادل', dockResign: 'استسلام',
-        rankSoldier: 'جندي', rankKnight: 'فارس', rankSayyaf: 'سياف', rankCmdr: 'قائد', rankVizier: 'وزير', rankSultan: 'سلطان',
+        onbTitle: 'إعداد ملفك الشخصي', onbSub: 'اختار صورتك واسمك المستعار اللي غيبان للخصوم.', onbStartBtn: 'ابدأ اللعب', gerChartTitle: 'تطور تصنيف جير', achTitle: 'الأوسمة', rankSoldier: 'جندي', rankKnight: 'فارس', rankSayyaf: 'سياف', rankCmdr: 'قائد', rankVizier: 'وزير', rankSultan: 'سلطان',
         noLiveMatches: 'ما كاين حتى ماتش لايف دابا — بدا أول ماتش!', watchBtn: 'مشاهدة',
-        puzzleSolved: '🎉 برافو! حليتي اللغز بنجاح!', puzzleWrong: 'حركة غير دقيقة — عاود جرّب!',
-        rematchBtn: '🔄 إعادة مع نفس الخصم', disconnectWarn: (sec) => `⚠️ الخصم قطع الاتصال — الفوز التلقائي بعد ${sec} ثانية`,
+        puzzleSolved: 'برافو! حليتي اللغز بنجاح!', puzzleWrong: 'حركة غير دقيقة — عاود جرّب!',
+        rematchBtn: 'إعادة مع نفس الخصم', disconnectWarn: (sec) => `الخصم قطع الاتصال — الفوز التلقائي بعد ${sec} ثانية`,
         timeoutWin: (w) => `انتهى الوقت! ${w} ربح`,
         signInPill: 'تسجيل الدخول بـ Google أو الإيميل',
         footerTag: '© 2026 Yharez — استراتيجية الملوك • جميع الحقوق محفوظة', drawerCopyright: '© 2026 Yharez • جميع الحقوق محفوظة',
@@ -4041,7 +4134,7 @@
         matchStart: 'الماتش عاد بدا...',
         btnPlayAgain: 'لعب ماتش جديد',
         inspectorDefault: 'اضغط على أي قطعة باش تشوف الحركات والقدرات الخاصة ديالها.',
-        inspPawnSideOpen: 'تجنب جانبي متاح (↔)', inspPawnSideClosed: 'تقدم للأمام / أكل قطري', inspBreakReady: '⚔ أكل أمامي!',
+        inspPawnSideOpen: 'تجنب جانبي متاح (↔)', inspPawnSideClosed: 'تقدم للأمام / أكل قطري', inspBreakReady: 'أكل أمامي!',
         inspRookLight: 'عمودي ↕ + خطوة ملك', inspRookDark: 'أفقي ↔ + خطوة ملك',
         inspBishopLight: 'أقطار + ↔2 بلا قفز', inspBishopDark: 'أقطار + ↕2 بلا قفز',
         inspKnight: 'قفزة L + خطوة قطرية واحدة', inspKing: 'خطوة لكل اتجاه + تبييت الأجنحة', inspQueen: 'أفقي + عمودي + قطري'
@@ -4068,7 +4161,7 @@
         drawerSignIn: 'Sign In',
         drawerProfile: 'My Profile',
         changePhoto: 'Choose photo from device',
-        emailHiddenBadge: 'Email hidden 🔒',
+        emailHiddenBadge: 'Email hidden',
         usernameLabel: 'Username (shown to opponents only)',
         usernamePlaceholder: 'Enter your username...',
         saveBtn: 'Save',
@@ -4076,23 +4169,23 @@
         usernameErrShort: 'Enter at least 2 characters.',
         leaderboardBtn: 'Leaderboard', puzzlesBtn: 'Daily Puzzles', tutorialBtn: 'Quick Tutorial',
         spectateBtn: 'Live Spectate', themeLabel: 'Board Theme', audioLabel: 'Sound & Haptics',
-        createPrivateBtn: 'Create Private Room & Link 🔗', copyLinkBtn: 'Copy Link',
+        createPrivateBtn: 'Create Private Room & Link', copyLinkBtn: 'Copy Link',
         waitingFriendPrivate: 'Send this link to your friend — one tap joins directly!',
         acceptBtn: 'Accept', declineBtn: 'Decline', tcTitle: 'Choose Time Control',
         tcSub: 'Matches you with an opponent on the same clock.', tcBullet: 'Bullet', tcBlitz: 'Blitz',
         tcRapid: 'Rapid', tcClassic: 'Classic', tcUntimed: 'Untimed (Open)',
         botLadderTitle: 'Choose Bot Level', botNovice: 'Novice', botNoviceDesc: 'Learn & explore',
         botGuard: 'Guardian', botGuardDesc: 'Balanced tactics', botCmdr: 'Commander', botCmdrDesc: 'Deep board vision',
-        botSultan: 'Sultan', botSultanDesc: 'Strongest Yharez engine', addFriendReqBtn: '➕ Add Friend',
-        chatTitle: '💬 Match Chat', chatPlaceholder: 'Message your opponent...', sendBtn: 'Send',
+        botSultan: 'Sultan', botSultanDesc: 'Strongest Yharez engine', addFriendReqBtn: 'Add Friend',
+        chatTitle: 'Match Chat', chatPlaceholder: 'Message your opponent...', sendBtn: 'Send',
         resignTitle: 'Confirm Resign', resignSub: 'Are you sure you want to resign this match?',
         resignConfirmBtn: 'Yes, Resign', tutTryBoard: 'Try on Board',
-        drawOfferReceived: '🤝 Opponent offers a draw', replayBtn: '🎬 Replay', shareCardBtn: '📤 Share Card',
+        drawOfferReceived: 'Opponent offers a draw', replayBtn: 'Replay', shareCardBtn: 'Share Card',
         dockHint: 'Hint', dockChat: 'Chat', dockDraw: 'Draw', dockResign: 'Resign',
-        rankSoldier: 'Soldier', rankKnight: 'Knight', rankSayyaf: 'Sayyaf', rankCmdr: 'Commander', rankVizier: 'Vizier', rankSultan: 'Sultan',
+        onbTitle: 'Set Up Your Profile', onbSub: 'Choose your photo and username shown to opponents.', onbStartBtn: 'Start Playing', gerChartTitle: 'Ger Progression', achTitle: 'Achievements', rankSoldier: 'Soldier', rankKnight: 'Knight', rankSayyaf: 'Sayyaf', rankCmdr: 'Commander', rankVizier: 'Vizier', rankSultan: 'Sultan',
         noLiveMatches: 'No live matches right now — start one!', watchBtn: 'Watch',
-        puzzleSolved: '🎉 Brilliant! Puzzle solved!', puzzleWrong: 'Not the best move — try again!',
-        rematchBtn: '🔄 Rematch', disconnectWarn: (sec) => `⚠️ Opponent disconnected — auto-win in ${sec}s`,
+        puzzleSolved: 'Brilliant! Puzzle solved!', puzzleWrong: 'Not the best move — try again!',
+        rematchBtn: 'Rematch', disconnectWarn: (sec) => `Opponent disconnected — auto-win in ${sec}s`,
         timeoutWin: (w) => `Time out! ${w} wins`,
         signInPill: 'Sign in with Google or Email',
         footerTag: '© 2026 Yharez — Strategy of Kings • All Rights Reserved', drawerCopyright: '© 2026 Yharez • All Rights Reserved',
@@ -4149,7 +4242,7 @@
         matchStart: 'Match started...',
         btnPlayAgain: 'Play Again',
         inspectorDefault: 'Tap any piece to view its legal moves and special Yharez abilities.',
-        inspPawnSideOpen: 'Side-step available (↔)', inspPawnSideClosed: 'Forward step / diagonal capture', inspBreakReady: '⚔ Front break!',
+        inspPawnSideOpen: 'Side-step available (↔)', inspPawnSideClosed: 'Forward step / diagonal capture', inspBreakReady: 'Front break!',
         inspRookLight: 'Vertical ↕ + 1-step King move', inspRookDark: 'Horizontal ↔ + 1-step King move',
         inspBishopLight: 'Diagonals + ↔2 slide', inspBishopDark: 'Diagonals + ↕2 slide',
         inspKnight: 'L-jump + 1-step diagonal', inspKing: '1-step any direction + Wing Castling', inspQueen: 'Horizontal + vertical + diagonal'
@@ -4176,7 +4269,7 @@
         drawerSignIn: 'Se connecter',
         drawerProfile: 'Mon profil',
         changePhoto: 'Choisir une photo sur l’appareil',
-        emailHiddenBadge: 'E-mail masqué 🔒',
+        emailHiddenBadge: 'E-mail masqué',
         usernameLabel: 'Pseudo (visible aux adversaires uniquement)',
         usernamePlaceholder: 'Entrez votre pseudo...',
         saveBtn: 'Enregistrer',
@@ -4184,23 +4277,23 @@
         usernameErrShort: 'Entrez au moins 2 caractères.',
         leaderboardBtn: 'Classement', puzzlesBtn: 'Défis du jour', tutorialBtn: 'Tutoriel rapide',
         spectateBtn: 'Matchs en direct', themeLabel: 'Thème du plateau', audioLabel: 'Son & Vibrations',
-        createPrivateBtn: 'Créer salle privée & lien 🔗', copyLinkBtn: 'Copier lien',
+        createPrivateBtn: 'Créer salle privée & lien', copyLinkBtn: 'Copier lien',
         waitingFriendPrivate: 'Partagez ce lien — un clic suffit pour rejoindre !',
         acceptBtn: 'Accepter', declineBtn: 'Refuser', tcTitle: 'Choisir la cadence',
         tcSub: 'Vous associe à un adversaire sur la même pendule.', tcBullet: 'Bullet', tcBlitz: 'Blitz',
         tcRapid: 'Rapide', tcClassic: 'Classique', tcUntimed: 'Sans pendule',
         botLadderTitle: 'Niveau du Bot', botNovice: 'Débutant', botNoviceDesc: 'Pour apprendre',
         botGuard: 'Gardien', botGuardDesc: 'Tactique équilibrée', botCmdr: 'Commandant', botCmdrDesc: 'Vision profonde',
-        botSultan: 'Sultan', botSultanDesc: 'Moteur Yharez max', addFriendReqBtn: '➕ Ajouter ami',
-        chatTitle: '💬 Chat du match', chatPlaceholder: 'Écrire à l’adversaire...', sendBtn: 'Envoyer',
+        botSultan: 'Sultan', botSultanDesc: 'Moteur Yharez max', addFriendReqBtn: 'Ajouter ami',
+        chatTitle: 'Chat du match', chatPlaceholder: 'Écrire à l’adversaire...', sendBtn: 'Envoyer',
         resignTitle: 'Confirmer l’abandon', resignSub: 'Voulez-vous vraiment abandonner cette partie ?',
         resignConfirmBtn: 'Oui, abandonner', tutTryBoard: 'Essayer sur le plateau',
-        drawOfferReceived: '🤝 L’adversaire propose nulle', replayBtn: '🎬 Revoir', shareCardBtn: '📤 Partager carte',
+        drawOfferReceived: 'L’adversaire propose nulle', replayBtn: 'Revoir', shareCardBtn: 'Partager carte',
         dockHint: 'Indice', dockChat: 'Chat', dockDraw: 'Nulle', dockResign: 'Abandon',
-        rankSoldier: 'Soldat', rankKnight: 'Cavalier', rankSayyaf: 'Sayyaf', rankCmdr: 'Commandant', rankVizier: 'Vizir', rankSultan: 'Sultan',
+        onbTitle: 'Configurez votre profil', onbSub: 'Choisissez votre photo et pseudo visible aux adversaires.', onbStartBtn: 'Commencer', gerChartTitle: 'Progression Ger', achTitle: 'Succès', rankSoldier: 'Soldat', rankKnight: 'Cavalier', rankSayyaf: 'Sayyaf', rankCmdr: 'Commandant', rankVizier: 'Vizir', rankSultan: 'Sultan',
         noLiveMatches: 'Aucun match en direct pour le moment.', watchBtn: 'Regarder',
-        puzzleSolved: '🎉 Bravo ! Défi réussi !', puzzleWrong: 'Pas le meilleur coup — réessayez !',
-        rematchBtn: '🔄 Revanche', disconnectWarn: (sec) => `⚠️ Adversaire déconnecté — victoire dans ${sec}s`,
+        puzzleSolved: 'Bravo ! Défi réussi !', puzzleWrong: 'Pas le meilleur coup — réessayez !',
+        rematchBtn: 'Revanche', disconnectWarn: (sec) => `Adversaire déconnecté — victoire dans ${sec}s`,
         timeoutWin: (w) => `Temps écoulé ! ${w} gagnent`,
         signInPill: 'Connexion avec Google ou E-mail',
         footerTag: '© 2026 Yharez — Stratégie des Rois • Tous droits réservés', drawerCopyright: '© 2026 Yharez • Tous droits réservés',
@@ -4257,7 +4350,7 @@
         matchStart: 'La partie commence...',
         btnPlayAgain: 'Nouvelle partie',
         inspectorDefault: 'Touchez une pièce pour voir ses coups légaux et ses capacités spéciales.',
-        inspPawnSideOpen: 'Esquive latérale disponible (↔)', inspPawnSideClosed: 'Avance / capture diagonale', inspBreakReady: '⚔ Percée prête !',
+        inspPawnSideOpen: 'Esquive latérale disponible (↔)', inspPawnSideClosed: 'Avance / capture diagonale', inspBreakReady: 'Percée prête !',
         inspRookLight: 'Vertical ↕ + 1 case Roi', inspRookDark: 'Horizontal ↔ + 1 case Roi',
         inspBishopLight: 'Diagonales + ↔2', inspBishopDark: 'Diagonales + ↕2',
         inspKnight: 'Saut en L + 1 case diagonale', inspKing: '1 case partout + Roque d’aile', inspQueen: 'Horizontal + vertical + diagonal'
@@ -4284,7 +4377,7 @@
         drawerSignIn: 'Iniciar sesión',
         drawerProfile: 'Mi perfil',
         changePhoto: 'Elegir foto del dispositivo',
-        emailHiddenBadge: 'Correo oculto 🔒',
+        emailHiddenBadge: 'Correo oculto',
         usernameLabel: 'Apodo (visible solo para rivales)',
         usernamePlaceholder: 'Escribe tu apodo...',
         saveBtn: 'Guardar',
@@ -4292,23 +4385,23 @@
         usernameErrShort: 'Escribe al menos 2 caracteres.',
         leaderboardBtn: 'Clasificación', puzzlesBtn: 'Retos diarios', tutorialBtn: 'Tutorial rápido',
         spectateBtn: 'Ver en vivo', themeLabel: 'Tema del tablero', audioLabel: 'Sonido y vibración',
-        createPrivateBtn: 'Crear sala privada y enlace 🔗', copyLinkBtn: 'Copiar enlace',
+        createPrivateBtn: 'Crear sala privada y enlace', copyLinkBtn: 'Copiar enlace',
         waitingFriendPrivate: 'Envía este enlace a tu amigo para unirse al instante.',
         acceptBtn: 'Aceptar', declineBtn: 'Rechazar', tcTitle: 'Elegir control de tiempo',
         tcSub: 'Te empareja con un rival en el mismo reloj.', tcBullet: 'Bala', tcBlitz: 'Blitz',
         tcRapid: 'Rápida', tcClassic: 'Clásica', tcUntimed: 'Sin reloj',
         botLadderTitle: 'Nivel del Bot', botNovice: 'Novato', botNoviceDesc: 'Para aprender',
         botGuard: 'Guardián', botGuardDesc: 'Táctica equilibrada', botCmdr: 'Comandante', botCmdrDesc: 'Visión profunda',
-        botSultan: 'Sultán', botSultanDesc: 'Motor Yharez máximo', addFriendReqBtn: '➕ Añadir amigo',
-        chatTitle: '💬 Chat de partida', chatPlaceholder: 'Escribe al rival...', sendBtn: 'Enviar',
+        botSultan: 'Sultán', botSultanDesc: 'Motor Yharez máximo', addFriendReqBtn: 'Añadir amigo',
+        chatTitle: 'Chat de partida', chatPlaceholder: 'Escribe al rival...', sendBtn: 'Enviar',
         resignTitle: 'Confirmar rendición', resignSub: '¿Seguro que quieres rendirte en esta partida?',
         resignConfirmBtn: 'Sí, rendirse', tutTryBoard: 'Probar en el tablero',
-        drawOfferReceived: '🤝 El rival ofrece tablas', replayBtn: '🎬 Repetición', shareCardBtn: '📤 Compartir tarjeta',
+        drawOfferReceived: 'El rival ofrece tablas', replayBtn: 'Repetición', shareCardBtn: 'Compartir tarjeta',
         dockHint: 'Pista', dockChat: 'Chat', dockDraw: 'Tablas', dockResign: 'Rendirse',
-        rankSoldier: 'Soldado', rankKnight: 'Jinete', rankSayyaf: 'Sayyaf', rankCmdr: 'Comandante', rankVizier: 'Visir', rankSultan: 'Sultán',
+        onbTitle: 'Configura tu perfil', onbSub: 'Elige tu foto y apodo visible para tus rivales.', onbStartBtn: 'Empezar a jugar', gerChartTitle: 'Progreso Ger', achTitle: 'Logros', rankSoldier: 'Soldado', rankKnight: 'Jinete', rankSayyaf: 'Sayyaf', rankCmdr: 'Comandante', rankVizier: 'Visir', rankSultan: 'Sultán',
         noLiveMatches: 'No hay partidas en vivo ahora mismo.', watchBtn: 'Ver',
-        puzzleSolved: '🎉 ¡Excelente! ¡Reto resuelto!', puzzleWrong: 'No es la mejor jugada — ¡intenta otra!',
-        rematchBtn: '🔄 Revancha', disconnectWarn: (sec) => `⚠️ Rival desconectado — victoria en ${sec}s`,
+        puzzleSolved: '¡Excelente! ¡Reto resuelto!', puzzleWrong: 'No es la mejor jugada — ¡intenta otra!',
+        rematchBtn: 'Revancha', disconnectWarn: (sec) => `Rival desconectado — victoria en ${sec}s`,
         timeoutWin: (w) => `¡Tiempo agotado! ${w} ganan`,
         signInPill: 'Iniciar sesión con Google o Correo',
         footerTag: '© 2026 Yharez — Estrategia de Reyes • Todos los derechos reservados', drawerCopyright: '© 2026 Yharez • Todos los derechos reservados',
@@ -4365,7 +4458,7 @@
         matchStart: 'La partida comienza...',
         btnPlayAgain: 'Jugar de nuevo',
         inspectorDefault: 'Toca una pieza para ver sus movimientos legales y habilidades especiales.',
-        inspPawnSideOpen: 'Esquive lateral disponible (↔)', inspPawnSideClosed: 'Avance / captura diagonal', inspBreakReady: '⚔ ¡Ataque frontal!',
+        inspPawnSideOpen: 'Esquive lateral disponible (↔)', inspPawnSideClosed: 'Avance / captura diagonal', inspBreakReady: '¡Ataque frontal!',
         inspRookLight: 'Vertical ↕ + 1 paso Rey', inspRookDark: 'Horizontal ↔ + 1 paso Rey',
         inspBishopLight: 'Diagonales + ↔2', inspBishopDark: 'Diagonales + ↕2',
         inspKnight: 'Salto en L + 1 paso diagonal', inspKing: '1 paso en cualquier dirección + Enroque', inspQueen: 'Horizontal + vertical + diagonal'
@@ -4507,7 +4600,7 @@
       if (typeof soundEnabled !== 'undefined') soundEnabled = audioEnabled;
       const ic = document.getElementById('audioToggleIcon');
       const st = document.getElementById('audioToggleState');
-      if (ic) ic.textContent = audioEnabled ? '🔊' : '🔇';
+      if (ic) ic.classList.toggle('opacity-40', !audioEnabled);
       if (st) {
         st.textContent = audioEnabled ? 'ON' : 'OFF';
         st.className = audioEnabled
@@ -4543,26 +4636,26 @@
     });
     updateThemeButtons();
 
-    // Rank Tiers Helper
+    // Rank Tiers Helper (Clean Roman Tier Badges — ZERO Emojis!)
     function getGerRank(ger) {
       const t = (typeof I18N !== 'undefined' && I18N[currentLang]) ? I18N[currentLang] : {};
       const g = typeof ger === 'number' ? ger : 1000;
-      if (g >= 2000) return { icon: '👑', label: t.rankSultan || 'سلطان' };
-      if (g >= 1750) return { icon: '۞', label: t.rankVizier || 'وزير' };
-      if (g >= 1500) return { icon: '🦅', label: t.rankCmdr || 'قائد' };
-      if (g >= 1300) return { icon: '⚔️', label: t.rankSayyaf || 'سياف' };
-      if (g >= 1100) return { icon: '🐪', label: t.rankKnight || 'فارس' };
-      return { icon: '🛡️', label: t.rankSoldier || 'جندي' };
+      if (g >= 2000) return { icon: 'VI', label: t.rankSultan || 'سلطان', min: 2000, next: null, nextLabel: null };
+      if (g >= 1750) return { icon: 'V', label: t.rankVizier || 'وزير', min: 1750, next: 2000, nextLabel: t.rankSultan || 'سلطان' };
+      if (g >= 1500) return { icon: 'IV', label: t.rankCmdr || 'قائد', min: 1500, next: 1750, nextLabel: t.rankVizier || 'وزير' };
+      if (g >= 1300) return { icon: 'III', label: t.rankSayyaf || 'سياف', min: 1300, next: 1500, nextLabel: t.rankCmdr || 'قائد' };
+      if (g >= 1100) return { icon: 'II', label: t.rankKnight || 'فارس', min: 1100, next: 1300, nextLabel: t.rankSayyaf || 'سياف' };
+      return { icon: 'I', label: t.rankSoldier || 'جندي', min: 0, next: 1100, nextLabel: t.rankKnight || 'فارس' };
     }
 
-    // Achievements & Anti-Farming
+    // Achievements & Anti-Farming (ZERO Emojis!)
     const ACH_META = {
-      first_win:       { icon: '🏆', label: 'First Win' },
-      vizier_slayer:   { icon: '💀', label: 'Vizier Slayer' },
-      standoff_break:  { icon: '⚔️', label: 'Standoff' },
-      wing_castle:     { icon: '🏰', label: 'Wing Castle' },
-      streak_3:        { icon: '🔥', label: '3x Streak' },
-      master_1500:     { icon: '👑', label: '1500+ Ger' }
+      first_win:       { label: 'First Win' },
+      vizier_slayer:   { label: 'Vizier Slayer' },
+      standoff_break:  { label: 'Standoff Breaker' },
+      wing_castle:     { label: 'Wing Castler' },
+      streak_3:        { label: '3x Win Streak' },
+      master_1500:     { label: '1500+ Ger' }
     };
     function unlockAchievement(id) {
       if (!currentUser) return;
@@ -4593,33 +4686,61 @@
     renderProfileUI = function() {
       origRenderProfileUI();
       if (!currentUser) return;
-      const rk = getGerRank(currentUser.elo || 1000);
-      const rIc = document.getElementById('profileRankIcon');
+      const t = I18N[currentLang];
+      const ger = currentUser.elo || 1000;
+      const rk = getGerRank(ger);
       const rTi = document.getElementById('profileRankTitle');
       const rWr = document.getElementById('profileWinRate');
-      if (rIc) rIc.textContent = rk.icon;
+      const rNext = document.getElementById('profileNextRankText');
+      const rBar = document.getElementById('rankProgressBar');
       if (rTi) rTi.textContent = rk.label;
       const tot = (currentUser.wins || 0) + (currentUser.losses || 0) + (currentUser.draws || 0);
-      if (rWr) rWr.textContent = tot > 0 ? `${Math.round(((currentUser.wins || 0) / tot) * 100)}% Win (${tot})` : '0%';
+      if (rWr) rWr.textContent = tot > 0 ? `${Math.round(((currentUser.wins || 0) / tot) * 100)}% (${tot})` : '0%';
+      if (rk.next) {
+        const span = Math.max(1, rk.next - Math.max(900, rk.min));
+        const pct = Math.max(5, Math.min(100, ((ger - Math.max(900, rk.min)) / span) * 100));
+        if (rBar) rBar.style.width = `${pct.toFixed(1)}%`;
+        if (rNext) rNext.textContent = `${Math.max(0, rk.next - ger)} ${t.ratingUnit} -> ${rk.nextLabel}`;
+      } else {
+        if (rBar) rBar.style.width = '100%';
+        if (rNext) rNext.textContent = rk.label;
+      }
 
       const svg = document.getElementById('gerSparkline');
+      const rangeEl = document.getElementById('gerChartRange');
       if (svg) {
         const hist = (Array.isArray(currentUser.gerHistory) && currentUser.gerHistory.length >= 2)
-          ? currentUser.gerHistory : [1000, currentUser.elo || 1000];
-        const minG = Math.min(...hist) - 10, maxG = Math.max(...hist) + 10;
-        const pts = hist.map((v, i) => {
-          const x = (i / Math.max(1, hist.length - 1)) * 116 + 2;
-          const y = 26 - ((v - minG) / Math.max(1, maxG - minG)) * 22;
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        svg.innerHTML = `<polyline fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
+          ? currentUser.gerHistory : [1000, ger];
+        const lo = Math.min(...hist), hi = Math.max(...hist);
+        const pad = Math.max(15, Math.round((hi - lo) * 0.25));
+        const minG = lo - pad, maxG = hi + pad;
+        if (rangeEl) rangeEl.textContent = `${lo} - ${hi} ${t.ratingUnit}`;
+        const coords = hist.map((v, i) => {
+          const x = (i / Math.max(1, hist.length - 1)) * 284 + 8;
+          const y = 72 - ((v - minG) / Math.max(1, maxG - minG)) * 58;
+          return { x, y };
+        });
+        const linePts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+        const areaPts = `8,74 ${linePts} 292,74`;
+        const last = coords[coords.length - 1];
+        svg.innerHTML = `
+          <defs><linearGradient id="gerAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.02"/></linearGradient></defs>
+          <line x1="8" y1="16" x2="292" y2="16" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="8" y1="45" x2="292" y2="45" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="8" y1="74" x2="292" y2="74" stroke="#1e293b" stroke-width="1"/>
+          <polygon fill="url(#gerAreaGrad)" points="${areaPts}"/>
+          <polyline fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>
+          <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+        `;
       }
       const achBox = document.getElementById('profileAchievements');
+      const achSec = document.getElementById('achievementsSection');
       if (achBox) {
         const list = Array.isArray(currentUser.achievements) ? currentUser.achievements : [];
+        if (achSec) achSec.classList.toggle('hidden', list.length === 0);
         achBox.innerHTML = list.map(id => {
           const m = ACH_META[id];
-          return m ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200 text-[10px] font-bold">${m.icon} ${m.label}</span>` : '';
+          return m ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-200 text-[11px] font-bold">${m.label}</span>` : '';
         }).join('');
       }
     };
@@ -4709,7 +4830,7 @@
       const myName = currentUser ? currentUser.name : (mySide === 'w' ? t.whiteName : t.blackName);
       const myGer = currentUser ? (currentUser.elo || 1000) : 1000;
       const myRk = getGerRank(myGer);
-      let oppName = t.blackName, oppGer = 1000, oppAvatar = '🤖';
+      let oppName = t.blackName, oppGer = 1000, oppAvatar = 'B';
       if (currentGameMode === 'online') {
         oppName = onlineOpponentName || (oppSide === 'w' ? t.whiteName : t.blackName);
         oppGer = onlineOpponentElo || 1000;
@@ -4718,10 +4839,10 @@
         const bNames = { 1: t.botNovice, 2: t.botGuard, 3: t.botCmdr, 4: t.botSultan };
         oppName = bNames[currentBotLevel] || 'Bot';
         oppGer = BOT_LEVEL_GER[currentBotLevel] || 1100;
-        oppAvatar = '🤖';
+        oppAvatar = 'B';
       } else {
         oppName = oppSide === 'w' ? t.whiteName : t.blackName;
-        oppAvatar = oppSide === 'w' ? '♔' : '♚';
+        oppAvatar = oppSide === 'w' ? 'W' : 'B';
       }
       const oppRk = getGerRank(oppGer);
 
@@ -5125,7 +5246,7 @@
           return `<div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
             <div class="flex items-center gap-2 min-w-0">
               <span class="w-5 text-center text-xs font-black ${idx < 3 ? 'text-amber-300' : 'text-slate-500'}">#${idx + 1}</span>
-              <span>${rk.icon}</span>
+              <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">${rk.icon}</span>
               <span class="text-xs font-extrabold text-slate-100 truncate">${(p.name || 'Player').replace(/</g, '&lt;')}</span>
             </div>
             <span class="text-xs font-black text-amber-300 shrink-0">${p.elo || 1000} ${I18N[currentLang].ratingUnit}</span>
@@ -5135,71 +5256,13 @@
     });
     document.getElementById('btnCloseLeaderboard').addEventListener('click', () => document.getElementById('leaderboardModal').classList.add('hidden'));
 
-    // Daily Yharez Puzzles
-    const YHAREZ_PUZZLES = [
-      { id: 1, title: '⚔️ Sayyaf Slide Mate (↔2)', pieces: [{r:0,c:4,t:'K',col:'b'},{r:1,c:3,t:'P',col:'b'},{r:1,c:5,t:'P',col:'b'},{r:0,c:0,t:'B',col:'w'},{r:7,c:4,t:'K',col:'w'},{r:2,c:4,t:'R',col:'w'}], desc: 'White to move — find the winning strike!' },
-      { id: 2, title: '🐪 Camel Royal Diagonal', pieces: [{r:0,c:7,t:'K',col:'b'},{r:1,c:6,t:'P',col:'b'},{r:1,c:7,t:'P',col:'b'},{r:2,c:5,t:'N',col:'w'},{r:2,c:6,t:'Q',col:'w'},{r:7,c:4,t:'K',col:'w'}], desc: 'Use the Camel + Vizier checkmate!' },
-      { id: 3, title: '♜ Al-Sarh Vertical Strike', pieces: [{r:0,c:0,t:'K',col:'b'},{r:1,c:1,t:'P',col:'b'},{r:4,c:0,t:'R',col:'w'},{r:2,c:2,t:'K',col:'w'}], desc: 'Light-square Al-Sarh slides vertically!' }
-    ];
-    let activePuzzle = null;
-    function getPuzzleStreak() { try { return parseInt(localStorage.getItem('yharez_puz_streak') || '0', 10); } catch (e) { return 0; } }
-    function updatePuzzleBadge() {
-      const b = document.getElementById('puzzleStreakBadge');
-      if (b) b.textContent = `🔥 ${getPuzzleStreak()}`;
-    }
-    updatePuzzleBadge();
-
-    document.getElementById('drawerBtnPuzzles').addEventListener('click', () => {
-      homeMenuDrawer.classList.add('hidden');
-      document.getElementById('puzzlesStreakText').textContent = `🔥 Streak: ${getPuzzleStreak()}`;
-      const list = document.getElementById('puzzlesList');
-      list.innerHTML = YHAREZ_PUZZLES.map(pz => `
-        <button type="button" data-puz-id="${pz.id}" class="puz-start-btn w-full royal-card rounded-xl p-3 text-start transition active:scale-95">
-          <div class="text-xs font-black text-amber-200">${pz.title}</div>
-          <div class="text-[10px] text-slate-400 mt-0.5">${pz.desc}</div>
-        </button>`).join('');
-      list.querySelectorAll('.puz-start-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const pid = parseInt(btn.getAttribute('data-puz-id'), 10);
-          const pz = YHAREZ_PUZZLES.find(x => x.id === pid);
-          if (!pz) return;
-          activePuzzle = pz;
-          document.getElementById('puzzlesModal').classList.add('hidden');
-          openGameScreen('pvp', false);
-          state.board = Array.from({ length: 8 }, () => Array(8).fill(null));
-          for (const pc of pz.pieces) state.board[pc.r][pc.c] = { type: pc.t, color: pc.col, moved: true };
-          state.turn = 'w';
-          document.getElementById('puzzleBannerText').textContent = pz.title;
-          document.getElementById('puzzleBanner').classList.remove('hidden');
-          updateUI(); drawBoard();
-        });
-      });
-      document.getElementById('puzzlesModal').classList.remove('hidden');
-    });
-    document.getElementById('btnClosePuzzles').addEventListener('click', () => document.getElementById('puzzlesModal').classList.add('hidden'));
-    document.getElementById('btnExitPuzzle').addEventListener('click', () => {
-      activePuzzle = null;
-      document.getElementById('puzzleBanner').classList.add('hidden');
-      openHomeScreen();
-    });
-    function checkActivePuzzleProgress() {
-      if (!activePuzzle) return;
-      if (state.gameOver && state.winner === 'w') {
-        const ns = getPuzzleStreak() + 1;
-        try { localStorage.setItem('yharez_puz_streak', String(ns)); } catch (e) {}
-        updatePuzzleBadge();
-        document.getElementById('puzzleBannerText').textContent = I18N[currentLang].puzzleSolved;
-        activePuzzle = null;
-      }
-    }
-
     // Interactive Quick Tutorial (5 Steps)
     const TUT_STEPS = [
-      { emoji: '🐪', ar: ['الجمل (Camel)', 'يقفز بحرف L مثل الفارس + يقدر يتحرك خطوة قطرية واحدة لنفس اللون!'], en: ['Camel', 'Jumps in an L-shape PLUS can step 1 square diagonally!'] },
-      { emoji: '⚔️', ar: ['السياف (Sayyaf)', 'يتحرك على الأقطار + انزلاق مستقيم مربعين بدون قفز (مربع أبيض ↔2، مربع أسود ↕2).'], en: ['Sayyaf', 'Slides diagonally PLUS a 2-square color-preserving straight slide (light ↔2, dark ↕2).'] },
-      { emoji: '♜', ar: ['الصّرح (Al-Sarh)', 'على المربع الأبيض عمودياً ↕، وعلى الأسود أفقياً ↔ + خطوة ملك فـ 8 اتجاهات!'], en: ['Al-Sarh', 'Slides vertically ↕ on light squares, horizontally ↔ on dark squares + 1-step King move!'] },
-      { emoji: '🛡️', ar: ['البيدق وكسر الجمود', 'قفزة للأمام ↑2 أو للخلف ↓2 مرة واحدة، وتجنب جانبي ↔، وكسر الجمود فـ نصفك الدفاعي!'], en: ['Pawn & Standoff', 'One-time ↑2 or ↓2 leap, side-step ↔, flank break, and Home-Territory Standoff!'] },
-      { emoji: '👑', ar: ['تبييت الأجنحة والترقية الملكية', 'الملك كيبيّت مرة يمين ومرة يسار، والبيدق فآخر صف كيختار بين 4 ترقيات ملكية!'], en: ['Wing Castling & Royal Promotion', 'King can Wing-Castle once right & left; Pawns choose from 4 Royal Promotions!'] }
+      { emoji: 'N', ar: ['الجمل (Camel)', 'يقفز بحرف L مثل الفارس + يقدر يتحرك خطوة قطرية واحدة لنفس اللون!'], en: ['Camel', 'Jumps in an L-shape PLUS can step 1 square diagonally!'] },
+      { emoji: 'B', ar: ['السياف (Sayyaf)', 'يتحرك على الأقطار + انزلاق مستقيم مربعين بدون قفز (مربع أبيض ↔2، مربع أسود ↕2).'], en: ['Sayyaf', 'Slides diagonally PLUS a 2-square color-preserving straight slide (light ↔2, dark ↕2).'] },
+      { emoji: 'R', ar: ['الصّرح (Al-Sarh)', 'على المربع الأبيض عمودياً ↕، وعلى الأسود أفقياً ↔ + خطوة ملك فـ 8 اتجاهات!'], en: ['Al-Sarh', 'Slides vertically ↕ on light squares, horizontally ↔ on dark squares + 1-step King move!'] },
+      { emoji: 'P', ar: ['البيدق وكسر الجمود', 'قفزة للأمام ↑2 أو للخلف ↓2 مرة واحدة، وتجنب جانبي ↔، وكسر الجمود فـ نصفك الدفاعي!'], en: ['Pawn & Standoff', 'One-time ↑2 or ↓2 leap, side-step ↔, flank break, and Home-Territory Standoff!'] },
+      { emoji: 'K', ar: ['تبييت الأجنحة والترقية الملكية', 'الملك كيبيّت مرة يمين ومرة يسار، والبيدق فآخر صف كيختار بين 4 ترقيات ملكية!'], en: ['Wing Castling & Royal Promotion', 'King can Wing-Castle once right & left; Pawns choose from 4 Royal Promotions!'] }
     ];
     let tutIdx = 0;
     function renderTutorialStep() {
@@ -5240,7 +5303,7 @@
         }
         list.innerHTML = arr.map(m => `
           <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
-            <div><div class="text-xs font-extrabold text-amber-200">⚔️ ${(m.white || 'Live').replace(/</g, '&lt;')}</div><div class="text-[10px] text-slate-400">${m.tc || '5+0'}</div></div>
+            <div><div class="text-xs font-extrabold text-amber-200">${(m.white || 'Live').replace(/</g, '&lt;')}</div><div class="text-[10px] text-slate-400">${m.tc || '5+0'}</div></div>
             <button type="button" data-spec-code="${m.code}" class="spec-watch-btn gold-cta text-slate-950 font-black text-[10px] px-3 py-1 rounded-lg">${I18N[currentLang].watchBtn}</button>
           </div>`).join('');
         list.querySelectorAll('.spec-watch-btn').forEach(b => {
@@ -5271,7 +5334,7 @@
           const msg = snap.val();
           if (!msg || !msg.fromName) return;
           pendingInboxMsg = msg;
-          document.getElementById('liveChallengeTitle').textContent = msg.type === 'challenge' ? '⚔️ Challenge!' : '➕ Friend Request';
+          document.getElementById('liveChallengeTitle').textContent = msg.type === 'challenge' ? 'Match Challenge' : 'Friend Request';
           document.getElementById('liveChallengeSub').textContent = `${msg.fromName} (${msg.fromElo || 1000} ${I18N[currentLang].ratingUnit})`;
           document.getElementById('liveChallengeBanner').classList.remove('hidden');
         });
