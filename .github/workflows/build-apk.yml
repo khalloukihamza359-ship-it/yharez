@@ -30,7 +30,7 @@ jobs:
       - name: Prepare web bundle (www/)
         run: npm run prepare:www
 
-      - name: Configure safe native auth and add Android project
+      - name: Configure native Google Auth and add Android project
         run: |
           python3 - << 'PYEOF'
           import json
@@ -40,15 +40,20 @@ jobs:
           cfg["plugins"]["FirebaseAuthentication"]["providers"] = ["google.com"]
           with open("capacitor.config.json", "w", encoding="utf-8") as f:
               json.dump(cfg, f, indent=2)
-          with open("google-services.json", "r", encoding="utf-8") as f:
-              gs = json.load(f)
-          clients = gs.get("client", [{}])[0].get("oauth_client", [])
-          web_ids = [c.get("client_id") for c in clients if c.get("client_type") == 3]
-          print("google-services.json oauth_client count:", len(clients), "web_client_ids:", len(web_ids))
           PYEOF
           if [ ! -d "android" ]; then
             npx cap add android
           fi
+          python3 - << 'PYEOF'
+          p = "android/variables.gradle"
+          with open(p, "r", encoding="utf-8") as f:
+              v = f.read()
+          if "rgcfaIncludeGoogle" not in v:
+              idx = v.rfind("}")
+              v = v[:idx] + "    rgcfaIncludeGoogle = true\n" + v[idx:]
+              with open(p, "w", encoding="utf-8") as f:
+                  f.write(v)
+          PYEOF
           cp google-services.json android/app/google-services.json
           mkdir -p "$HOME/.android"
           cp yharez-debug.keystore "$HOME/.android/debug.keystore"
@@ -97,11 +102,11 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Yharez-Standalone-v5.6.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Yharez-Standalone-v5.7.apk
 
       - name: Upload Yharez Standalone APK
         uses: actions/upload-artifact@v4
         with:
           name: Yharez-Standalone-APK
-          path: Yharez-Standalone-v5.6.apk
+          path: Yharez-Standalone-v5.7.apk
           retention-days: 30
