@@ -27,10 +27,21 @@ jobs:
       - name: Install Capacitor dependencies
         run: npm install
 
-      - name: Prepare web bundle (www/)
-        run: npm run prepare:www
+      - name: Prepare web bundle (www/) and fix crest path
+        run: |
+          npm run prepare:www
+          python3 - << 'PYEOF'
+          with open("www/index.html", "r", encoding="utf-8") as f:
+              h = f.read()
+          h = h.replace(
+              'src="user_uploaded_files/ttl=63d/tool_generated/watermarked_img_8429790918761813178.png"',
+              'src="crest.webp"'
+          )
+          with open("www/index.html", "w", encoding="utf-8") as f:
+              f.write(h)
+          PYEOF
 
-      - name: Configure native Google Auth and add Android project
+      - name: Configure native Google Auth, signing keystore, and Android project
         run: |
           python3 - << 'PYEOF'
           import json
@@ -53,10 +64,24 @@ jobs:
               v = v[:idx] + "    rgcfaIncludeGoogle = true\n" + v[idx:]
               with open(p, "w", encoding="utf-8") as f:
                   f.write(v)
+          g = "android/app/build.gradle"
+          with open(g, "r", encoding="utf-8") as f:
+              bg = f.read()
+          signing_block = """    signingConfigs {
+        debug {
+            storeFile file("../../yharez-debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+"""
+          if "yharez-debug.keystore" not in bg:
+              bg = bg.replace("    buildTypes {", signing_block + "    buildTypes {", 1)
+              with open(g, "w", encoding="utf-8") as f:
+                  f.write(bg)
           PYEOF
           cp google-services.json android/app/google-services.json
-          mkdir -p "$HOME/.android"
-          cp yharez-debug.keystore "$HOME/.android/debug.keystore"
           npx cap sync android
 
       - name: Create icon background and generate native assets
@@ -95,18 +120,18 @@ jobs:
                   f.write(s)
           PYEOF
 
-      - name: Build Standalone APK
+      - name: Build Standalone APK and verify SHA-1
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-
-      - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Yharez-Standalone-v5.7.apk
+          cd ..
+          cp android/app/build/outputs/apk/debug/app-debug.apk Yharez-Standalone-v5.8.apk
+          keytool -printcert -jarfile Yharez-Standalone-v5.8.apk | grep SHA1
 
       - name: Upload Yharez Standalone APK
         uses: actions/upload-artifact@v4
         with:
           name: Yharez-Standalone-APK
-          path: Yharez-Standalone-v5.7.apk
+          path: Yharez-Standalone-v5.8.apk
           retention-days: 30
