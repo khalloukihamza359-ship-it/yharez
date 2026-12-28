@@ -4117,8 +4117,17 @@
         return;
       }
       try {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        await fbAuth.signInWithPopup(provider);
+        const isNativeCap = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+        if (isNativeCap && window.Capacitor.Plugins && window.Capacitor.Plugins.FirebaseAuthentication) {
+          const res = await window.Capacitor.Plugins.FirebaseAuthentication.signInWithGoogle();
+          const idToken = res && res.credential && res.credential.idToken;
+          if (!idToken) throw new Error('Missing Google ID token');
+          const credential = firebase.auth.GoogleAuthProvider.credential(idToken);
+          await fbAuth.signInWithCredential(credential);
+        } else {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          await fbAuth.signInWithPopup(provider);
+        }
         showAuthError('');
       } catch (err) {
         if (err && err.code === 'auth/unauthorized-domain') {
@@ -4168,6 +4177,9 @@
           await fbDb.ref('users/' + currentUser.uid).update({ online: false });
         }
         if (fbReady && fbAuth) await fbAuth.signOut();
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.FirebaseAuthentication) {
+          await window.Capacitor.Plugins.FirebaseAuthentication.signOut().catch(() => {});
+        }
       } catch (e) {}
       detachOnlineRoom();
       pendingEditPhoto = null;
@@ -4701,11 +4713,7 @@
       if (chatIn && t.chatPlaceholder) chatIn.placeholder = t.chatPlaceholder;
       const authPassInput = document.getElementById('authPassInput');
       if (authPassInput && t.passPlaceholder) authPassInput.placeholder = t.passPlaceholder;
-      const isNativeCap = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
-      const gBtn = document.getElementById('btnDemoGoogleLogin');
-      const gDiv = document.getElementById('authOrEmailDivider');
-      if (gBtn) gBtn.classList.toggle('hidden', isNativeCap);
-      if (gDiv) gDiv.classList.toggle('hidden', isNativeCap);
+
       if (addFriendInput) addFriendInput.placeholder = t.addFriendPlaceholder;
 
       const btnPlayAgainEl = document.getElementById('btnPlayAgain');

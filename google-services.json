@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1082842397438",
+    "firebase_url": "https://yharez-default-rtdb.firebaseio.com",
+    "project_id": "yharez",
+    "storage_bucket": "yharez.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1082842397438:android:35c0d4b04ed56260afc3af",
+        "android_client_info": {
+          "package_name": "com.yharez.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1082842397438-svr5u9v38pskb7vr5llht3ir3o3q6437.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.yharez.app",
+            "certificate_hash": "6bb773906696882374de575e75d700f961abba6f"
+          }
+        },
+        {
+          "client_id": "1082842397438-91rmvqr1k89kc8crlr0jqhat1375rg7k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQiUCPBAiA4eG-bu3Zau3dDHCIpxti0yw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1082842397438-91rmvqr1k89kc8crlr0jqhat1375rg7k.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
