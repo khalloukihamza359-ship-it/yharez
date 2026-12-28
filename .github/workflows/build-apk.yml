@@ -1,0 +1,80 @@
+name: Build Standalone Yharez APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17 (for Capacitor 6 / Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Capacitor dependencies
+        run: npm install
+
+      - name: Prepare web bundle (www/)
+        run: npm run prepare:www
+
+      - name: Add Android native project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Generate native Yharez app icons and splash screen
+        run: |
+          npx capacitor-assets generate --android \
+            --iconBackgroundColor '#0B0F19' \
+            --iconBackgroundColorDark '#0B0F19' \
+            --splashBackgroundColor '#0B0F19' \
+            --splashBackgroundColorDark '#0B0F19'
+
+      - name: Configure dark status bar theme
+        run: |
+          python3 - << 'PYEOF'
+          import os, re
+          styles_path = "android/app/src/main/res/values/styles.xml"
+          if os.path.exists(styles_path):
+              with open(styles_path, "r", encoding="utf-8") as f:
+                  s = f.read()
+              if "android:statusBarColor" not in s:
+                  s = s.replace(
+                      "</style>",
+                      '        <item name="android:statusBarColor">#0B0F19</item>\n        <item name="android:navigationBarColor">#0B0F19</item>\n    </style>',
+                      1
+                  )
+              with open(styles_path, "w", encoding="utf-8") as f:
+                  f.write(s)
+          PYEOF
+
+      - name: Build Standalone APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Yharez-Standalone-v5.2.apk
+
+      - name: Upload Yharez Standalone APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yharez-Standalone-APK
+          path: Yharez-Standalone-v5.2.apk
+          retention-days: 30
