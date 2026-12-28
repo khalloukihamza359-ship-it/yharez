@@ -140,7 +140,7 @@
       <!-- AAA 3D Sculpted Metallic Gold Yharez Crest -->
       <div class="relative -mb-2 flex items-center justify-center">
         <div class="absolute w-44 h-44 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
-        <img src="crest.webp" alt="شعار Yharez الملكي الذهبي" class="crest-hero-img relative w-48 h-48 sm:w-52 sm:h-52 object-contain select-none pointer-events-none" />
+        <img src="user_uploaded_files/ttl=63d/tool_generated/watermarked_img_8429790918761813178.png" alt="شعار Yharez الملكي الذهبي" class="crest-hero-img relative w-48 h-48 sm:w-52 sm:h-52 object-contain select-none pointer-events-none" />
       </div>
 
       <h1 class="yharez-title-gold text-4xl sm:text-5xl font-black tracking-[0.12em] leading-none mt-1">YHAREZ</h1>
@@ -473,7 +473,7 @@
           <span data-i18n="continueGoogle">متابعة بحساب Google</span>
         </button>
 
-        <div class="flex items-center gap-2 text-[10px] text-slate-500 font-bold">
+        <div id="authOrEmailDivider" class="flex items-center gap-2 text-[10px] text-slate-500 font-bold">
           <span class="flex-1 h-px bg-slate-800"></span>
           <span data-i18n="orEmail">أو بالإيميل واسم اللاعب</span>
           <span class="flex-1 h-px bg-slate-800"></span>
@@ -3882,14 +3882,14 @@
           return;
         }
         if (!fbReady || !fbDb) {
-          roomCodeFeedback.textContent = 'تعذر الاتصال بـ Firebase.';
+          roomCodeFeedback.textContent = (I18N[currentLang] || I18N.en).roomErrNet;
           roomCodeFeedback.classList.remove('hidden');
           return;
         }
         try {
           const snap = await fbDb.ref('rooms/' + code).once('value');
           if (!snap.exists()) {
-            roomCodeFeedback.textContent = 'هاد الغرفة ما كايناش — تأكد من الكود.';
+            roomCodeFeedback.textContent = (I18N[currentLang] || I18N.en).roomErrNotFound;
             roomCodeFeedback.classList.remove('hidden');
             return;
           }
@@ -3907,7 +3907,7 @@
           flipped = true;
           openGameScreen('online', false);
         } catch (e) {
-          roomCodeFeedback.textContent = 'وقع خطأ فـ الدخول للغرفة: ' + (e.message || '');
+          roomCodeFeedback.textContent = (I18N[currentLang] || I18N.en).roomErrJoin + (e.message || '');
           roomCodeFeedback.classList.remove('hidden');
         }
       } else {
@@ -4113,7 +4113,7 @@
     document.getElementById('btnDemoGoogleLogin').addEventListener('click', async () => {
       showAuthError('');
       if (!fbReady || !fbAuth) {
-        showAuthError('تعذر الاتصال بـ Firebase — تأكد من الإنترنت.');
+        showAuthError((I18N[currentLang] || I18N.en).authErrNet);
         return;
       }
       try {
@@ -4122,11 +4122,11 @@
         showAuthError('');
       } catch (err) {
         if (err && err.code === 'auth/unauthorized-domain') {
-          showAuthError('أضف هاد النطاق فـ Firebase Authentication → Authorized domains.');
+          showAuthError((I18N[currentLang] || I18N.en).authErrDomain);
         } else if (err && err.code === 'auth/popup-blocked') {
-          showAuthError('المتصفح حجب نافذة Google — اسمح بالنوافذ المنبثقة وجرب من جديد.');
+          showAuthError((I18N[currentLang] || I18N.en).authErrPopup);
         } else {
-          showAuthError('خطأ فـ دخول Google: ' + (err.message || err.code || 'حاول مرة أخرى'));
+          showAuthError((I18N[currentLang] || I18N.en).authErrLogin + (err.message || err.code || ''));
         }
       }
     });
@@ -4137,11 +4137,11 @@
       const emailVal = document.getElementById('authEmailInput').value.trim();
       const passVal = document.getElementById('authPassInput').value;
       if (!emailVal || !passVal || passVal.length < 6) {
-        showAuthError('أدخل الإيميل وكلمة مرور فيها 6 أحرف على الأقل.');
+        showAuthError((I18N[currentLang] || I18N.en).authErrInvalid);
         return;
       }
       if (!fbReady || !fbAuth) {
-        showAuthError('تعذر الاتصال بـ Firebase — تأكد من الإنترنت.');
+        showAuthError((I18N[currentLang] || I18N.en).authErrNet);
         return;
       }
       try {
@@ -4154,10 +4154,10 @@
             await cred2.user.updateProfile({ displayName: nameVal });
             showAuthError('');
           } catch (err2) {
-            showAuthError('خطأ فـ إنشاء الحساب: ' + (err2.message || err2.code || ''));
+            showAuthError((I18N[currentLang] || I18N.en).authErrCreate + (err2.message || err2.code || ''));
           }
         } else {
-          showAuthError('خطأ فـ الدخول: ' + (err.message || err.code || ''));
+          showAuthError((I18N[currentLang] || I18N.en).authErrLogin + (err.message || err.code || ''));
         }
       }
     });
@@ -4266,7 +4266,7 @@
         continueGoogle: 'متابعة بحساب Google',
         orEmail: 'أو بالإيميل واسم اللاعب',
         namePlaceholder: 'اسم اللاعب',
-        emailPlaceholder: 'البريد الإلكتروني',
+        emailPlaceholder: 'البريد الإلكتروني', passPlaceholder: 'كلمة السر (6 أحرف على الأقل)', authErrNet: 'تعذر الاتصال بالخادم — تأكد من الإنترنت.', authErrInvalid: 'أدخل الإيميل وكلمة سر فيها 6 أحرف على الأقل.', authErrLogin: 'خطأ في الدخول: ', authErrCreate: 'خطأ في إنشاء الحساب: ', authErrDomain: 'أضف هذا النطاق في Firebase Authentication → Authorized domains.', authErrPopup: 'المتصفح حجب نافذة Google — اسمح بالنوافذ المنبثقة وجرب من جديد.', roomErrNet: 'تعذر الاتصال بالخادم.', roomErrNotFound: 'هذه الغرفة غير موجودة — تأكد من الكود.', roomErrJoin: 'خطأ في الدخول للغرفة: ', usernamePlaceholder: 'اكتب اسمك المستعار...', chatPlaceholder: 'اكتب رسالة للخصم...',
         pieceN: 'الجمل', pieceB: 'السياف', pieceR: 'الصّرح', pieceK: 'الملك', pieceQ: 'الوزير', pieceP: 'البيدق',
         signInBtn: 'دخول للحساب',
         wins: 'انتصارات', losses: 'خسارات', draws: 'تعادل',
@@ -4383,7 +4383,7 @@
         continueGoogle: 'Continue with Google',
         orEmail: 'Or with Email & Username',
         namePlaceholder: 'Player name',
-        emailPlaceholder: 'Email address',
+        emailPlaceholder: 'Email address', passPlaceholder: 'Password (min. 6 characters)', authErrNet: 'Connection error — check your internet.', authErrInvalid: 'Enter an email and a password (min. 6 characters).', authErrLogin: 'Sign-in error: ', authErrCreate: 'Account creation error: ', matchChallengeTitle: 'Live Match Challenge', authErrDomain: 'Add this domain in Firebase Authentication → Authorized domains.', authErrPopup: 'Browser blocked the Google popup — allow popups and try again.', roomErrNet: 'Connection error — check your internet.', roomErrNotFound: 'Room not found — check the code.', roomErrJoin: 'Error joining room: ', usernamePlaceholder: 'Enter your username...', chatPlaceholder: 'Type a message...',
         pieceN: 'Camel', pieceB: 'Sayyaf', pieceR: 'Al-Sarh', pieceK: 'King', pieceQ: 'Vizier', pieceP: 'Pawn',
         signInBtn: 'Sign In',
         wins: 'Wins', losses: 'Losses', draws: 'Draws',
@@ -4500,7 +4500,7 @@
         continueGoogle: 'Continuer avec Google',
         orEmail: 'Ou par E-mail et Pseudo',
         namePlaceholder: 'Nom du joueur',
-        emailPlaceholder: 'Adresse e-mail',
+        emailPlaceholder: 'Adresse e-mail', passPlaceholder: 'Mot de passe (6 caractères min.)', authErrNet: 'Erreur de connexion — vérifiez votre réseau.', authErrInvalid: 'Entrez un e-mail et un mot de passe (6 caractères min.).', authErrLogin: 'Erreur de connexion : ', authErrCreate: 'Erreur de création : ', matchChallengeTitle: 'Défi de match en direct', authErrDomain: 'Ajoutez ce domaine dans Firebase Authentication → Authorized domains.', authErrPopup: 'Le navigateur a bloqué la fenêtre Google — autorisez les popups.', roomErrNet: 'Erreur de connexion au serveur.', roomErrNotFound: 'Salon introuvable — vérifiez le code.', roomErrJoin: 'Erreur lors de la connexion au salon : ', usernamePlaceholder: 'Entrez votre pseudo...', chatPlaceholder: 'Écrivez un message...',
         pieceN: 'Chameau', pieceB: 'Sayyaf', pieceR: 'Al-Sarh', pieceK: 'Roi', pieceQ: 'Vizir', pieceP: 'Pion',
         signInBtn: 'Se connecter',
         wins: 'Victoires', losses: 'Défaites', draws: 'Nuls',
@@ -4618,7 +4618,7 @@
         continueGoogle: 'Continuar con Google',
         orEmail: 'O con Correo y Nombre',
         namePlaceholder: 'Nombre del jugador',
-        emailPlaceholder: 'Correo electrónico',
+        emailPlaceholder: 'Correo electrónico', passPlaceholder: 'Contraseña (mín. 6 caracteres)', authErrNet: 'Error de conexión — verifica tu internet.', authErrInvalid: 'Ingresa un correo y contraseña (mín. 6 caracteres).', authErrLogin: 'Error al iniciar sesión: ', authErrCreate: 'Error al crear cuenta: ', authErrDomain: 'Añade este dominio en Firebase Authentication → Authorized domains.', authErrPopup: 'El navegador bloqueó la ventana de Google — permite popups e inténtalo de nuevo.', roomErrNet: 'Error de conexión con el servidor.', roomErrNotFound: 'Sala no encontrada — verifica el código.', roomErrJoin: 'Error al entrar a la sala: ', usernamePlaceholder: 'Escribe tu apodo...', chatPlaceholder: 'Escribe un mensaje...',
         pieceN: 'Camello', pieceB: 'Sayyaf', pieceR: 'Al-Sarh', pieceK: 'Rey', pieceQ: 'Visir', pieceP: 'Peón',
         signInBtn: 'Iniciar sesión',
         wins: 'Victorias', losses: 'Derrotas', draws: 'Tablas',
@@ -4693,6 +4693,19 @@
       const addFriendInput = document.getElementById('addFriendInput');
       if (authNameInput) authNameInput.placeholder = t.namePlaceholder;
       if (authEmailInput) authEmailInput.placeholder = t.emailPlaceholder;
+      const onbUserIn = document.getElementById('onbUsernameInput');
+      const editUserIn = document.getElementById('editUsernameInput');
+      const chatIn = document.getElementById('chatInput');
+      if (onbUserIn && t.usernamePlaceholder) onbUserIn.placeholder = t.usernamePlaceholder;
+      if (editUserIn && t.usernamePlaceholder) editUserIn.placeholder = t.usernamePlaceholder;
+      if (chatIn && t.chatPlaceholder) chatIn.placeholder = t.chatPlaceholder;
+      const authPassInput = document.getElementById('authPassInput');
+      if (authPassInput && t.passPlaceholder) authPassInput.placeholder = t.passPlaceholder;
+      const isNativeCap = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+      const gBtn = document.getElementById('btnDemoGoogleLogin');
+      const gDiv = document.getElementById('authOrEmailDivider');
+      if (gBtn) gBtn.classList.toggle('hidden', isNativeCap);
+      if (gDiv) gDiv.classList.toggle('hidden', isNativeCap);
       if (addFriendInput) addFriendInput.placeholder = t.addFriendPlaceholder;
 
       const btnPlayAgainEl = document.getElementById('btnPlayAgain');
