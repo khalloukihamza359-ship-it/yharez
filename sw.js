@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yharez-v46';
+const CACHE_NAME = 'yharez-v52';
 const ASSETS = ['./manifest.json', './icon-192.png', './icon-512.png', './crest.webp'];
 
 self.addEventListener('install', (e) => {

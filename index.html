@@ -117,7 +117,8 @@
   <section id="homeScreen" class="yharez-home-bg w-full min-h-screen flex flex-col items-center justify-between px-4 pt-5 pb-14 sm:pb-6">
     <!-- Top Bar: Sleek Two-Line Menu (=) | AR EN FR | Profile -->
     <div class="w-full max-w-md flex items-center justify-between gap-2">
-      <button id="homeBtnMenu" class="royal-pill w-10 h-10 rounded-full text-amber-300 flex items-center justify-center transition active:scale-95 shrink-0" title="القائمة" aria-label="Menu">
+      <button id="homeBtnMenu" class="relative royal-pill w-10 h-10 rounded-full text-amber-300 flex items-center justify-center transition active:scale-95 shrink-0" title="القائمة" aria-label="Menu">
+        <span id="menuReqDot" class="hidden absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-slate-950"></span>
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <line x1="5" y1="9.5" x2="19" y2="9.5"/>
           <line x1="5" y1="14.5" x2="19" y2="14.5"/>
@@ -181,7 +182,8 @@
             <circle cx="17" cy="9" r="2.5"/><path d="M15.5 19a4.5 4.5 0 0 1 5.5 0"/>
           </svg>
           <span data-i18n="friendsBtn">الأصدقاء</span>
-          <span id="friendsOnlineDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="friendsOnlineDot" class="hidden w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="homeFriendsReqBadge" class="hidden ms-1 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black leading-none">0</span>
         </button>
       </div>
 
@@ -333,6 +335,15 @@
 
       <p id="friendsFeedback" class="hidden text-[11px] font-bold text-emerald-300 text-center bg-emerald-500/10 border border-emerald-400/30 rounded-lg py-1.5 px-2"></p>
 
+      <!-- Dedicated Incoming Friend Requests Section -->
+      <div id="friendRequestsSection" class="hidden space-y-1.5 border border-amber-400/35 bg-amber-500/5 rounded-xl p-2.5">
+        <div class="flex items-center justify-between">
+          <span data-i18n="friendRequestsTitle" class="text-[11px] font-black text-amber-300">طلبات الصداقة</span>
+          <span id="friendReqCountPill" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-rose-500 text-white">0</span>
+        </div>
+        <div id="friendRequestsList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+      </div>
+
       <!-- Friends List Container -->
       <div id="friendsListContainer" class="max-h-60 overflow-y-auto space-y-2 pr-0.5"></div>
     </div>
@@ -483,12 +494,12 @@
     <!-- Signed-In Full-Screen Player Profile Page -->
     <div id="authSignedInView" class="hidden min-h-screen w-full max-w-md mx-auto px-4 pt-4 pb-10 flex flex-col gap-4">
       <!-- Top Navigation Bar -->
-      <div class="flex items-center justify-between">
+      <div class="relative flex items-center justify-between">
         <button id="btnProfileCloseUser" type="button" class="royal-pill h-10 px-3 rounded-xl text-amber-200 flex items-center gap-2 text-xs font-extrabold transition active:scale-95">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
           <span data-i18n="backHome">رجوع</span>
         </button>
-        <h2 data-i18n="drawerProfile" class="text-sm font-black tracking-wide text-amber-300">ملفي الشخصي</h2>
+        <h2 data-i18n="drawerProfile" class="absolute left-1/2 -translate-x-1/2 pointer-events-none text-sm font-black tracking-wide text-amber-300 whitespace-nowrap">ملفي الشخصي</h2>
         <button id="btnToggleEditProfile" type="button" class="royal-pill w-10 h-10 rounded-xl text-amber-200 flex items-center justify-center transition active:scale-95" title="Edit">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
         </button>
@@ -566,12 +577,12 @@
 
     <!-- Dedicated Full-Screen Edit Profile Page -->
     <div id="profileEditView" class="hidden min-h-screen w-full max-w-md mx-auto px-4 pt-4 pb-10 flex flex-col gap-6">
-      <div class="flex items-center justify-between">
+      <div class="relative flex items-center justify-between">
         <button id="btnEditProfileBack" type="button" class="royal-pill h-10 px-3 rounded-xl text-amber-200 flex items-center gap-2 text-xs font-extrabold transition active:scale-95">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
           <span data-i18n="backHome">رجوع</span>
         </button>
-        <h2 data-i18n="editProfileTitle" class="text-sm font-black tracking-wide text-amber-300">تعديل البروفايل</h2>
+        <h2 data-i18n="editProfileTitle" class="absolute left-1/2 -translate-x-1/2 pointer-events-none text-sm font-black tracking-wide text-amber-300 whitespace-nowrap">تعديل البروفايل</h2>
         <div class="w-10"></div>
       </div>
 
@@ -806,16 +817,16 @@
     </div>
 
     <!-- Opponent Strip (Clickable in Online Mode to Inspect & Add Friend!) -->
-    <div id="opponentBar" class="w-full max-w-[520px] flex items-center justify-between bg-slate-900/90 border border-slate-800/90 rounded-xl px-2.5 py-1.5 mb-1.5 gap-2">
-      <button id="btnInspectOpponent" type="button" class="flex items-center gap-2 min-w-0 text-start transition active:scale-95">
-        <div id="oppAvatarBadge" class="w-7 h-7 rounded-full bg-slate-800 border border-amber-400/40 text-amber-300 font-black text-xs flex items-center justify-center shrink-0">B</div>
+    <div id="opponentBar" class="w-full max-w-[520px] flex items-center justify-between bg-slate-900/90 border border-slate-800/90 rounded-xl px-3 py-2 mb-1.5 gap-2.5">
+      <button id="btnInspectOpponent" type="button" class="flex items-center gap-2.5 min-w-0 text-start transition active:scale-95">
+        <div id="oppAvatarBadge" class="w-9 h-9 rounded-full bg-slate-800 border border-amber-400/50 text-amber-300 font-black text-xs flex items-center justify-center shrink-0 overflow-hidden"></div>
         <div class="min-w-0">
-          <div class="flex items-center gap-1">
-            <span id="oppRankIcon" class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">II</span>
+          <div class="flex items-center gap-2">
+            <span id="oppRankIcon" class="hidden"></span>
             <span id="oppNameText" class="text-xs font-extrabold text-slate-100 truncate">البوت</span>
-            <span id="oppGerText" class="text-[10px] font-bold text-amber-300/90 shrink-0">1100</span>
+            <span id="oppGerText" class="text-[11px] font-bold text-amber-300/90 shrink-0">1100</span>
           </div>
-          <div id="oppCapturedRow" class="text-[10px] text-slate-400 leading-none truncate min-h-[12px]"></div>
+          <div id="oppCapturedRow" class="text-[10px] font-bold text-emerald-300 leading-none mt-0.5 min-h-[12px]"></div>
         </div>
       </button>
       <div id="oppClockBox" class="hidden font-mono text-xs font-black px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 shrink-0">05:00</div>
@@ -948,16 +959,16 @@
     </div>
 
     <!-- My Player Strip -->
-    <div id="playerBar" class="w-full max-w-[520px] flex items-center justify-between bg-slate-900/90 border border-slate-800/90 rounded-xl px-2.5 py-1.5 mt-1.5 gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <div id="myAvatarBadge" class="w-7 h-7 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 font-black text-xs flex items-center justify-center shrink-0">P</div>
+    <div id="playerBar" class="w-full max-w-[520px] flex items-center justify-between bg-slate-900/90 border border-slate-800/90 rounded-xl px-3 py-2 mt-1.5 gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="myAvatarBadge" class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-400/60 text-amber-200 font-black text-xs flex items-center justify-center shrink-0 overflow-hidden"></div>
         <div class="min-w-0">
-          <div class="flex items-center gap-1">
-            <span id="myRankIcon" class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">I</span>
+          <div class="flex items-center gap-2">
+            <span id="myRankIcon" class="hidden"></span>
             <span id="myNameText" class="text-xs font-extrabold text-slate-100 truncate">أنت</span>
-            <span id="myGerText" class="text-[10px] font-bold text-amber-300/90 shrink-0">1000</span>
+            <span id="myGerText" class="text-[11px] font-bold text-amber-300/90 shrink-0">1000</span>
           </div>
-          <div id="myCapturedRow" class="text-[10px] text-slate-400 leading-none truncate min-h-[12px]"></div>
+          <div id="myCapturedRow" class="text-[10px] font-bold text-emerald-300 leading-none mt-0.5 min-h-[12px]"></div>
         </div>
       </div>
       <div id="myClockBox" class="hidden font-mono text-xs font-black px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 shrink-0">05:00</div>
@@ -2661,7 +2672,7 @@
         const baseSub = state.winner === 'draw'
           ? (t ? t.drawSub : 'لا توجد حركات قانونية')
           : (t ? t.winSub(winName) : `${winName} فاز بالمباراة`);
-        if (typeof state.lastGerDelta === 'number' && currentUser) {
+        if (currentGameMode === 'online' && typeof state.lastGerDelta === 'number' && currentUser) {
           const sign = state.lastGerDelta > 0 ? '+' : '';
           const unit = t ? t.ratingUnit : 'جير';
           gameOverSub.textContent = `${baseSub} • ${sign}${state.lastGerDelta} ${unit} (${currentUser.elo})`;
@@ -3155,7 +3166,18 @@
     let fbApp = null, fbAuth = null, fbDb = null, fbReady = false;
     let onlineRoomCode = null, onlineMyColor = null, onlineOpponentJoined = false;
     let onlineRoomRef = null, onlineLastSeq = 0;
-    let onlineOpponentName = '', onlineOpponentElo = 1000, onlineOpponentUid = '';
+    let onlineOpponentName = '', onlineOpponentElo = 1000, onlineOpponentUid = '', onlineOpponentPhoto = null;
+    function fetchOnlineOpponentPhoto(uid) {
+      onlineOpponentPhoto = null;
+      if (!uid || !fbReady || !fbDb) return;
+      fbDb.ref('users/' + uid + '/photo').once('value').then((s) => {
+        const p = s.val();
+        if (p && onlineOpponentUid === uid) {
+          onlineOpponentPhoto = p;
+          if (typeof updateMatchHUD === 'function') updateMatchHUD();
+        }
+      }).catch(() => {});
+    }
     let isSearchingMatch = false, mmTimerInterval = null, mmSeconds = 0, mmQueueOwned = false;
 
     try {
@@ -3238,7 +3260,12 @@
       clearOwnedQueue();
       closeMatchmakingModal();
       if (onlineRoomRef) {
-        try { onlineRoomRef.off(); } catch (e) {}
+        try {
+          ['players/b', 'lastAction', 'chat', 'drawOffer', 'resign', 'presence/w', 'presence/b'].forEach(ch => {
+            try { onlineRoomRef.child(ch).off(); } catch (_) {}
+          });
+          onlineRoomRef.off();
+        } catch (e) {}
         onlineRoomRef = null;
       }
       onlineRoomCode = null;
@@ -3246,7 +3273,7 @@
       onlineOpponentJoined = false;
       onlineOpponentName = '';
       onlineOpponentElo = 1000;
-      onlineOpponentUid = '';
+      onlineOpponentUid = ''; onlineOpponentPhoto = null;
       if (typeof stopMatchClock === 'function') stopMatchClock();
       if (typeof clearDisconnectTimer === 'function') clearDisconnectTimer();
       onlineLastSeq = 0;
@@ -3275,7 +3302,7 @@
           if (myColor === 'w' && bData) {
             if (bData.name) onlineOpponentName = bData.name;
             if (typeof bData.elo === 'number') onlineOpponentElo = bData.elo;
-            if (bData.uid) onlineOpponentUid = bData.uid;
+            if (bData.uid) { onlineOpponentUid = bData.uid; fetchOnlineOpponentPhoto(bData.uid); }
           }
           if (isSearchingMatch && myColor === 'w') {
             clearOwnedQueue();
@@ -3346,7 +3373,7 @@
     }
 
     function recordLocalMatchStats(winner) {
-      if (!currentUser || editorMode || (currentGameMode !== 'ai' && currentGameMode !== 'online')) return;
+      if (!currentUser || editorMode || currentGameMode !== 'online') return;
       if (state.statsRecorded) return;
       state.statsRecorded = true;
       const mySide = (currentGameMode === 'online' && onlineMyColor) ? onlineMyColor : 'w';
@@ -3446,20 +3473,21 @@
       const emptyHtml = `<p class="text-[11px] text-slate-400 text-center py-2">${t ? t.noFriendsYet : 'ما عندك حتى صديق دبا — ضيف صاحبك بسميتو.'}</p>`;
 
       const buildRows = () => friendsList.map(f => {
-        const statusTxt = f.online ? (t ? t.friendOnline : 'متصل الآن') : (t ? t.friendOffline : 'غير متصل');
-        const dotCls = f.online ? 'bg-emerald-400' : 'bg-slate-600';
+        const safeName = (f.name || 'Player').replace(/</g, '&lt;');
+        const avHtml = f.photo
+          ? `<img src="${f.photo}" alt="" class="w-full h-full object-cover" />`
+          : safeName.charAt(0).toUpperCase();
         return `<div class="flex items-center justify-between bg-slate-950/75 border border-slate-800 rounded-xl px-2.5 py-2">
           <div class="flex items-center gap-2 min-w-0">
-            <div class="relative w-7 h-7 rounded-full bg-slate-800 border border-amber-400/35 text-amber-200 font-black text-[11px] flex items-center justify-center shrink-0">
-              ${f.name.charAt(0).toUpperCase()}
-              <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full ${dotCls} border-2 border-slate-950"></span>
+            <div class="w-8 h-8 rounded-full bg-slate-800 border border-amber-400/35 text-amber-200 font-black text-[11px] flex items-center justify-center shrink-0 overflow-hidden">
+              ${avHtml}
             </div>
             <div class="min-w-0">
-              <div class="text-xs font-extrabold text-slate-100 truncate">${f.name}</div>
-              <div class="text-[10px] text-slate-400">${f.elo} ${t ? t.ratingUnit : "جير"} • ${statusTxt}</div>
+              <div class="text-xs font-extrabold text-slate-100 truncate">${safeName}</div>
+              <div class="text-[10px] text-slate-400">${f.elo || 1000} ${t ? t.ratingUnit : "جير"}</div>
             </div>
           </div>
-          <button type="button" data-invite="${f.name}" class="invite-friend-btn gold-cta text-slate-950 font-black text-[10px] px-2.5 py-1 rounded-lg transition shrink-0">${t ? t.inviteBtn : 'دعوة'}</button>
+          <button type="button" data-invite-uid="${f.uid || ''}" data-invite="${safeName}" class="invite-friend-btn gold-cta text-slate-950 font-black text-[10px] px-2.5 py-1 rounded-lg transition shrink-0">${t ? t.inviteBtn : 'دعوة'}</button>
         </div>`;
       }).join('');
 
@@ -3468,14 +3496,45 @@
       if (inlineList) inlineList.innerHTML = rowsHtml;
 
       document.querySelectorAll('.invite-friend-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const fname = btn.getAttribute('data-invite');
-          const fb = document.getElementById('friendsFeedback');
-          if (fb) {
-            fb.textContent = t ? t.inviteSent(fname) : `تم إرسال دعوة ماتش إلى ${fname} (تشتغل مباشرة بعد ربط Firebase).`;
-            fb.classList.remove('hidden');
+          const fuid = btn.getAttribute('data-invite-uid');
+          if (!navigator.onLine || !fbReady || !fbDb || !currentUser || !fuid) {
+            showFriendsFeedback(t ? t.noInternetErr : 'لا يوجد اتصال بالإنترنت', true);
+            return;
           }
-          friendsModal.classList.remove('hidden');
+          try {
+            const code = generateRoomCode();
+            await fbDb.ref('rooms/' + code).set({
+              createdAt: firebase.database.ServerValue.TIMESTAMP,
+              hostUid: currentUser.uid,
+              timeControl: selectedTimeControl || '5+0',
+              players: { w: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } }
+            });
+            await fbDb.ref('rooms/CHALLENGES/' + fuid).set({
+              type: 'challenge',
+              fromUid: currentUser.uid,
+              fromName: currentUser.name || 'Player',
+              fromElo: currentUser.elo || 1000,
+              roomCode: code,
+              ts: Date.now()
+            });
+            showFriendsFeedback(t ? t.inviteSent(fname) : `تم إرسال دعوة مباراة إلى ${fname} ✓`, false);
+            setTimeout(() => {
+              friendsModal.classList.add('hidden');
+              detachOnlineRoom();
+              onlineOpponentName = fname;
+              onlineOpponentUid = fuid;
+              onlineOpponentElo = 1000;
+              onlineOpponentJoined = false;
+              fetchOnlineOpponentPhoto(fuid);
+              openGameScreen('online', false);
+              attachRoomListener(code, 'w');
+              updateMatchHUD();
+            }, 600);
+          } catch (e) {
+            showFriendsFeedback(t ? t.noInternetErr : 'لا يوجد اتصال بالإنترنت', true);
+          }
         });
       });
     }
@@ -3628,14 +3687,71 @@
     document.getElementById('homeBtnAddFriendQuick').addEventListener('click', openFriendsModal);
     document.getElementById('btnCloseFriends').addEventListener('click', () => friendsModal.classList.add('hidden'));
     friendsModal.addEventListener('click', (e) => { if (e.target === friendsModal) friendsModal.classList.add('hidden'); });
-    document.getElementById('btnAddFriend').addEventListener('click', () => {
+    function showFriendsFeedback(text, isError) {
+      const fb = document.getElementById('friendsFeedback');
+      if (!fb) return;
+      fb.textContent = text;
+      fb.className = isError
+        ? 'text-[11px] font-bold text-rose-300 text-center bg-rose-500/10 border border-rose-400/30 rounded-lg py-1.5 px-2'
+        : 'text-[11px] font-bold text-emerald-300 text-center bg-emerald-500/10 border border-emerald-400/30 rounded-lg py-1.5 px-2';
+      fb.classList.remove('hidden');
+      setTimeout(() => { fb.classList.add('hidden'); }, 3500);
+    }
+
+    async function sendRealFriendRequest(targetUid, targetName) {
+      const t = I18N[currentLang];
+      if (!navigator.onLine || !fbReady || !fbDb || !currentUser) {
+        return { ok: false, msg: t.noInternetErr || 'لا يوجد اتصال بالإنترنت' };
+      }
+      if (!targetUid || targetUid === currentUser.uid) {
+        return { ok: false, msg: t.playerNotFoundErr || 'اللاعب غير موجود' };
+      }
+      if (friendsList.some(f => f.uid === targetUid)) {
+        return { ok: false, msg: t.alreadyFriendsErr || 'موجود أصلاً فـ قائمة الأصدقاء' };
+      }
+      await fbDb.ref('rooms/FRIEND_REQUESTS/' + targetUid + '/' + currentUser.uid).set({
+        fromUid: currentUser.uid,
+        fromName: currentUser.name || 'Player',
+        fromElo: currentUser.elo || 1000,
+        fromPhoto: currentUser.photo || null,
+        ts: Date.now()
+      });
+      return { ok: true, msg: (t.friendReqSentMsg || 'تم إرسال طلب الصداقة إلى') + ' ' + targetName + ' ✓' };
+    }
+
+    document.getElementById('btnAddFriend').addEventListener('click', async () => {
+      const t = I18N[currentLang];
       const inp = document.getElementById('addFriendInput');
-      const name = inp.value.trim();
-      if (!name) return;
-      friendsList.unshift({ id: 'f' + Date.now(), name, elo: 1000, online: true });
-      saveFriends();
-      inp.value = '';
-      renderFriendsList();
+      const queryName = sanitizeUsername(inp.value);
+      if (!queryName) return;
+      if (!navigator.onLine || !fbReady || !fbDb || !currentUser) {
+        showFriendsFeedback(t.noInternetErr || 'لا يوجد اتصال بالإنترنت', true);
+        return;
+      }
+      try {
+        const snap = await fbDb.ref('rooms/LEADERBOARD').once('value');
+        const raw = snap.val() || {};
+        const lowerQ = queryName.toLowerCase();
+        let found = null;
+        for (const [uid, val] of Object.entries(raw)) {
+          if (!val || !val.name) continue;
+          const realUid = val.uid || uid;
+          if (realUid === currentUser.uid) continue;
+          if (String(val.name).trim().toLowerCase() === lowerQ) {
+            found = { uid: realUid, name: val.name, elo: val.elo || 1000 };
+            break;
+          }
+        }
+        if (!found) {
+          showFriendsFeedback(t.playerNotFoundErr || 'اللاعب غير موجود', true);
+          return;
+        }
+        const res = await sendRealFriendRequest(found.uid, found.name);
+        showFriendsFeedback(res.msg, !res.ok);
+        if (res.ok) inp.value = '';
+      } catch (e) {
+        showFriendsFeedback(t.noInternetErr || 'لا يوجد اتصال بالإنترنت', true);
+      }
     });
 
     // Signed-in Real Firebase Auto-Matchmaking + Room Code Handlers
@@ -3693,6 +3809,7 @@
             onlineOpponentName = q.hostName || roomData.players.w.name || t.whiteName;
             onlineOpponentElo = (typeof q.hostElo === 'number') ? q.hostElo : ((roomData.players.w && typeof roomData.players.w.elo === 'number') ? roomData.players.w.elo : 1000);
             onlineOpponentUid = q.hostUid || (roomData.players.w && roomData.players.w.uid) || '';
+        if (onlineOpponentUid) fetchOnlineOpponentPhoto(onlineOpponentUid);
             if (mmTitle) mmTitle.textContent = t.mmFoundTitle;
             if (mmStatus) mmStatus.textContent = t.mmFoundSub(onlineOpponentName);
             stopMatchmakingTimer();
@@ -4079,7 +4196,8 @@
         friendOnline: 'متصل الآن',
         friendOffline: 'غير متصل',
         inviteBtn: 'دعوة', noFriendsYet: 'ما عندك حتى صديق دبا — ضيف صاحبك بسميتو.',
-        inviteSent: (n) => `تم إرسال دعوة ماتش إلى ${n} (تشتغل مباشرة بعد ربط Firebase).`,
+        inviteSent: (n) => `تم إرسال دعوة مباراة إلى ${n} ✓`,
+        matchChallengeTitle: 'تحدي مباراة مباشر',
         guestHint: 'سجّل الدخول باش تفتح اللعب أونلاين، قائمة الأصدقاء، ودعوة صحابك.',
         drawerSignIn: 'تسجيل الدخول',
         drawerProfile: 'ملفي الشخصي',
@@ -4093,6 +4211,11 @@
         changePhotoBtn: 'تغيير الصورة',
         saveChangesBtn: 'حفظ التغييرات',
         pressBackAgain: 'اضغط رجوع مرة أخرى للخروج',
+        friendRequestsTitle: 'طلبات الصداقة',
+        noInternetErr: 'لا يوجد اتصال بالإنترنت',
+        playerNotFoundErr: 'هاد اللاعب غير موجود',
+        alreadyFriendsErr: 'موجود أصلاً فـ قائمة الأصدقاء',
+        friendReqSentMsg: 'تم إرسال طلب الصداقة إلى',
         usernameErrShort: 'كتب على الأقل حرفين.',
         leaderboardBtn: 'لوحة المتصدرين', puzzlesBtn: 'الألغاز اليومية', tutorialBtn: 'التدريب السريع',
         spectateBtn: 'المشاهدة المباشرة', themeLabel: 'ثيم الرقعة', audioLabel: 'الصوت والاهتزاز',
@@ -4205,6 +4328,11 @@
         changePhotoBtn: 'Change Photo',
         saveChangesBtn: 'Save Changes',
         pressBackAgain: 'Press back again to exit',
+        friendRequestsTitle: 'Friend Requests',
+        noInternetErr: 'No internet connection',
+        playerNotFoundErr: 'Player not found',
+        alreadyFriendsErr: 'Already in your friends list',
+        friendReqSentMsg: 'Friend request sent to',
         usernameErrShort: 'Enter at least 2 characters.',
         leaderboardBtn: 'Leaderboard', puzzlesBtn: 'Daily Puzzles', tutorialBtn: 'Quick Tutorial',
         spectateBtn: 'Live Spectate', themeLabel: 'Board Theme', audioLabel: 'Sound & Haptics',
@@ -4317,6 +4445,11 @@
         changePhotoBtn: 'Changer la photo',
         saveChangesBtn: 'Enregistrer',
         pressBackAgain: 'Appuyez encore pour quitter',
+        friendRequestsTitle: 'Demandes d’ami',
+        noInternetErr: 'Aucune connexion internet',
+        playerNotFoundErr: 'Joueur introuvable',
+        alreadyFriendsErr: 'Déjà dans vos amis',
+        friendReqSentMsg: 'Demande d’ami envoyée à',
         usernameErrShort: 'Entrez au moins 2 caractères.',
         leaderboardBtn: 'Classement', puzzlesBtn: 'Défis du jour', tutorialBtn: 'Tutoriel rapide',
         spectateBtn: 'Matchs en direct', themeLabel: 'Thème du plateau', audioLabel: 'Son & Vibrations',
@@ -4415,7 +4548,8 @@
         friendOnline: 'En línea',
         friendOffline: 'Desconectado',
         inviteBtn: 'Invitar', noFriendsYet: 'Aún no tienes amigos — añade a tus amigos por nombre.',
-        inviteSent: (n) => `Invitación enviada a ${n} (en vivo al conectar Firebase).`,
+        inviteSent: (n) => `Invitación enviada a ${n} ✓`,
+        matchChallengeTitle: 'Desafío en vivo',
         guestHint: 'Inicia sesión para desbloquear el juego en línea, amigos e invitaciones.',
         drawerSignIn: 'Iniciar sesión',
         drawerProfile: 'Mi perfil',
@@ -4429,6 +4563,11 @@
         changePhotoBtn: 'Cambiar foto',
         saveChangesBtn: 'Guardar cambios',
         pressBackAgain: 'Pulsa atrás de nuevo para salir',
+        friendRequestsTitle: 'Solicitudes de amistad',
+        noInternetErr: 'Sin conexión a internet',
+        playerNotFoundErr: 'Jugador no encontrado',
+        alreadyFriendsErr: 'Ya está en tu lista de amigos',
+        friendReqSentMsg: 'Solicitud enviada a',
         usernameErrShort: 'Escribe al menos 2 caracteres.',
         leaderboardBtn: 'Clasificación', puzzlesBtn: 'Retos diarios', tutorialBtn: 'Tutorial rápido',
         spectateBtn: 'Ver en vivo', themeLabel: 'Tema del tablero', audioLabel: 'Sonido y vibración',
@@ -4889,17 +5028,30 @@
       }
       const oppRk = getGerRank(oppGer);
 
-      document.getElementById('oppAvatarBadge').textContent = oppAvatar;
-      document.getElementById('oppRankIcon').textContent = oppRk.icon;
+      const oppAvEl = document.getElementById('oppAvatarBadge');
+      const myAvEl = document.getElementById('myAvatarBadge');
+      const botSvg = '<svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/></svg>';
+      const userSvg = '<svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
+
+      if (currentGameMode === 'ai') {
+        oppAvEl.innerHTML = botSvg;
+      } else if (currentGameMode === 'online' && typeof onlineOpponentPhoto !== 'undefined' && onlineOpponentPhoto) {
+        oppAvEl.innerHTML = `<img src="${onlineOpponentPhoto}" alt="" class="w-full h-full object-cover" />`;
+      } else {
+        oppAvEl.textContent = oppAvatar;
+      }
       document.getElementById('oppNameText').textContent = oppName;
       document.getElementById('oppGerText').textContent = `${oppGer} ${t.ratingUnit}`;
 
-      document.getElementById('myAvatarBadge').textContent = myName.charAt(0).toUpperCase();
-      document.getElementById('myRankIcon').textContent = myRk.icon;
+      if (currentUser && currentUser.photo) {
+        myAvEl.innerHTML = `<img src="${currentUser.photo}" alt="" class="w-full h-full object-cover" />`;
+      } else {
+        myAvEl.innerHTML = userSvg;
+      }
       document.getElementById('myNameText').textContent = myName;
       document.getElementById('myGerText').textContent = `${myGer} ${t.ratingUnit}`;
 
-      // Captured Pieces & Material Advantage
+      // Clean Material Advantage Indicator (No ugly PPQP letter clutter!)
       const vals = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 0 };
       let wMat = 0, bMat = 0;
       for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
@@ -4907,10 +5059,8 @@
         if (p) { if (p.color === 'w') wMat += vals[p.type] || 0; else bMat += vals[p.type] || 0; }
       }
       const myDiff = (mySide === 'w' ? (wMat - bMat) : (bMat - wMat));
-      const myCaps = (state.captured && state.captured[oppSide]) ? state.captured[oppSide].map(tp => LOG_ICONS[tp] || '').join('') : '';
-      const oppCaps = (state.captured && state.captured[mySide]) ? state.captured[mySide].map(tp => LOG_ICONS[tp] || '').join('') : '';
-      document.getElementById('myCapturedRow').textContent = myCaps + (myDiff > 0 ? ` +${myDiff}` : '');
-      document.getElementById('oppCapturedRow').textContent = oppCaps + (myDiff < 0 ? ` +${-myDiff}` : '');
+      document.getElementById('myCapturedRow').textContent = myDiff > 0 ? `+${myDiff}` : '';
+      document.getElementById('oppCapturedRow').textContent = myDiff < 0 ? `+${-myDiff}` : '';
 
       // Eval Bar (White advantage %)
       const evBar = document.getElementById('evalBarWhite');
@@ -5166,21 +5316,13 @@
     document.getElementById('btnCloseInspectOpp').addEventListener('click', () => {
       document.getElementById('inspectOpponentModal').classList.add('hidden');
     });
-    document.getElementById('btnAddOppFriend').addEventListener('click', () => {
+    document.getElementById('btnAddOppFriend').addEventListener('click', async () => {
       const target = inspectedPlayer || (onlineOpponentName ? { uid: onlineOpponentUid, name: onlineOpponentName, elo: onlineOpponentElo || 1000 } : null);
-      if (!target || !target.name) return;
-      if (!friendsList.some(f => f.name === target.name)) {
-        friendsList.unshift({ id: target.uid || ('f' + Date.now()), name: target.name, elo: target.elo || 1000, online: true });
-        saveFriends();
-        renderFriendsList();
-      }
-      if (fbReady && fbDb && target.uid && currentUser) {
-        fbDb.ref('rooms/INBOX_' + target.uid).set({
-          type: 'friend_req', fromUid: currentUser.uid, fromName: currentUser.name, fromElo: currentUser.elo || 1000, ts: Date.now()
-        }).catch(() => {});
-      }
+      if (!target || !target.uid) return;
+      const res = await sendRealFriendRequest(target.uid, target.name);
       const fb = document.getElementById('inspOppFeedback');
-      fb.textContent = '✓ ' + target.name;
+      fb.textContent = res.msg;
+      fb.className = res.ok ? 'text-[11px] font-bold text-emerald-300' : 'text-[11px] font-bold text-rose-400';
       fb.classList.remove('hidden');
     });
 
@@ -5409,36 +5551,202 @@
     });
     document.getElementById('btnCloseSpectate').addEventListener('click', () => document.getElementById('spectateModal').classList.add('hidden'));
 
-    // Live Inbox Listener (Incoming Friend Requests & Match Challenges)
+    // Persistent Real Friend Requests & Mutual Friends Sync (Firebase RTDB under rooms/)
+    let incomingFriendReqs = [];
     let pendingInboxMsg = null;
+
+    function renderFriendRequestsUI() {
+      const t = I18N[currentLang];
+      const sec = document.getElementById('friendRequestsSection');
+      const list = document.getElementById('friendRequestsList');
+      const pill = document.getElementById('friendReqCountPill');
+      const homeBadge = document.getElementById('homeFriendsReqBadge');
+      const drawerBadge = document.getElementById('drawerFriendsBadge');
+      const menuDot = document.getElementById('menuReqDot');
+      const count = incomingFriendReqs.length;
+
+      if (pill) pill.textContent = String(count);
+      if (sec) sec.classList.toggle('hidden', count === 0);
+      if (homeBadge) {
+        homeBadge.textContent = String(count);
+        homeBadge.classList.toggle('hidden', count === 0);
+      }
+      if (menuDot) menuDot.classList.toggle('hidden', count === 0);
+      if (drawerBadge) {
+        if (count > 0) {
+          drawerBadge.textContent = `+${count}`;
+          drawerBadge.className = 'text-[10px] bg-rose-500 text-white rounded-full px-2 py-0.5 font-black';
+        } else {
+          drawerBadge.textContent = String(friendsList.length);
+          drawerBadge.className = 'text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded-full px-2 py-0.5 font-bold';
+        }
+      }
+      if (!list) return;
+      list.innerHTML = incomingFriendReqs.map((req, idx) => {
+        const safeName = (req.fromName || 'Player').replace(/</g, '&lt;');
+        const avHtml = req.fromPhoto
+          ? `<img src="${req.fromPhoto}" alt="" class="w-full h-full object-cover" />`
+          : safeName.charAt(0).toUpperCase();
+        return `<div class="flex items-center justify-between gap-2 bg-slate-950/90 border border-amber-400/25 rounded-xl px-2.5 py-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 font-black text-[11px] flex items-center justify-center shrink-0 overflow-hidden">${avHtml}</div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-slate-100 truncate">${safeName}</div>
+              <div class="text-[10px] text-slate-400">${req.fromElo || 1000} ${t.ratingUnit}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-req-accept="${idx}" class="req-accept-btn px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-[10px]">${t.acceptBtn}</button>
+            <button type="button" data-req-decline="${idx}" class="req-decline-btn px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold text-[10px]">${t.declineBtn}</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      list.querySelectorAll('.req-accept-btn').forEach(b => {
+        b.addEventListener('click', () => acceptFriendRequest(incomingFriendReqs[Number(b.getAttribute('data-req-accept'))]));
+      });
+      list.querySelectorAll('.req-decline-btn').forEach(b => {
+        b.addEventListener('click', () => declineFriendRequest(incomingFriendReqs[Number(b.getAttribute('data-req-decline'))]));
+      });
+    }
+
+    async function acceptFriendRequest(req) {
+      if (!req || !req.fromUid || !currentUser || !fbReady || !fbDb) return;
+      try {
+        await Promise.all([
+          fbDb.ref('rooms/FRIENDS/' + currentUser.uid + '/' + req.fromUid).set({
+            uid: req.fromUid, name: req.fromName || 'Player', elo: req.fromElo || 1000, photo: req.fromPhoto || null, ts: Date.now()
+          }),
+          fbDb.ref('rooms/FRIENDS/' + req.fromUid + '/' + currentUser.uid).set({
+            uid: currentUser.uid, name: currentUser.name || 'Player', elo: currentUser.elo || 1000, photo: currentUser.photo || null, ts: Date.now()
+          }),
+          fbDb.ref('rooms/FRIEND_REQUESTS/' + currentUser.uid + '/' + req.fromUid).remove()
+        ]);
+      } catch (e) {}
+    }
+
+    async function declineFriendRequest(req) {
+      if (!req || !req.fromUid || !currentUser || !fbReady || !fbDb) return;
+      try {
+        await fbDb.ref('rooms/FRIEND_REQUESTS/' + currentUser.uid + '/' + req.fromUid).remove();
+      } catch (e) {}
+    }
+
+    let activeSocialUid = null;
+    function detachSocialListeners() {
+      if (!activeSocialUid || !fbReady || !fbDb) return;
+      try {
+        fbDb.ref('rooms/FRIENDS/' + activeSocialUid).off();
+        fbDb.ref('rooms/FRIEND_REQUESTS/' + activeSocialUid).off();
+        fbDb.ref('rooms/CHALLENGES/' + activeSocialUid).off();
+      } catch (e) {}
+      activeSocialUid = null;
+    }
+
     if (fbReady && fbAuth) {
       fbAuth.onAuthStateChanged((u) => {
-        if (!u || !fbDb) return;
-        fbDb.ref('rooms/INBOX_' + u.uid).on('value', (snap) => {
-          const msg = snap.val();
-          if (!msg || !msg.fromName) return;
-          pendingInboxMsg = msg;
-          document.getElementById('liveChallengeTitle').textContent = msg.type === 'challenge' ? 'Match Challenge' : 'Friend Request';
-          document.getElementById('liveChallengeSub').textContent = `${msg.fromName} (${msg.fromElo || 1000} ${I18N[currentLang].ratingUnit})`;
+        detachSocialListeners();
+        if (!u || !fbDb) {
+          incomingFriendReqs = [];
+          friendsList = [];
+          document.getElementById('liveChallengeBanner').classList.add('hidden');
+          renderFriendRequestsUI();
+          renderFriendsList();
+          return;
+        }
+        activeSocialUid = u.uid;
+        friendsList = friendsList.filter(f => f && f.uid && !String(f.uid).startsWith('f'));
+        saveFriends();
+
+        // 1. REAL mutual friends in Firebase
+        fbDb.ref('rooms/FRIENDS/' + u.uid).on('value', (snap) => {
+          const raw = snap.val() || {};
+          friendsList = Object.entries(raw).map(([fUid, val]) => ({
+            uid: (val && val.uid) || fUid,
+            name: (val && val.name) || 'Player',
+            elo: (val && typeof val.elo === 'number') ? val.elo : 1000,
+            photo: (val && val.photo) || null
+          }));
+          saveFriends();
+          renderFriendsList();
+          renderFriendRequestsUI();
+        });
+
+        // 2. REAL persistent incoming Friend Requests
+        fbDb.ref('rooms/FRIEND_REQUESTS/' + u.uid).on('value', (snap) => {
+          const raw = snap.val() || {};
+          incomingFriendReqs = Object.entries(raw).map(([fromUid, val]) => ({
+            fromUid: (val && val.fromUid) || fromUid,
+            fromName: (val && val.fromName) || 'Player',
+            fromElo: (val && typeof val.fromElo === 'number') ? val.fromElo : 1000,
+            fromPhoto: (val && val.fromPhoto) || null,
+            ts: (val && val.ts) || 0
+          })).sort((a, b) => b.ts - a.ts);
+          renderFriendRequestsUI();
+
+          if (incomingFriendReqs.length > 0) {
+            const latest = incomingFriendReqs[0];
+            pendingInboxMsg = latest;
+            const t = I18N[currentLang];
+            document.getElementById('liveChallengeTitle').textContent = t.friendRequestsTitle || 'طلب صداقة جديد';
+            document.getElementById('liveChallengeSub').textContent = `${latest.fromName} (${latest.fromElo} ${t.ratingUnit})`;
+            document.getElementById('liveChallengeBanner').classList.remove('hidden');
+          } else if (pendingInboxMsg && pendingInboxMsg.type !== 'challenge') {
+            document.getElementById('liveChallengeBanner').classList.add('hidden');
+            pendingInboxMsg = null;
+          }
+        });
+
+        // 3. REAL live Match Challenges
+        fbDb.ref('rooms/CHALLENGES/' + u.uid).on('value', (snap) => {
+          const ch = snap.val();
+          if (!ch || !ch.roomCode || (Date.now() - (ch.ts || 0) > 120000)) return;
+          pendingInboxMsg = ch;
+          const t = I18N[currentLang];
+          document.getElementById('liveChallengeTitle').textContent = t.matchChallengeTitle || 'تحدي مباراة مباشر';
+          document.getElementById('liveChallengeSub').textContent = `${ch.fromName} (${ch.fromElo || 1000} ${t.ratingUnit})`;
           document.getElementById('liveChallengeBanner').classList.remove('hidden');
         });
       });
     }
-    document.getElementById('btnAcceptChallenge').addEventListener('click', () => {
+
+    document.getElementById('btnAcceptChallenge').addEventListener('click', async () => {
       document.getElementById('liveChallengeBanner').classList.add('hidden');
-      if (pendingInboxMsg && currentUser) {
-        if (!friendsList.some(f => f.name === pendingInboxMsg.fromName)) {
-          friendsList.unshift({ id: pendingInboxMsg.fromUid || ('f' + Date.now()), name: pendingInboxMsg.fromName, elo: pendingInboxMsg.fromElo || 1000, online: true });
-          saveFriends(); renderFriendsList();
-        }
-        if (fbReady && fbDb) fbDb.ref('rooms/INBOX_' + currentUser.uid).remove().catch(() => {});
-      }
+      const msg = pendingInboxMsg;
       pendingInboxMsg = null;
+      if (!msg || !currentUser) return;
+      if (msg.type === 'challenge' && msg.roomCode && fbReady && fbDb) {
+        try {
+          await fbDb.ref('rooms/CHALLENGES/' + currentUser.uid).remove();
+          await fbDb.ref('rooms/' + msg.roomCode + '/players/b').set({
+            uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000
+          });
+          detachOnlineRoom();
+          onlineOpponentUid = msg.fromUid || '';
+          onlineOpponentName = msg.fromName || 'Opponent';
+          onlineOpponentElo = msg.fromElo || 1000;
+          onlineOpponentJoined = true;
+          if (onlineOpponentUid) fetchOnlineOpponentPhoto(onlineOpponentUid);
+          openGameScreen('online', false);
+          flipped = true;
+          attachRoomListener(msg.roomCode, 'b');
+          updateMatchHUD();
+          drawBoard();
+        } catch (e) {}
+      } else {
+        acceptFriendRequest(msg);
+      }
     });
     document.getElementById('btnDeclineChallenge').addEventListener('click', () => {
       document.getElementById('liveChallengeBanner').classList.add('hidden');
-      if (fbReady && fbDb && currentUser) fbDb.ref('rooms/INBOX_' + currentUser.uid).remove().catch(() => {});
+      const msg = pendingInboxMsg;
       pendingInboxMsg = null;
+      if (!msg || !currentUser) return;
+      if (msg.type === 'challenge' && fbReady && fbDb) {
+        fbDb.ref('rooms/CHALLENGES/' + currentUser.uid).remove().catch(() => {});
+      } else {
+        declineFriendRequest(msg);
+      }
     });
 
     // Smooth Pointer Drag-and-Drop Support on Board Canvas (alongside tap)
