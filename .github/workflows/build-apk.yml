@@ -30,8 +30,22 @@ jobs:
       - name: Prepare web bundle (www/)
         run: npm run prepare:www
 
-      - name: Add Android native project and Firebase config
+      - name: Configure safe native auth and add Android project
         run: |
+          python3 - << 'PYEOF'
+          import json
+          with open("capacitor.config.json", "r", encoding="utf-8") as f:
+              cfg = json.load(f)
+          cfg.setdefault("plugins", {}).setdefault("FirebaseAuthentication", {})["skipNativeAuth"] = True
+          cfg["plugins"]["FirebaseAuthentication"]["providers"] = ["google.com"]
+          with open("capacitor.config.json", "w", encoding="utf-8") as f:
+              json.dump(cfg, f, indent=2)
+          with open("google-services.json", "r", encoding="utf-8") as f:
+              gs = json.load(f)
+          clients = gs.get("client", [{}])[0].get("oauth_client", [])
+          web_ids = [c.get("client_id") for c in clients if c.get("client_type") == 3]
+          print("google-services.json oauth_client count:", len(clients), "web_client_ids:", len(web_ids))
+          PYEOF
           if [ ! -d "android" ]; then
             npx cap add android
           fi
@@ -83,11 +97,11 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Yharez-Standalone-v5.5.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Yharez-Standalone-v5.6.apk
 
       - name: Upload Yharez Standalone APK
         uses: actions/upload-artifact@v4
         with:
           name: Yharez-Standalone-APK
-          path: Yharez-Standalone-v5.5.apk
+          path: Yharez-Standalone-v5.6.apk
           retention-days: 30
