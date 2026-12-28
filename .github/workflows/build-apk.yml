@@ -37,8 +37,18 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Generate native Yharez app icons and splash screen
+      - name: Create icon background and generate native assets
         run: |
+          python3 - << 'PYEOF'
+          import struct, zlib
+          w, h = 1024, 1024
+          raw = (b'\x00' + b'\x0B\x0F\x19' * w) * h
+          def chunk(t, d):
+              return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+          png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b'')
+          with open('assets/icon-background.png', 'wb') as f:
+              f.write(png)
+          PYEOF
           npx capacitor-assets generate --android \
             --iconBackgroundColor '#0B0F19' \
             --iconBackgroundColorDark '#0B0F19' \
@@ -48,7 +58,7 @@ jobs:
       - name: Configure dark status bar theme
         run: |
           python3 - << 'PYEOF'
-          import os, re
+          import os
           styles_path = "android/app/src/main/res/values/styles.xml"
           if os.path.exists(styles_path):
               with open(styles_path, "r", encoding="utf-8") as f:
