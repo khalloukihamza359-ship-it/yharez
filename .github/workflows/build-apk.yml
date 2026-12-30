@@ -8,6 +8,8 @@ on:
 jobs:
   build-android-apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -111,6 +113,23 @@ jobs:
               with open(styles_path, "w", encoding="utf-8") as f:
                   f.write(s)
           PYEOF
+      - name: Sync version from version.json
+        id: ver
+        run: |
+          python3 - << 'PYEOF'
+          import json, re, os
+          v = json.load(open("version.json", encoding="utf-8"))
+          ver_name = str(v.get("version", "6.1"))
+          ver_code = int(v.get("versionCode", 61))
+          gradle = "android/app/build.gradle"
+          if os.path.exists(gradle):
+              txt = open(gradle, encoding="utf-8").read()
+              txt = re.sub(r"versionCode\s+\d+", f"versionCode {ver_code}", txt)
+              txt = re.sub(r'versionName\s+"[^"]+"', f'versionName "{ver_name}"', txt)
+              open(gradle, "w", encoding="utf-8").write(txt)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"version={ver_name}\n")
+          PYEOF
 
       - name: Build Standalone APK and verify SHA-1
         run: |
@@ -127,3 +146,13 @@ jobs:
           name: Yharez-Standalone-APK
           path: Yharez-Standalone-v5.8.apk
           retention-days: 30
+      - name: Copy APK as Yharez.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Yharez.apk
+
+      - name: Publish Yharez.apk to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Yharez v${{ steps.ver.outputs.version }}
+          files: Yharez.apk
+          make_latest: true
