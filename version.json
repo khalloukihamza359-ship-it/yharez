@@ -1,11 +1,11 @@
 {
-  "version": "6.1",
-  "versionCode": 61,
+  "version": "6.2",
+  "versionCode": 62,
   "downloadUrl": "https://github.com/yharez-game/yharez/releases/latest/download/Yharez.apk",
   "notes": {
-    "ar": "إضافة مركز الإشعارات (الرسائل والتحديات) وخانة التحديث المباشر داخل اللعبة.",
-    "en": "Added In-App Notifications Center (Messages & Challenges) and Direct App Updates.",
-    "fr": "Ajout du centre de notifications (messages et défis) et mises à jour directes.",
-    "es": "Añadido centro de notificaciones (mensajes y retos) y actualizaciones directas."
+    "ar": "شاشة أصدقاء كاملة، إصلاح زر الرجوع، وشريط تحديث تلقائي أسفل الشاشة للعب أونلاين.",
+    "en": "Full-screen Friends List, Android back navigation fix, and automatic bottom update bar for online play.",
+    "fr": "Liste d'amis plein écran, retour Android corrigé et barre de mise à jour automatique.",
+    "es": "Lista de amigos a pantalla completa, botón atrás corregido y barra de actualización automática."
   }
 }
