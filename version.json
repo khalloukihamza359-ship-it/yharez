@@ -1,6 +1,6 @@
 {
-  "version": "6.6",
-  "versionCode": 66,
+  "version": "6.7",
+  "versionCode": 67,
   "downloadUrl": "https://github.com/yharez-game/yharez/releases/latest/download/Yharez.apk",
-  "notes": "v6.6: Game-over X close button & Play Again i18n, Black-side profile fix (Bot + Online), 2P neutral White/Black bars without Ger, and visual captured pieces icons."
+  "notes": "Pure Modern Standard Arabic (العربية الفصحى) across all in-game UI strings, modals, and fallbacks."
 }
