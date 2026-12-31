@@ -1,6 +1,6 @@
 {
-  "version": "6.7",
-  "versionCode": 67,
+  "version": "6.8",
+  "versionCode": 68,
   "downloadUrl": "https://github.com/yharez-game/yharez/releases/latest/download/Yharez.apk",
-  "notes": "Pure Modern Standard Arabic (العربية الفصحى) across all in-game UI strings, modals, and fallbacks."
+  "notes": "Wait for opponent acceptance before entering challenged matches, with instant decline notification and time control on incoming challenge popup."
 }

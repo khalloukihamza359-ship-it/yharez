@@ -4636,7 +4636,172 @@
     }
 
     let activeSentChallengeTargetUid = null;
+    let activeSentChallengeRoomCode = null;
+    let activeSentChallengeWaitRef = null;
+    let activeSentChallengeWaitCb = null;
+    let activeSentChallengeTimeout = null;
+    let activeSentChallengeLaunchTimer = null;
+
+    function clearSentChallengeWait() {
+      if (activeSentChallengeTimeout) { clearTimeout(activeSentChallengeTimeout); activeSentChallengeTimeout = null; }
+      if (activeSentChallengeLaunchTimer) { clearTimeout(activeSentChallengeLaunchTimer); activeSentChallengeLaunchTimer = null; }
+      if (activeSentChallengeWaitRef && activeSentChallengeWaitCb) {
+        try { activeSentChallengeWaitRef.off('value', activeSentChallengeWaitCb); } catch (e) {}
+      }
+      activeSentChallengeWaitRef = null;
+      activeSentChallengeWaitCb = null;
+    }
+
+    function waitForSentChallengeAcceptance({ code, hostColor, targetUid, targetName, targetElo, timeControl }) {
+      const t = I18N[currentLang] || I18N.ar;
+      clearSentChallengeWait();
+      // Reset any previous room/challenge cleanly without deleting the newly created room/challenge
+      detachOnlineRoom();
+      activeSentChallengeTargetUid = targetUid;
+      activeSentChallengeRoomCode = code;
+      onlineRoomCode = code;
+      onlineMyColor = hostColor;
+      activeMatchTimeControl = timeControl;
+      onlineOpponentUid = targetUid;
+      onlineOpponentName = targetName || 'Opponent';
+      onlineOpponentElo = (typeof targetElo === 'number') ? targetElo : 1000;
+      onlineOpponentJoined = false;
+
+      const mmModal = document.getElementById('matchmakingModal');
+      const mmTitle = document.getElementById('matchmakingTitle');
+      const mmStatus = document.getElementById('matchmakingStatus');
+      const mmTimer = document.getElementById('matchmakingTimer');
+      const mmTcBadge = document.getElementById('matchmakingTcBadge');
+      const mmCancelBtn = document.getElementById('btnCancelMatchmaking');
+
+      const waitTitleMap = {
+        ar: `في انتظار قبول ${onlineOpponentName}...`,
+        en: `Waiting for ${onlineOpponentName}...`,
+        fr: `En attente de ${onlineOpponentName}...`,
+        es: `Esperando a ${onlineOpponentName}...`
+      };
+      const waitSubMap = {
+        ar: 'تم إرسال دعوة مباراة — ستبدأ المباراة فور قبول الخصم.',
+        en: 'Challenge sent — the match will start as soon as they accept.',
+        fr: 'Défi envoyé — la partie commencera dès son acceptation.',
+        es: 'Desafío enviado — la partida empezará cuando acepte.'
+      };
+      const cancelInviteMap = {
+        ar: 'إلغاء الدعوة',
+        en: 'Cancel Invite',
+        fr: "Annuler l'invitation",
+        es: 'Cancelar invitación'
+      };
+      if (mmTitle) mmTitle.textContent = waitTitleMap[currentLang] || waitTitleMap.ar;
+      if (mmStatus) mmStatus.textContent = waitSubMap[currentLang] || waitSubMap.ar;
+      if (mmTimer) mmTimer.textContent = '00:00';
+      if (mmTcBadge) mmTcBadge.textContent = timeControl === '0+0' ? '∞' : timeControl;
+      if (mmCancelBtn) mmCancelBtn.textContent = cancelInviteMap[currentLang] || cancelInviteMap.ar;
+      if (mmModal) mmModal.classList.remove('hidden');
+
+      stopMatchmakingTimer();
+      mmSeconds = 0;
+      mmTimerInterval = setInterval(() => {
+        mmSeconds++;
+        const m = String(Math.floor(mmSeconds / 60)).padStart(2, '0');
+        const s = String(mmSeconds % 60).padStart(2, '0');
+        if (mmTimer) mmTimer.textContent = `${m}:${s}`;
+      }, 1000);
+
+      const oppColor = hostColor === 'w' ? 'b' : 'w';
+      const roomRef = fbDb.ref('rooms/' + code);
+      activeSentChallengeWaitRef = roomRef;
+      let handled = false;
+
+      activeSentChallengeWaitCb = (snap) => {
+        if (handled) return;
+        const val = snap.val();
+        if (!val) {
+          handled = true;
+          clearSentChallengeWait();
+          detachOnlineRoom();
+          return;
+        }
+        if (val.declined) {
+          handled = true;
+          clearSentChallengeWait();
+          const decName = onlineOpponentName;
+          fbDb.ref('rooms/' + code).remove().catch(() => {});
+          detachOnlineRoom();
+          const decMap = {
+            ar: `رفض ${decName} دعوة المباراة.`,
+            en: `${decName} declined the challenge.`,
+            fr: `${decName} a refusé le défi.`,
+            es: `${decName} rechazó el desafío.`
+          };
+          if (typeof showLiveToastMsg === 'function') showLiveToastMsg(decMap[currentLang] || decMap.ar);
+          return;
+        }
+        const oppObj = val.players && val.players[oppColor];
+        if (oppObj && oppObj.uid && currentUser && oppObj.uid !== currentUser.uid) {
+          handled = true;
+          clearSentChallengeWait();
+          stopMatchmakingTimer();
+          const accMap = {
+            ar: `قبل ${oppObj.name || onlineOpponentName} الدعوة!`,
+            en: `${oppObj.name || onlineOpponentName} accepted!`,
+            fr: `${oppObj.name || onlineOpponentName} a accepté !`,
+            es: `¡${oppObj.name || onlineOpponentName} aceptó!`
+          };
+          const startMap = {
+            ar: 'جارٍ بدء المباراة...',
+            en: 'Starting match...',
+            fr: 'Démarrage de la partie...',
+            es: 'Iniciando partida...'
+          };
+          if (mmTitle) mmTitle.textContent = accMap[currentLang] || accMap.ar;
+          if (mmStatus) mmStatus.textContent = startMap[currentLang] || startMap.ar;
+          playNotifyChime();
+          const finalUid = oppObj.uid;
+          const finalName = oppObj.name || onlineOpponentName;
+          const finalElo = (typeof oppObj.elo === 'number') ? oppObj.elo : onlineOpponentElo;
+          activeSentChallengeLaunchTimer = setTimeout(() => {
+            activeSentChallengeLaunchTimer = null;
+            activeSentChallengeTargetUid = null;
+            activeSentChallengeRoomCode = null;
+            closeMatchmakingModal();
+            onlineOpponentUid = finalUid;
+            onlineOpponentName = finalName;
+            onlineOpponentElo = finalElo;
+            onlineOpponentJoined = true;
+            fetchOnlineOpponentPhoto(finalUid);
+            openGameScreen('online', false);
+            flipped = (hostColor === 'b');
+            attachRoomListener(code, hostColor);
+            updateMatchHUD();
+            drawBoard();
+          }, 350);
+        }
+      };
+      roomRef.on('value', activeSentChallengeWaitCb);
+
+      activeSentChallengeTimeout = setTimeout(() => {
+        if (handled) return;
+        handled = true;
+        clearSentChallengeWait();
+        const expName = onlineOpponentName;
+        if (fbReady && fbDb) {
+          fbDb.ref('rooms/CHALLENGES/' + targetUid).remove().catch(() => {});
+          fbDb.ref('rooms/' + code).remove().catch(() => {});
+        }
+        detachOnlineRoom();
+        const expMap = {
+          ar: `انتهت مهلة الدعوة — لم يرد ${expName}.`,
+          en: `Challenge expired — ${expName} didn't respond.`,
+          fr: `Défi expiré — ${expName} n'a pas répondu.`,
+          es: `Desafío expirado — ${expName} no respondió.`
+        };
+        if (typeof showLiveToastMsg === 'function') showLiveToastMsg(expMap[currentLang] || expMap.ar);
+      }, 120000);
+    }
+
     function detachOnlineRoom() {
+      clearSentChallengeWait();
       if (typeof activePrivRef !== 'undefined' && activePrivRef && typeof activePrivCb !== 'undefined' && activePrivCb) {
         try { activePrivRef.off('value', activePrivCb); } catch (e) {}
         activePrivRef = null; activePrivCb = null;
@@ -4653,8 +4818,12 @@
       }
       if (fbReady && fbDb && activeSentChallengeTargetUid && !onlineOpponentJoined) {
         try { fbDb.ref('rooms/CHALLENGES/' + activeSentChallengeTargetUid).remove().catch(() => {}); } catch (e) {}
+        if (activeSentChallengeRoomCode) {
+          try { fbDb.ref('rooms/' + activeSentChallengeRoomCode).remove().catch(() => {}); } catch (e) {}
+        }
       }
       activeSentChallengeTargetUid = null;
+      activeSentChallengeRoomCode = null;
       clearOwnedQueue();
       closeMatchmakingModal();
       if (onlineRoomRef) {
@@ -5036,27 +5205,20 @@
               roomCode: code,
               ts: firebase.database.ServerValue.TIMESTAMP
             });
-            activeSentChallengeTargetUid = fuid;
             showFriendsFeedback(t ? t.inviteSent(fname) : `تم إرسال دعوة مباراة إلى ${fname} ✓`, false);
             setTimeout(() => {
               friendsModal.classList.add('hidden');
-              const sentTarget = fuid;
-              activeSentChallengeTargetUid = null;
-              detachOnlineRoom();
-              activeSentChallengeTargetUid = sentTarget;
               const fObj = (friendsList || []).find(x => x.uid === fuid);
-              onlineOpponentName = fname;
-              onlineOpponentUid = fuid;
-              onlineOpponentElo = (fObj && typeof fObj.elo === 'number') ? fObj.elo : 1000;
-              onlineOpponentJoined = false;
-              fetchOnlineOpponentPhoto(fuid);
-              openGameScreen('online', false);
-              flipped = (hostInvColor === 'b');
-              attachRoomListener(code, hostInvColor);
-              updateMatchHUD();
-              drawBoard();
+              waitForSentChallengeAcceptance({
+                code,
+                hostColor: hostInvColor,
+                targetUid: fuid,
+                targetName: fname,
+                targetElo: (fObj && typeof fObj.elo === 'number') ? fObj.elo : 1000,
+                timeControl: activeMatchTimeControl
+              });
               btn.disabled = false;
-            }, 600);
+            }, 350);
           } catch (e) {
             if (createdInvCode && fbDb) fbDb.ref('rooms/' + createdInvCode).remove().catch(() => {});
             btn.disabled = false;
@@ -5765,10 +5927,12 @@
       const mmTimer = document.getElementById('matchmakingTimer');
       const mmTcBadge = document.getElementById('matchmakingTcBadge');
 
+      const mmCancelBtn = document.getElementById('btnCancelMatchmaking');
       if (mmTitle) mmTitle.textContent = t.mmSearchingTitle;
       if (mmStatus) mmStatus.textContent = t.mmSearchingSub;
       if (mmTimer) mmTimer.textContent = '00:00';
       if (mmTcBadge) mmTcBadge.textContent = activeMatchTimeControl === '0+0' ? '∞' : activeMatchTimeControl;
+      if (mmCancelBtn) mmCancelBtn.textContent = t.mmCancel || 'إلغاء البحث';
       if (mmModal) mmModal.classList.remove('hidden');
 
       stopMatchmakingTimer();
@@ -8357,26 +8521,19 @@
             roomCode: code,
             ts: firebase.database.ServerValue.TIMESTAMP
           });
-          if (typeof closeMatchmakingModal === 'function') closeMatchmakingModal();
           ['inspectOpponentModal','playerSearchModal','friendsModal','leaderboardModal','homeMenuDrawer','profileModal','spectateModal','onlineModal'].forEach(mid => {
             const el = document.getElementById(mid);
             if (el) el.classList.add('hidden');
           });
-          const sentTarget = target.uid;
-          activeSentChallengeTargetUid = null;
-          detachOnlineRoom();
-          activeSentChallengeTargetUid = sentTarget;
-          onlineOpponentName = target.name || 'Opponent';
-          onlineOpponentUid = target.uid;
-          onlineOpponentElo = target.elo || 1000;
-          onlineOpponentJoined = false;
-          fetchOnlineOpponentPhoto(target.uid);
-          openGameScreen('online', false);
-          flipped = (hostChalColor === 'b');
-          attachRoomListener(code, hostChalColor);
-          updateMatchHUD();
-          drawBoard();
-          if (typeof showLiveToastMsg === 'function') showLiveToastMsg(t.inviteSent ? t.inviteSent(target.name) : `تم إرسال تحدي إلى ${target.name} ✓`);
+          waitForSentChallengeAcceptance({
+            code,
+            hostColor: hostChalColor,
+            targetUid: target.uid,
+            targetName: target.name || 'Opponent',
+            targetElo: (typeof target.elo === 'number') ? target.elo : 1000,
+            timeControl: activeMatchTimeControl
+          });
+          if (typeof showLiveToastMsg === 'function') showLiveToastMsg(t.inviteSent ? t.inviteSent(target.name) : `تم إرسال دعوة مباراة إلى ${target.name} ✓`);
         } catch (e) {
           if (createdChalCode) fbDb.ref('rooms/' + createdChalCode).remove().catch(() => {});
           if (fb) {
@@ -9366,7 +9523,7 @@
           }
           setLiveBannerAvatar(ch.fromName, ch.fromPhoto || null);
           document.getElementById('liveChallengeTitle').textContent = t.matchChallengeTitle || 'تحدي مباراة مباشر';
-          document.getElementById('liveChallengeSub').textContent = `${ch.fromName} • ${ch.fromElo || 1000} ${t.ratingUnit}`;
+          document.getElementById('liveChallengeSub').textContent = `${ch.fromName} • ${ch.fromElo || 1000} ${t.ratingUnit}${ch.tc ? ' • ' + (ch.tc === '0+0' ? '∞' : ch.tc) : ''}`;
           document.getElementById('liveChallengeBanner').classList.remove('hidden');
           if (challengeExpiryTimer) clearTimeout(challengeExpiryTimer);
           const remainingMs = Math.max(1000, 120000 - Math.max(0, ageMs));
@@ -9493,6 +9650,9 @@
       if (decBtn) decBtn.disabled = true;
       try {
         if (msg.type === 'challenge' && fbReady && fbDb) {
+          if (msg.roomCode) {
+            await fbDb.ref('rooms/' + msg.roomCode).update({ declined: true, declinedBy: currentUser.uid }).catch(() => {});
+          }
           await fbDb.ref('rooms/CHALLENGES/' + currentUser.uid).remove().catch(() => {});
           if (incomingFriendReqs.length > 0) {
             const latest = incomingFriendReqs[0];
@@ -10423,8 +10583,8 @@
     // AUTOMATIC BOTTOM UPDATE BAR & ONLINE PLAY GATE (v6.2)
     // =========================================================================
     (function initAutoUpdateGate() {
-      const YHAREZ_APP_VERSION = '6.7';
-      const YHAREZ_LOCAL_VERSION_CODE = 67;
+      const YHAREZ_APP_VERSION = '6.8';
+      const YHAREZ_LOCAL_VERSION_CODE = 68;
       const REMOTE_VERSION_URLS = [
         'https://yharez-game.github.io/yharez/version.json',
         './version.json'
