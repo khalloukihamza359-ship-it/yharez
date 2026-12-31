@@ -1,11 +1,6 @@
 {
-  "version": "6.5",
-  "versionCode": 65,
+  "version": "6.6",
+  "versionCode": 66,
   "downloadUrl": "https://github.com/yharez-game/yharez/releases/latest/download/Yharez.apk",
-  "notes": {
-    "ar": "تحديث مباشر داخل اللعبة بشريط تحميل وإعادة تشغيل تلقائية، تصحيح تصنيف الوقت، اختيار اللون، وإصلاح آخر ظهور.",
-    "en": "In-app live OTA updates with progress bar & auto-restart, fixed Blitz/Rapid labels, color picker, and Last Seen fix.",
-    "fr": "Mises à jour directes dans le jeu avec barre de progression, cadences corrigées, choix de couleur et Dernière connexion.",
-    "es": "Actualizaciones dentro del juego con barra de progreso, cadencias corregidas, selector de color y Última conexión."
-  }
+  "notes": "v6.6: Game-over X close button & Play Again i18n, Black-side profile fix (Bot + Online), 2P neutral White/Black bars without Ger, and visual captured pieces icons."
 }

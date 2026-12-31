@@ -2114,7 +2114,8 @@
 
       <!-- Game Over Overlay -->
       <div id="gameOverModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-[48] overflow-y-auto">
-        <div class="bg-slate-900 border border-amber-400/60 rounded-2xl p-5 text-center shadow-2xl w-full max-w-xs">
+        <div class="relative bg-slate-900 border border-amber-400/60 rounded-2xl p-5 text-center shadow-2xl w-full max-w-xs">
+          <button type="button" id="btnCloseGameOver" aria-label="Close" class="absolute top-3 end-3 w-8 h-8 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-slate-300 hover:text-amber-200 flex items-center justify-center text-lg font-black leading-none transition active:scale-90">&times;</button>
           <div id="gameOverIcon" class="w-14 h-14 mx-auto mb-2 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-300 flex items-center justify-center"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
           <h2 id="gameOverTitle" class="text-xl font-extrabold text-amber-400 mb-1">كش مات!</h2>
           <p id="gameOverSub" class="text-sm text-slate-300 mb-4">الأبيض ربح الماتش</p>
@@ -2953,7 +2954,7 @@
             const idx = next.captured[piece.color].indexOf('Q');
             if (idx !== -1) next.captured[piece.color].splice(idx, 1);
             next.board[move.tr][move.tc] = { type: 'Q', color: piece.color, uid: piece.uid };
-            promoNote = ' [۞ إرجاع الوزير]';
+            promoNote = currentLang === 'ar' ? ' [إرجاع الوزير]' : (currentLang === 'fr' ? ' [Vizir]' : (currentLang === 'es' ? ' [Visir]' : ' [Vizier]'));
           } else if (chosen === 'REVIVE_2_MINORS') {
             const capArr = next.captured[piece.color];
             const picked = [];
@@ -2978,9 +2979,9 @@
             const spawn = findEmptySpawnSquare(next.board, piece.color);
             if (spawn) {
               next.board[spawn.r][spawn.c] = { type: secondType, color: piece.color, uid: nextPieceUid++ };
-              promoNote = ` [تفييق 2 خفاف + ${squareLabel(spawn.r, spawn.c)}]`;
+              promoNote = currentLang === 'ar' ? ` [إرجاع 2 خفاف + ${squareLabel(spawn.r, spawn.c)}]` : ` [+2 Minors ${squareLabel(spawn.r, spawn.c)}]`;
             } else {
-              promoNote = ' [تفييق خفيف]';
+              promoNote = currentLang === 'ar' ? ' [إرجاع خفيف]' : ' [+Minor]';
             }
           } else if (chosen === 'KILL_ENEMY_Q') {
             const enemy = piece.color === 'w' ? 'b' : 'w';
@@ -2991,7 +2992,7 @@
             }
             // Pawn sacrifices itself to assassinate enemy Vizier
             next.board[move.tr][move.tc] = null;
-            promoNote = ' [قتل وزير الخصم]';
+            promoNote = currentLang === 'ar' ? ' [قتل وزير الخصم]' : (currentLang === 'fr' ? ' [-Vizir]' : (currentLang === 'es' ? ' [-Visir]' : ' [-Vizier]'));
           } else {
             next.board[move.tr][move.tc] = { type: 'R', color: piece.color, uid: piece.uid };
             const pIdx = next.captured[piece.color].indexOf('P');
@@ -3000,12 +3001,12 @@
               if (pSpawn) {
                 next.captured[piece.color].splice(pIdx, 1);
                 next.board[pSpawn.r][pSpawn.c] = { type: 'P', color: piece.color, uid: nextPieceUid++, usedFwd2: false, usedBack2: false, standoffMemory: {} };
-                promoNote = ` [صرح + بيدق فـ ${squareLabel(pSpawn.r, pSpawn.c)}]`;
+                promoNote = currentLang === 'ar' ? ` [صرح + بيدق ${squareLabel(pSpawn.r, pSpawn.c)}]` : ` [R+P ${squareLabel(pSpawn.r, pSpawn.c)}]`;
               } else {
-                promoNote = ' [الصّرح]';
+                promoNote = currentLang === 'ar' ? ' [الصّرح]' : ' [R]';
               }
             } else {
-              promoNote = ' [الصّرح]';
+              promoNote = currentLang === 'ar' ? ' [الصّرح]' : ' [R]';
             }
           }
         }
@@ -3955,7 +3956,9 @@
         else if (reason === 'resign') goTitle = (t && t.resignWinTitle) || 'انسحاب الخصم!';
         else if (reason === 'disconnect') goTitle = (t && t.disconnectWinTitle) || 'انقطع الاتصال!';
         statusText.textContent = state.winner === 'draw' ? goTitle : `${goTitle} — ${winName}`;
-        gameOverModal.classList.remove('hidden');
+        if (!state.gameOverDismissed && !(typeof replayMode !== 'undefined' && replayMode)) {
+          gameOverModal.classList.remove('hidden');
+        }
         gameOverTitle.textContent = goTitle;
         const baseSub = state.winner === 'draw'
           ? (t ? t.drawSub : 'انتهت المباراة بالتعادل')
@@ -3970,8 +3973,8 @@
         const playAgainBtn = document.getElementById('btnPlayAgain');
         if (playAgainBtn) {
           playAgainBtn.textContent = (currentGameMode === 'online' || currentGameMode === 'spectate')
-            ? ((t && t.backHomeBtn) || 'العودة للرئيسية')
-            : ((t && t.playAgain) || 'لعب ماتش جديد');
+            ? ((t && t.backHomeBtn) || 'Back Home')
+            : ((t && t.btnPlayAgain) || 'Play Again');
         }
       } else {
         gameOverModal.classList.add('hidden');
@@ -4369,6 +4372,21 @@
       if (currentGameMode === 'online' || currentGameMode === 'spectate') { openHomeScreen(); return; }
       resetGame();
     });
+    const btnCloseGameOverEl = document.getElementById('btnCloseGameOver');
+    if (btnCloseGameOverEl) {
+      btnCloseGameOverEl.addEventListener('click', () => {
+        if (state) state.gameOverDismissed = true;
+        gameOverModal.classList.add('hidden');
+      });
+    }
+    if (gameOverModal) {
+      gameOverModal.addEventListener('click', (e) => {
+        if (e.target === gameOverModal) {
+          if (state) state.gameOverDismissed = true;
+          gameOverModal.classList.add('hidden');
+        }
+      });
+    }
 
     document.getElementById('btnUndo').addEventListener('click', () => {
       if (currentGameMode === 'online' || currentGameMode === 'spectate') return;
@@ -4610,7 +4628,7 @@
     function detachRoomChildListeners(ref) {
       if (!ref) return;
       try {
-        ['players/b', 'lastAction', 'moves', 'chat', 'drawOffer', 'resign', 'timeout', 'presence/w', 'presence/b'].forEach(ch => {
+        ['players/w', 'players/b', 'lastAction', 'moves', 'chat', 'drawOffer', 'resign', 'timeout', 'presence/w', 'presence/b'].forEach(ch => {
           try { ref.child(ch).off(); } catch (_) {}
         });
         ref.off();
@@ -4687,19 +4705,23 @@
       onlineLastSeq = 0;
       onlineRoomRef = fbDb.ref('rooms/' + code);
 
-      onlineRoomRef.child('players/b').on('value', (snap) => {
+      const oppColorKey = (myColor === 'w') ? 'b' : 'w';
+      onlineRoomRef.child('players/' + oppColorKey).on('value', (snap) => {
         const wasJoined = onlineOpponentJoined;
         onlineOpponentJoined = snap.exists();
         if (snap.exists()) {
-          const bData = snap.val();
-          if (myColor === 'w' && bData) {
-            if (bData.name) onlineOpponentName = bData.name;
-            if (typeof bData.elo === 'number') onlineOpponentElo = bData.elo;
-            if (bData.uid) { onlineOpponentUid = bData.uid; fetchOnlineOpponentPhoto(bData.uid); }
+          const oppData = snap.val();
+          if (oppData) {
+            if (oppData.name) onlineOpponentName = oppData.name;
+            if (typeof oppData.elo === 'number') onlineOpponentElo = oppData.elo;
+            if (oppData.uid) { onlineOpponentUid = oppData.uid; fetchOnlineOpponentPhoto(oppData.uid); }
           }
-          if (!wasJoined && myColor === 'w') {
+          if (!wasJoined) {
             const matchTc = (typeof activeMatchTimeControl === 'string' && activeMatchTimeControl) ? activeMatchTimeControl : (selectedTimeControl || '5+0');
-            publishLiveMatchIfReady(code, currentUser ? currentUser.name : 'White', onlineOpponentName || 'Black', matchTc);
+            const myNm = currentUser ? currentUser.name : (myColor === 'w' ? 'White' : 'Black');
+            const oppNm = onlineOpponentName || (oppColorKey === 'w' ? 'White' : 'Black');
+            if (myColor === 'w') publishLiveMatchIfReady(code, myNm, oppNm, matchTc);
+            else publishLiveMatchIfReady(code, oppNm, myNm, matchTc);
             if (typeof startMatchClock === 'function') startMatchClock(matchTc);
           }
           if (isSearchingMatch && myColor === 'w') {
@@ -7595,19 +7617,19 @@
           return { name: nm, ger: onlineOpponentElo || 1000, photo: (typeof onlineOpponentPhoto !== 'undefined' && onlineOpponentPhoto) ? onlineOpponentPhoto : null, isBot: false, fallbackChar: nm.charAt(0).toUpperCase() };
         }
         if (currentGameMode === 'ai') {
-          if (side === 'b') {
+          const aiSide = (typeof getBotColor === 'function') ? getBotColor() : 'b';
+          if (side === aiSide) {
             const bNames = { 1: t.botNovice, 2: t.botGuard, 3: t.botCmdr, 4: t.botSultan };
             return { name: bNames[currentBotLevel] || 'Bot', ger: BOT_LEVEL_GER[currentBotLevel] || 1100, photo: null, isBot: true, fallbackChar: 'B' };
           }
-          const nm = currentUser ? currentUser.name : t.whiteName;
-          return { name: nm, ger: currentUser ? (currentUser.elo || 1000) : 1000, photo: (currentUser && currentUser.photo) || null, isBot: false, fallbackChar: 'W' };
+          const nm = currentUser ? currentUser.name : (side === 'w' ? t.whiteName : t.blackName);
+          return { name: nm, ger: currentUser ? (currentUser.elo || 1000) : 1000, photo: (currentUser && currentUser.photo) || null, isBot: false, fallbackChar: (nm || 'P').charAt(0).toUpperCase() };
         }
-        // PvP local: clean side identity even when flipped
+        // PvP local (2P pass-and-play): neutral White / Black only — no personal profile or Ger rating
         if (side === 'w') {
-          const nm = currentUser ? currentUser.name : t.whiteName;
-          return { name: nm, ger: currentUser ? (currentUser.elo || 1000) : 1000, photo: (currentUser && currentUser.photo) || null, isBot: false, fallbackChar: 'W' };
+          return { name: t.whiteName, ger: null, photo: null, isBot: false, isNeutralSide: 'w', fallbackChar: 'W' };
         }
-        return { name: t.blackName, ger: 1000, photo: null, isBot: false, fallbackChar: 'B' };
+        return { name: t.blackName, ger: null, photo: null, isBot: false, isNeutralSide: 'b', fallbackChar: 'B' };
       };
 
       const topInfo = resolveSideInfo(topSide);
@@ -7615,7 +7637,10 @@
 
       const renderAv = (el, info, useUserIcon) => {
         if (!el) return;
-        if (info.isBot) {
+        if (info.isNeutralSide) {
+          const isW = info.isNeutralSide === 'w';
+          el.innerHTML = `<span class="w-5 h-5 rounded-full border ${isW ? 'bg-slate-100 border-slate-400' : 'bg-slate-900 border-slate-400'}"></span>`;
+        } else if (info.isBot) {
           el.innerHTML = botSvg;
         } else if (info.photo) {
           const init = (info.name || 'P').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'P';
@@ -7629,23 +7654,56 @@
 
       renderAv(document.getElementById('oppAvatarBadge'), topInfo, false);
       document.getElementById('oppNameText').textContent = topInfo.name;
-      document.getElementById('oppGerText').textContent = `${topInfo.ger} ${t.ratingUnit}`;
+      const oppGerEl = document.getElementById('oppGerText');
+      if (oppGerEl) {
+        oppGerEl.textContent = (topInfo.ger !== null && topInfo.ger !== undefined) ? `${topInfo.ger} ${t.ratingUnit}` : '';
+        oppGerEl.classList.toggle('hidden', topInfo.ger === null || topInfo.ger === undefined);
+      }
 
-      renderAv(document.getElementById('myAvatarBadge'), botInfo, true);
+      renderAv(document.getElementById('myAvatarBadge'), botInfo, !botInfo.isNeutralSide);
       document.getElementById('myNameText').textContent = botInfo.name;
-      document.getElementById('myGerText').textContent = `${botInfo.ger} ${t.ratingUnit}`;
+      const myGerEl = document.getElementById('myGerText');
+      if (myGerEl) {
+        myGerEl.textContent = (botInfo.ger !== null && botInfo.ger !== undefined) ? `${botInfo.ger} ${t.ratingUnit}` : '';
+        myGerEl.classList.toggle('hidden', botInfo.ger === null || botInfo.ger === undefined);
+      }
 
-      // Clean Material Advantage Indicator aligned with topSide / bottomSide
+      // Captured Pieces Icons + Material Advantage aligned with topSide / bottomSide
       const vals = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 0 };
+      const capOrder = { Q: 0, R: 1, B: 2, N: 3, P: 4 };
       let wMat = 0, bMat = 0;
       for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
         const p = state.board[r][c];
         if (p) { if (p.color === 'w') wMat += vals[p.type] || 0; else bMat += vals[p.type] || 0; }
       }
+      const renderCapRow = (elId, capturedEnemyColor, advantageDiff) => {
+        const rowEl = document.getElementById(elId);
+        if (!rowEl) return;
+        const list = (state && state.captured && Array.isArray(state.captured[capturedEnemyColor]))
+          ? [...state.captured[capturedEnemyColor]].sort((a, b) => (capOrder[a] ?? 9) - (capOrder[b] ?? 9))
+          : [];
+        if (list.length === 0 && advantageDiff <= 0) {
+          rowEl.innerHTML = '';
+          return;
+        }
+        const isLightPiece = (capturedEnemyColor === 'w');
+        const fill = isLightPiece ? '#f1f5f9' : '#334155';
+        const stroke = isLightPiece ? '#475569' : '#cbd5e1';
+        const accent = '#f59e0b';
+        const iconFor = (pt) => {
+          if (pt === 'Q') return `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20"><path d="M5 17h10l-1.5-5h-7z" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/><polygon points="10,2 14,7 10,12 6,7" fill="${accent}" stroke="${stroke}" stroke-width="1"/></svg>`;
+          if (pt === 'R') return `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20"><path d="M4 17h12v-2.5H4zm1.5-2.5V8H14.5v6.5zM4 8V4h3v2h2V4h2v2h2V4h3v4z" fill="${fill}" stroke="${stroke}" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+          if (pt === 'B') return `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20"><path d="M4 17h12l-2-3H6z" fill="${fill}" stroke="${stroke}" stroke-width="1.1"/><path d="M6 14L14 4M14 14L6 4" stroke="${isLightPiece ? '#f8fafc' : '#cbd5e1'}" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="9" r="1.8" fill="${accent}"/></svg>`;
+          if (pt === 'N') return `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20"><path d="M5 17h10v-2c0-3-1.5-4.5-3.5-5 1-1.5 1-3.5 0-5-.8-1-2.5-1.2-3.5-.2L6.5 7 5 8.5l1.8 1.2L8 8.8c.2 1.8-1 2.8-2.2 4.2-.5.7-.8 1.5-.8 2.5z" fill="${fill}" stroke="${stroke}" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+          return `<svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20"><path d="M10 3C6.5 5 5 8 5.5 12c.3 2 2 4 4.5 5 2.5-1 4.2-3 4.5-5 .5-4-1-7-4.5-9z" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/></svg>`;
+        };
+        const iconsHtml = list.map(pt => iconFor(pt)).join('');
+        const diffHtml = advantageDiff > 0 ? `<span class="text-[10.5px] font-black text-emerald-300 ms-1">+${advantageDiff}</span>` : '';
+        rowEl.innerHTML = `<span class="inline-flex items-center flex-wrap gap-0.5 leading-none">${iconsHtml}${diffHtml}</span>`;
+      };
       const botDiff = (bottomSide === 'w' ? (wMat - bMat) : (bMat - wMat));
-      const matUnit = (currentLang === 'ar') ? 'قطع' : 'pts';
-      document.getElementById('myCapturedRow').textContent = botDiff > 0 ? `+${botDiff} ${matUnit}` : '';
-      document.getElementById('oppCapturedRow').textContent = botDiff < 0 ? `+${-botDiff} ${matUnit}` : '';
+      renderCapRow('myCapturedRow', topSide, botDiff);
+      renderCapRow('oppCapturedRow', bottomSide, -botDiff);
 
       // Eval Bar (White advantage %)
       const evBar = document.getElementById('evalBarWhite');
@@ -10365,8 +10423,8 @@
     // AUTOMATIC BOTTOM UPDATE BAR & ONLINE PLAY GATE (v6.2)
     // =========================================================================
     (function initAutoUpdateGate() {
-      const YHAREZ_APP_VERSION = '6.2';
-      const YHAREZ_LOCAL_VERSION_CODE = 65;
+      const YHAREZ_APP_VERSION = '6.6';
+      const YHAREZ_LOCAL_VERSION_CODE = 66;
       const REMOTE_VERSION_URLS = [
         'https://yharez-game.github.io/yharez/version.json',
         './version.json'

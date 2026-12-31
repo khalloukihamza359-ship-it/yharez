@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yharez-v6.5';
+const CACHE_NAME = 'yharez-v6.6';
 const ASSETS = [
   './',
   './index.html',
