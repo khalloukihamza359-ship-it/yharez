@@ -1,11 +1,11 @@
 {
-  "version": "6.2",
-  "versionCode": 62,
+  "version": "6.3",
+  "versionCode": 63,
   "downloadUrl": "https://github.com/yharez-game/yharez/releases/latest/download/Yharez.apk",
   "notes": {
-    "ar": "شاشة أصدقاء كاملة، إصلاح زر الرجوع، وشريط تحديث تلقائي أسفل الشاشة للعب أونلاين.",
-    "en": "Full-screen Friends List, Android back navigation fix, and automatic bottom update bar for online play.",
-    "fr": "Liste d'amis plein écran, retour Android corrigé et barre de mise à jour automatique.",
-    "es": "Lista de amigos a pantalla completa, botón atrás corregido y barra de actualización automática."
+    "ar": "تكبير شات المباراة مع زر X واضح، إضافة وقت آخر ظهور (Last Seen) في البروفايل والأصدقاء، وإصلاح زر الرجوع.",
+    "en": "Larger in-match chat with clear X button, Last Seen timestamps in Profile & Friends, and Android back button fix.",
+    "fr": "Chat de partie agrandi avec bouton X, Dernière connexion dans Profil et Amis, et retour Android corrigé.",
+    "es": "Chat en partida más amplio con botón X, Última conexión en Perfil y Amigos, y botón atrás corregido."
   }
 }

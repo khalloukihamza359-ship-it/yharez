@@ -1802,22 +1802,36 @@
     </div>
   </div>
 
-  <!-- Live In-Match Chat Modal -->
-  <div id="chatModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-3">
-    <div class="w-full max-w-sm bg-slate-900 border border-amber-400/45 rounded-2xl p-4 space-y-2.5 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <h2 data-i18n="chatTitle" class="text-sm font-black text-amber-300">محادثة المباراة</h2>
-        <button id="btnCloseChat" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
+  <!-- Live In-Match Chat Modal (Full-Height Spacious In-Game Chat Sheet) -->
+  <div id="chatModal" class="hidden fixed inset-0 bg-[#070b14]/85 backdrop-blur-md z-[72] flex items-end sm:items-center justify-center sm:p-4">
+    <div style="padding-bottom: max(1rem, env(safe-area-inset-bottom));" class="w-full max-w-md h-[82dvh] sm:h-[78dvh] max-h-[680px] bg-[#0b1222] yh-geo-full border-t sm:border border-amber-400/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+      <!-- Top Bar with Clear Close X -->
+      <div class="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-amber-400/20 bg-slate-950/70 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-300 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <h2 data-i18n="chatTitle" class="text-base font-black text-amber-300 truncate">محادثة المباراة</h2>
+        </div>
+        <button id="btnCloseChat" type="button" aria-label="Close chat" class="w-10 h-10 rounded-full bg-slate-900 hover:bg-slate-800 active:scale-95 border border-amber-400/40 text-amber-200 flex items-center justify-center transition shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
-      <div id="chatMessagesList" class="h-44 overflow-y-auto space-y-1.5 bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 text-xs"></div>
-      <div class="flex items-center justify-center gap-1.5 flex-wrap">
-        <button type="button" data-quick-chat="GG!" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-amber-200">GG!</button>
-        <button type="button" data-quick-chat="Nice move!" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200">Nice move!</button>
-        <button type="button" data-quick-chat="Well played" class="quick-chat-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200">Well played</button>
-      </div>
-      <div class="flex gap-1.5">
-        <input id="chatInput" type="text" maxlength="120" data-i18n-placeholder="chatPlaceholder" placeholder="اكتب رسالة للخصم..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-400" />
-        <button id="btnSendChat" type="button" data-i18n="sendBtn" class="gold-cta text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl">إرسال</button>
+
+      <!-- Spacious Messages Area -->
+      <div id="chatMessagesList" class="flex-1 min-h-0 overflow-y-auto space-y-2.5 px-4 py-3.5 bg-slate-950/55 text-sm"></div>
+
+      <!-- Quick Replies + Comfortable Input Dock -->
+      <div class="px-4 pt-2.5 space-y-2.5 border-t border-slate-800/80 bg-slate-950/85 shrink-0">
+        <div class="flex items-center justify-start gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-quick-chat="GG!" class="quick-chat-btn shrink-0 px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-xs font-bold text-amber-200 border border-amber-400/35">GG!</button>
+          <button type="button" data-quick-chat="Nice move!" class="quick-chat-btn shrink-0 px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-xs font-bold text-slate-200 border border-slate-700">Nice move!</button>
+          <button type="button" data-quick-chat="Well played" class="quick-chat-btn shrink-0 px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-xs font-bold text-slate-200 border border-slate-700">Well played</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="chatInput" type="text" maxlength="120" data-i18n-placeholder="chatPlaceholder" placeholder="اكتب رسالة للخصم..." class="flex-1 bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-2xl px-4 py-3 text-sm text-slate-100 placeholder:text-slate-400 outline-none" />
+          <button id="btnSendChat" type="button" data-i18n="sendBtn" class="gold-cta text-slate-950 font-black text-sm px-5 py-3 rounded-2xl shrink-0">إرسال</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4766,6 +4780,43 @@
       }
     }
 
+    // === LAST SEEN FORMATTER (Chess.com-style: AR/EN/FR/ES) ===
+    window._yharezLastSeenMap = window._yharezLastSeenMap || {};
+    function formatYharezLastSeen(ts, compact) {
+      const n = Number(ts);
+      if (!n || isNaN(n) || n <= 0) return '';
+      const nowMs = Date.now() + (typeof fbServerTimeOffset === 'number' ? fbServerTimeOffset : 0);
+      const diffSec = Math.max(0, Math.floor((nowMs - n) / 1000));
+      const lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'ar';
+      if (diffSec < 60) {
+        if (compact) return { ar: 'الآن', en: 'now', fr: 'maint.', es: 'ahora' }[lang] || 'الآن';
+        return { ar: 'آخر ظهور الآن', en: 'Last seen just now', fr: "Vu à l'instant", es: 'Visto ahora' }[lang] || 'آخر ظهور الآن';
+      }
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) {
+        if (compact) return { ar: `قبل ${mins} د`, en: `${mins}m ago`, fr: `${mins} min`, es: `${mins}m` }[lang] || `قبل ${mins} د`;
+        return { ar: `آخر ظهور قبل ${mins} د`, en: `Last seen ${mins}m ago`, fr: `Vu il y a ${mins} min`, es: `Hace ${mins} min` }[lang] || `آخر ظهور قبل ${mins} د`;
+      }
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) {
+        if (compact) return { ar: `قبل ${hrs} س`, en: `${hrs}h ago`, fr: `${hrs}h`, es: `${hrs}h` }[lang] || `قبل ${hrs} س`;
+        return { ar: `آخر ظهور قبل ${hrs} س`, en: `Last seen ${hrs}h ago`, fr: `Vu il y a ${hrs} h`, es: `Hace ${hrs} h` }[lang] || `آخر ظهور قبل ${hrs} س`;
+      }
+      const days = Math.floor(hrs / 24);
+      if (days < 30) {
+        if (compact) return { ar: `قبل ${days} ي`, en: `${days}d ago`, fr: `${days}j`, es: `${days}d` }[lang] || `قبل ${days} ي`;
+        return { ar: `آخر ظهور قبل ${days} يوم`, en: `Last seen ${days}d ago`, fr: `Vu il y a ${days} j`, es: `Hace ${days} d` }[lang] || `آخر ظهور قبل ${days} يوم`;
+      }
+      const months = Math.floor(days / 30);
+      if (compact) return { ar: `قبل ${months} ش`, en: `${months}mo ago`, fr: `${months} mois`, es: `${months}m` }[lang] || `قبل ${months} ش`;
+      return { ar: `آخر ظهور قبل ${months} شهر`, en: `Last seen ${months}mo ago`, fr: `Vu il y a ${months} mois`, es: `Hace ${months} mes` }[lang] || `آخر ظهور قبل ${months} شهر`;
+    }
+    function getPlayerLastSeenTs(uid, fallbackTs) {
+      const fromMap = (uid && window._yharezLastSeenMap && window._yharezLastSeenMap[uid]) ? Number(window._yharezLastSeenMap[uid]) : 0;
+      const fb = Number(fallbackTs) || 0;
+      return Math.max(fromMap, fb);
+    }
+
     function renderFriendsList() {
       const t = (typeof I18N !== 'undefined' && I18N[currentLang]) ? I18N[currentLang] : null;
       const container = document.getElementById('friendsListContainer');
@@ -4799,7 +4850,7 @@
             </div>
             <div class="min-w-0">
               <div class="text-xs font-extrabold text-slate-100 truncate">${safeName}</div>
-              <div class="text-[10px] text-slate-400">${f.elo || 1000} ${t ? t.ratingUnit : "جير"}</div>
+              <div class="text-[10px] text-slate-400 truncate">${f.elo || 1000} ${t ? t.ratingUnit : "جير"}${f.online ? ` <span class="text-emerald-400 font-bold">• ${currentLang === 'en' ? 'Online' : currentLang === 'fr' ? 'En ligne' : currentLang === 'es' ? 'En línea' : 'متصل'}</span>` : (formatYharezLastSeen(getPlayerLastSeenTs(f.uid, f.lastSeen), false) ? ` <span class="text-slate-500">• ${escapeHtml(formatYharezLastSeen(getPlayerLastSeenTs(f.uid, f.lastSeen), false))}</span>` : '')}</div>
             </div>
           </button>
           <button type="button" data-invite-uid="${f.uid || ''}" data-invite="${safeName}" class="invite-friend-btn gold-cta text-slate-950 font-black text-[10px] px-2.5 py-1 rounded-lg transition shrink-0">${t ? t.inviteBtn : 'دعوة'}</button>
@@ -7938,7 +7989,8 @@
       }[currentLang] || { on: 'متصل الآن', off: 'غير متصل' };
       if (stDot) stDot.className = `absolute -bottom-0.5 -end-0.5 w-3.5 h-3.5 rounded-full ${isLiveOnline ? 'bg-emerald-400' : 'bg-slate-500'} ring-2 ring-[#0b1222]`;
       if (stTxt) {
-        stTxt.textContent = isLiveOnline ? statusCopy.on : statusCopy.off;
+        const initLs = !isLiveOnline ? formatYharezLastSeen(getPlayerLastSeenTs(inspectedPlayer.uid, player.lastSeen), false) : '';
+        stTxt.textContent = isLiveOnline ? statusCopy.on : (initLs || statusCopy.off);
         stTxt.className = isLiveOnline
           ? 'text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 shrink-0'
           : 'text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-400 border border-slate-700/70 shrink-0';
@@ -7989,6 +8041,15 @@
             if (liveName) {
               inspectedPlayer.name = liveName;
               document.getElementById('inspOppName').textContent = liveName;
+            }
+            if (uVal.lastSeen || lbVal.lastSeen) {
+              inspectedPlayer.lastSeen = getPlayerLastSeenTs(inspectedPlayer.uid, uVal.lastSeen || lbVal.lastSeen);
+              const isOnNow = Boolean(window._yharezOnlineMap && window._yharezOnlineMap[inspectedPlayer.uid]);
+              const stT2 = document.getElementById('inspOppStatusText');
+              if (!isOnNow && stT2) {
+                const fLs = formatYharezLastSeen(inspectedPlayer.lastSeen, false);
+                if (fLs) stT2.textContent = fLs;
+              }
             }
             const liveElo = typeof uVal.elo === 'number' ? uVal.elo : (typeof lbVal.elo === 'number' ? lbVal.elo : inspectedPlayer.elo);
             inspectedPlayer.elo = liveElo;
@@ -8817,6 +8878,8 @@
         fbDb.ref('rooms/CHALLENGES/' + activeSocialUid).off();
         fbDb.ref('rooms/DM_INBOX/' + activeSocialUid).off();
         fbDb.ref('rooms/BLOCKS/' + activeSocialUid).off();
+        fbDb.ref('rooms/LAST_SEEN/' + activeSocialUid).set(firebase.database.ServerValue.TIMESTAMP).catch(() => {});
+        fbDb.ref('rooms/LAST_SEEN').off();
         fbDb.ref('rooms/ONLINE_USERS/' + activeSocialUid).remove().catch(() => {});
       } catch (e) {}
       if (typeof window.cleanupDmState === 'function') window.cleanupDmState();
@@ -8876,10 +8939,17 @@
             fbServerTimeOffset = (typeof offVal === 'number' && !isNaN(offVal)) ? offVal : 0;
           });
           const myOnlineRef = fbDb.ref('rooms/ONLINE_USERS/' + u.uid);
+          const myLastSeenRef = fbDb.ref('rooms/LAST_SEEN/' + u.uid);
+          const myUserLastSeenRef = fbDb.ref('users/' + u.uid + '/lastSeen');
           fbDb.ref('.info/connected').on('value', (csnap) => {
             if (!csnap.val() || activeSocialUid !== u.uid) return;
+            myLastSeenRef.onDisconnect().set(firebase.database.ServerValue.TIMESTAMP).catch(() => {});
+            myUserLastSeenRef.onDisconnect().set(firebase.database.ServerValue.TIMESTAMP).catch(() => {});
             myOnlineRef.onDisconnect().remove().then(() => {
-              if (activeSocialUid === u.uid) myOnlineRef.set(true).catch(() => {});
+              if (activeSocialUid === u.uid) {
+                myOnlineRef.set(true).catch(() => {});
+                myLastSeenRef.set(firebase.database.ServerValue.TIMESTAMP).catch(() => {});
+              }
             }).catch(() => {
               if (activeSocialUid === u.uid) myOnlineRef.set(true).catch(() => {});
             });
@@ -8888,9 +8958,28 @@
             window.removeEventListener('pagehide', window._yharezPresenceCleanup);
           }
           window._yharezPresenceCleanup = () => {
-            try { myOnlineRef.remove(); } catch (e) {}
+            try {
+              myLastSeenRef.set(firebase.database.ServerValue.TIMESTAMP);
+              myUserLastSeenRef.set(firebase.database.ServerValue.TIMESTAMP);
+              myOnlineRef.remove();
+            } catch (e) {}
           };
           window.addEventListener('pagehide', window._yharezPresenceCleanup);
+          fbDb.ref('rooms/LAST_SEEN').off();
+          fbDb.ref('rooms/LAST_SEEN').on('value', (lsSnap) => {
+            window._yharezLastSeenMap = lsSnap.val() || {};
+            friendsList.forEach(f => { f.lastSeen = getPlayerLastSeenTs(f.uid, f.lastSeen); });
+            renderFriendsList();
+            const inspM2 = document.getElementById('inspectOpponentModal');
+            if (inspM2 && !inspM2.classList.contains('hidden') && inspectedPlayer && inspectedPlayer.uid) {
+              const liveOn2 = Boolean(window._yharezOnlineMap && window._yharezOnlineMap[inspectedPlayer.uid]);
+              if (!liveOn2) {
+                const tEl2 = document.getElementById('inspOppStatusText');
+                const lsTxt = formatYharezLastSeen(getPlayerLastSeenTs(inspectedPlayer.uid, inspectedPlayer.lastSeen), false);
+                if (tEl2 && lsTxt) tEl2.textContent = lsTxt;
+              }
+            }
+          });
           fbDb.ref('rooms/ONLINE_USERS').on('value', (osnap) => {
             window._yharezOnlineMap = osnap.val() || {};
             friendsList.forEach(f => { f.online = !!window._yharezOnlineMap[f.uid]; });
@@ -8910,7 +8999,8 @@
               const sc2 = { ar: { on: 'متصل الآن', off: 'غير متصل' }, en: { on: 'Online', off: 'Offline' }, fr: { on: 'En ligne', off: 'Hors ligne' }, es: { on: 'En línea', off: 'Desconectado' } }[currentLang] || { on: 'متصل الآن', off: 'غير متصل' };
               if (dEl) dEl.className = `absolute -bottom-0.5 -end-0.5 w-3.5 h-3.5 rounded-full ${liveOn ? 'bg-emerald-400' : 'bg-slate-500'} ring-2 ring-[#0b1222]`;
               if (tEl) {
-                tEl.textContent = liveOn ? sc2.on : sc2.off;
+                const lsLive = !liveOn ? formatYharezLastSeen(getPlayerLastSeenTs(inspectedPlayer.uid, inspectedPlayer.lastSeen), false) : '';
+                tEl.textContent = liveOn ? sc2.on : (lsLive || sc2.off);
                 tEl.className = liveOn
                   ? 'text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 shrink-0'
                   : 'text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-400 border border-slate-700/70 shrink-0';
@@ -9459,17 +9549,26 @@
         handleBackStep(false);
       });
 
-      // Also wire Capacitor native App.backButton if available
-      try {
-        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App && typeof window.Capacitor.Plugins.App.addListener === 'function') {
-          window.Capacitor.Plugins.App.addListener('backButton', () => {
-            const stayed = handleBackStep(true);
-            if (!stayed && typeof window.Capacitor.Plugins.App.exitApp === 'function') {
-              window.Capacitor.Plugins.App.exitApp();
-            }
-          });
-        }
-      } catch (_) {}
+      // Wire Capacitor native App.backButton (with retry on load/deviceready so native Android Back NEVER exits prematurely)
+      let capBackBound = false;
+      function bindCapacitorBackButton() {
+        if (capBackBound) return;
+        try {
+          const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+          if (capApp && typeof capApp.addListener === 'function') {
+            capBackBound = true;
+            capApp.addListener('backButton', () => {
+              const stayed = handleBackStep(true);
+              if (!stayed && typeof capApp.exitApp === 'function') {
+                capApp.exitApp();
+              }
+            });
+          }
+        } catch (_) {}
+      }
+      bindCapacitorBackButton();
+      window.addEventListener('load', bindCapacitorBackButton);
+      document.addEventListener('deviceready', bindCapacitorBackButton);
 
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
@@ -10060,6 +10159,7 @@
               <div class="w-full text-center">
                 <div class="text-[11px] font-extrabold text-slate-100 truncate">${safeName}</div>
                 <div class="text-[9.5px] font-bold text-amber-300/85">${f.elo || 1000} ${unit}</div>
+                <div class="text-[8.5px] font-bold ${f.online ? 'text-emerald-400' : 'text-slate-400'} truncate">${f.online ? (currentLang === 'en' ? 'Online' : currentLang === 'fr' ? 'En ligne' : currentLang === 'es' ? 'En línea' : 'متصل') : escapeHtml(formatYharezLastSeen(getPlayerLastSeenTs(f.uid, f.lastSeen), true) || (currentLang === 'en' ? 'Offline' : currentLang === 'fr' ? 'Hors ligne' : currentLang === 'es' ? 'Offline' : 'غير متصل'))}</div>
               </div>
             </button>
             <button type="button" data-invite-uid="${f.uid || ''}" data-invite="${safeName}" class="invite-friend-btn-home w-full py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-200 font-black text-[10px] transition active:scale-95">${getS1T().challenge}</button>
@@ -10125,7 +10225,7 @@
     // =========================================================================
     (function initAutoUpdateGate() {
       const YHAREZ_APP_VERSION = '6.2';
-      const YHAREZ_LOCAL_VERSION_CODE = 62;
+      const YHAREZ_LOCAL_VERSION_CODE = 63;
       const REMOTE_VERSION_URLS = [
         'https://yharez-game.github.io/yharez/version.json',
         './version.json'
