@@ -1449,6 +1449,21 @@
         <p data-i18n="tcSub" class="text-[11px] text-slate-300/75 leading-relaxed">السيرفر كيلاقيك مع خصم اختار نفس التوقيت.</p>
       </div>
 
+      <!-- Play Side / Color Selector (White | Random | Black) -->
+      <div class="w-full bg-slate-950/75 border border-amber-400/25 rounded-2xl p-1.5 grid grid-cols-3 gap-1.5">
+        <button type="button" data-play-color="w" class="play-color-btn rounded-xl py-2 px-2 flex items-center justify-center gap-1.5 text-[11px] font-black border border-transparent text-slate-300 transition active:scale-95">
+          <span class="w-3.5 h-3.5 rounded-full bg-slate-100 border border-slate-400 shrink-0"></span>
+          <span class="play-color-lbl" data-color-key="w">أبيض</span>
+        </button>
+        <button type="button" data-play-color="random" class="play-color-btn rounded-xl py-2 px-2 flex items-center justify-center gap-1.5 text-[11px] font-black border border-amber-400/70 bg-amber-400/15 text-amber-200 transition active:scale-95">
+          <span class="w-3.5 h-3.5 rounded-full border border-amber-300 shrink-0" style="background: linear-gradient(90deg, #f8fafc 50%, #0f172a 50%);"></span>
+          <span class="play-color-lbl" data-color-key="random">عشوائي</span>
+        </button>
+        <button type="button" data-play-color="b" class="play-color-btn rounded-xl py-2 px-2 flex items-center justify-center gap-1.5 text-[11px] font-black border border-transparent text-slate-300 transition active:scale-95">
+          <span class="w-3.5 h-3.5 rounded-full bg-slate-950 border border-slate-400 shrink-0"></span>
+          <span class="play-color-lbl" data-color-key="b">أسود</span>
+        </button>
+      </div>
       <!-- 2x2 Ornate Time Control Grid -->
       <div class="grid grid-cols-2 gap-3.5 w-full" dir="ltr">
         <!-- 1+0 Bullet -->
@@ -1496,7 +1511,7 @@
             <path d="M19.5 12H21"/>
           </svg>
           <span class="yharez-title-gold text-2xl font-black tracking-wide relative z-10 leading-none">5+0</span>
-          <span data-i18n="tcRapid" class="text-[11px] text-slate-300/85 font-bold relative z-10">متوازن</span>
+          <span data-i18n="tcBlitz" class="text-[11px] text-slate-300/85 font-bold relative z-10">خاطف</span>
         </button>
 
         <!-- 10+0 Classic -->
@@ -1512,7 +1527,7 @@
             <path d="M7 22v-4.5a5 5 0 0 1 2.2-4.15L12 11.5l2.8 1.85A5 5 0 0 1 17 17.5V22"/>
           </svg>
           <span class="yharez-title-gold text-2xl font-black tracking-wide relative z-10 leading-none">10+0</span>
-          <span data-i18n="tcClassic" class="text-[11px] text-slate-300/85 font-bold relative z-10">كلاسيكي</span>
+          <span data-i18n="tcRapid" class="text-[11px] text-slate-300/85 font-bold relative z-10">سريع</span>
         </button>
       </div>
 
@@ -1539,6 +1554,21 @@
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
         <h2 data-i18n="botLadderTitle" class="text-base font-black text-amber-300">اختر مستوى البوت</h2>
         <button id="btnCloseBotLadder" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-black text-xs">✕</button>
+      </div>
+      <!-- Play Side / Color Selector (White | Random | Black) -->
+      <div class="w-full bg-slate-950/75 border border-amber-400/25 rounded-2xl p-1.5 grid grid-cols-3 gap-1.5">
+        <button type="button" data-play-color="w" class="play-color-btn rounded-xl py-2 px-2 flex items-center justify-center gap-1.5 text-[11px] font-black border border-transparent text-slate-300 transition active:scale-95">
+          <span class="w-3.5 h-3.5 rounded-full bg-slate-100 border border-slate-400 shrink-0"></span>
+          <span class="play-color-lbl" data-color-key="w">أبيض</span>
+        </button>
+        <button type="button" data-play-color="random" class="play-color-btn rounded-xl py-2 px-2 flex items-center justify-center gap-1.5 text-[11px] font-black border border-amber-400/70 bg-amber-400/15 text-amber-200 transition active:scale-95">
+          <span class="w-3.5 h-3.5 rounded-full border border-amber-300 shrink-0" style="background: linear-gradient(90deg, #f8fafc 50%, #0f172a 50%);"></span>
+          <span class="play-color-lbl" data-color-key="random">عشوائي</span>
+        </button>
+        <button type="button" data-play-color="b" class="play-color-btn rounded-xl py-2 px-2 flex items-center justify-center gap-1.5 text-[11px] font-black border border-transparent text-slate-300 transition active:scale-95">
+          <span class="w-3.5 h-3.5 rounded-full bg-slate-950 border border-slate-400 shrink-0"></span>
+          <span class="play-color-lbl" data-color-key="b">أسود</span>
+        </button>
       </div>
       <div class="space-y-2">
         <button type="button" data-bot-lvl="1" class="bot-lvl-btn w-full royal-card rounded-xl p-3 flex items-center justify-between text-start transition active:scale-95">
@@ -1906,6 +1936,30 @@
     </div>
   </div>
 
+  <!-- In-App OTA Update Progress Overlay (Free Fire / Live Update Style) -->
+  <div id="yharezOtaOverlay" class="hidden fixed inset-0 z-[90] bg-[#070b14]/95 yh-geo-full backdrop-blur-md flex items-center justify-center p-6">
+    <div class="w-full max-w-xs yh-ornate-card rounded-2xl p-6 text-center space-y-4 shadow-2xl">
+      <div class="flex justify-center">
+        <svg class="w-14 h-14 drop-shadow-[0_0_16px_rgba(226,184,87,0.45)] animate-pulse" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <rect x="19" y="19" width="42" height="42" stroke="#e2b857" stroke-width="2.1"/>
+          <rect x="19" y="19" width="42" height="42" transform="rotate(45 40 40)" stroke="#e2b857" stroke-width="2.1"/>
+          <path d="M40 22 L44.5 35.5 L58 40 L44.5 44.5 L40 58 L35.5 44.5 L22 40 L35.5 35.5 Z" stroke="#f0d78c" stroke-width="1.4" fill="rgba(226,184,87,0.16)"/>
+          <circle cx="40" cy="40" r="3.2" fill="#f0d78c"/>
+        </svg>
+      </div>
+      <div class="space-y-1">
+        <div class="yharez-title-gold text-xl font-black tracking-[0.22em] uppercase" dir="ltr">YHAREZ</div>
+        <div id="yharezOtaStatus" class="text-xs font-extrabold text-amber-200">جاري تحميل التحديث...</div>
+      </div>
+      <div class="space-y-1.5">
+        <div class="w-full h-2.5 rounded-full bg-slate-900 border border-amber-400/30 overflow-hidden">
+          <div id="yharezOtaBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-amber-300 to-yellow-200 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+        <div id="yharezOtaPct" class="text-[11px] font-mono font-black text-amber-300" dir="ltr">8%</div>
+      </div>
+    </div>
+  </div>
+
   <!-- Live Spectate Modal (Yharez Signature — 100% Pixel-Faithful) -->
   <div id="spectateModal" style="padding-top: max(1.25rem, env(safe-area-inset-top)); padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));" class="hidden fixed inset-0 yh-geo-full z-50 overflow-y-auto flex flex-col items-center px-5">
     <div class="w-full max-w-sm mx-auto flex flex-col items-center space-y-6 my-auto">
@@ -1961,7 +2015,7 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" id="btnLangCycle" class="royal-pill h-9 px-2.5 rounded-xl text-amber-200 text-[11px] font-black transition active:scale-95" title="Language">AR</button>
+        <button type="button" id="btnLangCycle" class="hidden royal-pill h-9 px-2.5 rounded-xl text-amber-200 text-[11px] font-black transition active:scale-95" title="Language">AR</button>
       </div>
     </header>
 
@@ -1979,7 +2033,7 @@
         <span id="turnDot" class="w-3 h-3 rounded-full bg-white border-2 border-slate-400 inline-block"></span>
         <span id="statusText" class="text-xs sm:text-sm font-extrabold text-slate-100">دور الأبيض</span>
       </div>
-      <div id="kingSwapsHud" class="flex items-center gap-1.5 text-xs">
+      <div id="kingSwapsHud" class="hidden flex items-center gap-1.5 text-xs">
         <!-- Populated dynamically -->
       </div>
     </div>
@@ -3160,7 +3214,7 @@
         } catch (e) {}
       }
 
-      if (!state.gameOver && currentGameMode === 'ai' && state.turn === 'b') {
+      if (!state.gameOver && currentGameMode === 'ai' && state.turn === getBotColor()) {
         clearTimeout(aiTimeout);
         aiTimeout = setTimeout(runAIMove, 360);
       }
@@ -3185,7 +3239,42 @@
       return score;
     }
 
-    let currentBotLevel = 2; // 1=Novice(800), 2=Guardian(1100), 3=Commander(1400), 4=Sultan(1800)
+    let currentBotLevel = 2;
+    let selectedPlayColorPref = (() => {
+      try {
+        const v = localStorage.getItem('yharez_color_pref');
+        return (v === 'w' || v === 'b' || v === 'random') ? v : 'random';
+      } catch (e) { return 'random'; }
+    })();
+    let playerAiColor = 'w';
+    function getBotColor() { return playerAiColor === 'w' ? 'b' : 'w'; }
+    function resolvePlayColorPref() {
+      if (selectedPlayColorPref === 'w' || selectedPlayColorPref === 'b') return selectedPlayColorPref;
+      return Math.random() < 0.5 ? 'w' : 'b';
+    }
+    function syncPlayColorButtons() {
+      const lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'ar';
+      const labels = {
+        ar: { w: 'أبيض', random: 'عشوائي', b: 'أسود' },
+        en: { w: 'White', random: 'Random', b: 'Black' },
+        fr: { w: 'Blanc', random: 'Aléatoire', b: 'Noir' },
+        es: { w: 'Blanco', random: 'Aleatorio', b: 'Negro' }
+      }[lang] || { w: 'أبيض', random: 'عشوائي', b: 'أسود' };
+      document.querySelectorAll('.play-color-btn').forEach(btn => {
+        const c = btn.getAttribute('data-play-color');
+        const active = c === selectedPlayColorPref;
+        btn.classList.toggle('border-amber-400/70', active);
+        btn.classList.toggle('bg-amber-400/15', active);
+        btn.classList.toggle('text-amber-200', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-slate-300', !active);
+        const lbl = btn.querySelector('.play-color-lbl');
+        if (lbl) {
+          const k = lbl.getAttribute('data-color-key');
+          if (k && labels[k]) lbl.textContent = labels[k];
+        }
+      });
+    } // 1=Novice(800), 2=Guardian(1100), 3=Commander(1400), 4=Sultan(1800)
     const BOT_LEVEL_GER = { 1: 800, 2: 1100, 3: 1400, 4: 1800 };
     let hintMove = null;
 
@@ -3236,7 +3325,7 @@
     }
 
     function runAIMove() {
-      if (state.gameOver || state.turn !== 'b') return;
+      if (state.gameOver || state.turn !== getBotColor()) return;
       const moves = getAllLegalMoves(state);
       if (moves.length === 0) return;
       if (currentBotLevel === 1 && Math.random() < 0.45) {
@@ -3245,7 +3334,7 @@
         return;
       }
       const depth = (currentBotLevel <= 2) ? 1 : 2;
-      const pick = computeBestMoveForSide(state, 'b', depth);
+      const pick = computeBestMoveForSide(state, getBotColor(), depth);
       if (pick) commitMove(pick.move, pick.promo);
       return;
       let bestMove = moves[0];
@@ -3990,7 +4079,7 @@
       }
 
       if (state.gameOver || pendingPromo || pendingSwapDrop) return;
-      if (currentGameMode === 'ai' && state.turn === 'b') return;
+      if (currentGameMode === 'ai' && state.turn === getBotColor()) return;
       if (currentGameMode === 'spectate' || (typeof replayMode !== 'undefined' && replayMode)) return;
       if (currentGameMode === 'online') {
         if (!onlineOpponentJoined || state.turn !== onlineMyColor) return;
@@ -4201,7 +4290,7 @@
       }
       updateUI();
       drawBoard();
-      if (!state.gameOver && currentGameMode === 'ai' && state.turn === 'b') {
+      if (!state.gameOver && currentGameMode === 'ai' && state.turn === getBotColor()) {
         aiTimeout = setTimeout(runAIMove, 350);
       }
     }
@@ -4259,11 +4348,18 @@
       state = createInitialState();
       selected = null;
       legalMovesForSelected = [];
+      if (currentGameMode === 'ai') {
+        flipped = (playerAiColor === 'b');
+      }
       updateUI();
       drawBoard();
+      if (currentGameMode === 'ai' && !state.gameOver && state.turn === getBotColor()) {
+        aiTimeout = setTimeout(runAIMove, 450);
+      }
     }
 
     document.getElementById('btnRestart').addEventListener('click', () => {
+      if (currentGameMode === 'ai') playerAiColor = resolvePlayColorPref();
       if (currentGameMode === 'online' || currentGameMode === 'spectate') return;
       if (typeof replayMode !== 'undefined' && replayMode) return;
       ['promoModal', 'swapDropModal', 'gameOverModal'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
@@ -4279,7 +4375,7 @@
       if (typeof replayMode !== 'undefined' && replayMode) return;
       clearTimeout(aiTimeout);
       if (historyStack.length === 0) return;
-      if (currentGameMode === 'ai' && state.turn === 'w' && historyStack.length >= 2) {
+      if (currentGameMode === 'ai' && state.turn === playerAiColor && historyStack.length >= 2) {
         historyStack.pop();
         state = historyStack.pop();
       } else {
@@ -4901,11 +4997,12 @@
             const code = generateRoomCode();
             createdInvCode = code;
             activeMatchTimeControl = (selectedTimeControl && VALID_TCS.has(selectedTimeControl)) ? selectedTimeControl : '5+0';
+            const hostInvColor = resolvePlayColorPref();
             await fbDb.ref('rooms/' + code).set({
               createdAt: firebase.database.ServerValue.TIMESTAMP,
               hostUid: currentUser.uid,
               timeControl: activeMatchTimeControl,
-              players: { w: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } }
+              players: { [hostInvColor]: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } }
             });
             await fbDb.ref('rooms/CHALLENGES/' + fuid).set({
               type: 'challenge',
@@ -4932,8 +5029,10 @@
               onlineOpponentJoined = false;
               fetchOnlineOpponentPhoto(fuid);
               openGameScreen('online', false);
-              attachRoomListener(code, 'w');
+              flipped = (hostInvColor === 'b');
+              attachRoomListener(code, hostInvColor);
               updateMatchHUD();
+              drawBoard();
               btn.disabled = false;
             }, 600);
           } catch (e) {
@@ -6511,8 +6610,8 @@
         createPrivateBtn: 'إنشاء غرفة خاصة ونسخ الرابط', copyLinkBtn: 'نسخ الرابط', mmScreenSub: 'البحث عن خصم', roomCodeLabel: 'كود الغرفة', orDivider: 'أو', timeoutTitle: 'انتهى الوقت!', resignWinTitle: 'انسحاب الخصم!', disconnectWinTitle: 'انقطع الاتصال!', drawOfferedToast: 'تم إرسال عرض التعادل للخصم', noMovesToReplay: 'لا توجد حركات كافية لإعادة العرض', chatEmptyHint: 'لا توجد رسائل بعد...', backHomeBtn: 'العودة للرئيسية', watchLiveProfileBtn: 'مشاهدة مباراته المباشرة', finishMatchFirst: 'أنهِ مباراتك الحالية أولاً',
         waitingFriendPrivate: 'صيفط الرابط لصاحبك — غير يبرك عليه يدخل معاك مباشرة!',
         acceptBtn: 'قبول', declineBtn: 'رفض', tcTitle: 'اختر وقت المباراة',
-        tcSub: 'السيرفر كيلاقيك مع خصم اختار نفس التوقيت.', tcBullet: 'رصاصة', tcBlitz: 'سريع',
-        tcRapid: 'متوازن', tcClassic: 'كلاسيكي', tcUntimed: 'بلا وقت (مفتوح)',
+        tcSub: 'السيرفر كيلاقيك مع خصم اختار نفس التوقيت.', tcBullet: 'رصاصة', tcBlitz: 'خاطف',
+        tcRapid: 'سريع', tcClassic: 'كلاسيكي', tcUntimed: 'بلا وقت (مفتوح)',
         botLadderTitle: 'اختر مستوى البوت', botNovice: 'المبتدئ', botNoviceDesc: 'للتعلّم والتجربة',
         botGuard: 'الحارس', botGuardDesc: 'تكتيكي متوازن', botCmdr: 'القائد', botCmdrDesc: 'قراءة عميقة للرقعة',
         botSultan: 'السلطان', botSultanDesc: 'أقوى محرك Yharez', addFriendReqBtn: 'طلب صداقة',
@@ -7564,6 +7663,7 @@
     function openTimeControlPicker(onPicked) {
       pendingTimeControlAction = (typeof onPicked === 'function') ? onPicked : null;
       if (typeof syncHomeTimeControlPills === 'function') syncHomeTimeControlPills();
+      if (typeof syncPlayColorButtons === 'function') syncPlayColorButtons();
       document.getElementById('timeControlModal').classList.remove('hidden');
     }
 
@@ -7590,9 +7690,22 @@
       }
     });
 
+    document.querySelectorAll('.play-color-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const picked = btn.getAttribute('data-play-color');
+        if (picked === 'w' || picked === 'b' || picked === 'random') {
+          selectedPlayColorPref = picked;
+          try { localStorage.setItem('yharez_color_pref', selectedPlayColorPref); } catch (e) {}
+          syncPlayColorButtons();
+        }
+      });
+    });
+    syncPlayColorButtons();
+
     document.querySelectorAll('.bot-lvl-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         currentBotLevel = parseInt(btn.getAttribute('data-bot-lvl'), 10) || 2;
+        playerAiColor = resolvePlayColorPref();
         document.getElementById('botLadderModal').classList.add('hidden');
         openGameScreen('ai', false);
       });
@@ -7606,8 +7719,8 @@
 
     // Hint Button in Bot Mode
     document.getElementById('btnHint').addEventListener('click', () => {
-      if (currentGameMode !== 'ai' || state.gameOver || state.turn !== 'w' || editorMode || (typeof replayMode !== 'undefined' && replayMode)) return;
-      const pick = computeBestMoveForSide(state, 'w', 2);
+      if (currentGameMode !== 'ai' || state.gameOver || state.turn !== playerAiColor || editorMode || (typeof replayMode !== 'undefined' && replayMode)) return;
+      const pick = computeBestMoveForSide(state, playerAiColor, 2);
       if (pick && pick.move) {
         hintMove = pick.move;
         drawBoard();
@@ -8169,11 +8282,12 @@
           const code = generateRoomCode();
           createdChalCode = code;
           activeMatchTimeControl = (selectedTimeControl && VALID_TCS.has(selectedTimeControl)) ? selectedTimeControl : '5+0';
+          const hostChalColor = resolvePlayColorPref();
           await fbDb.ref('rooms/' + code).set({
             createdAt: firebase.database.ServerValue.TIMESTAMP,
             hostUid: currentUser.uid,
             timeControl: activeMatchTimeControl,
-            players: { w: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } }
+            players: { [hostChalColor]: { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 } }
           });
           await fbDb.ref('rooms/CHALLENGES/' + target.uid).set({
             type: 'challenge',
@@ -8200,8 +8314,10 @@
           onlineOpponentJoined = false;
           fetchOnlineOpponentPhoto(target.uid);
           openGameScreen('online', false);
-          attachRoomListener(code, 'w');
+          flipped = (hostChalColor === 'b');
+          attachRoomListener(code, hostChalColor);
           updateMatchHUD();
+          drawBoard();
           if (typeof showLiveToastMsg === 'function') showLiveToastMsg(t.inviteSent ? t.inviteSent(target.name) : `تم إرسال تحدي إلى ${target.name} ✓`);
         } catch (e) {
           if (createdChalCode) fbDb.ref('rooms/' + createdChalCode).remove().catch(() => {});
@@ -8871,6 +8987,10 @@
         window.removeEventListener('pagehide', window._yharezPresenceCleanup);
         window._yharezPresenceCleanup = null;
       }
+      if (window._yharezPresenceCleanup) {
+        window.removeEventListener('pagehide', window._yharezPresenceCleanup);
+        window._yharezPresenceCleanup = null;
+      }
       if (!activeSocialUid || !fbReady || !fbDb) return;
       try {
         fbDb.ref('rooms/FRIENDS/' + activeSocialUid).off();
@@ -8878,7 +8998,11 @@
         fbDb.ref('rooms/CHALLENGES/' + activeSocialUid).off();
         fbDb.ref('rooms/DM_INBOX/' + activeSocialUid).off();
         fbDb.ref('rooms/BLOCKS/' + activeSocialUid).off();
+        fbDb.ref('rooms/ONLINE_USERS/' + activeSocialUid).onDisconnect().cancel().catch(() => {});
+        fbDb.ref('rooms/LAST_SEEN/' + activeSocialUid).onDisconnect().cancel().catch(() => {});
+        fbDb.ref('users/' + activeSocialUid + '/lastSeen').onDisconnect().cancel().catch(() => {});
         fbDb.ref('rooms/LAST_SEEN/' + activeSocialUid).set(firebase.database.ServerValue.TIMESTAMP).catch(() => {});
+        fbDb.ref('users/' + activeSocialUid + '/lastSeen').set(firebase.database.ServerValue.TIMESTAMP).catch(() => {});
         fbDb.ref('rooms/LAST_SEEN').off();
         fbDb.ref('rooms/ONLINE_USERS/' + activeSocialUid).remove().catch(() => {});
       } catch (e) {}
@@ -8908,7 +9032,20 @@
               fbDb.ref('rooms/ONLINE_USERS').off();
               fbDb.ref('.info/connected').off();
               fbDb.ref('.info/serverTimeOffset').off();
-              fbDb.ref('rooms/ONLINE_USERS').on('value', (osnap) => {
+              if (window._yharezLastSeenTicker) clearInterval(window._yharezLastSeenTicker);
+          window._yharezLastSeenTicker = setInterval(() => {
+            if (Array.isArray(friendsList) && friendsList.length > 0) renderFriendsList();
+            const inspM3 = document.getElementById('inspectOpponentModal');
+            if (inspM3 && !inspM3.classList.contains('hidden') && inspectedPlayer && inspectedPlayer.uid) {
+              const liveOn3 = Boolean(window._yharezOnlineMap && window._yharezOnlineMap[inspectedPlayer.uid]);
+              if (!liveOn3) {
+                const tEl3 = document.getElementById('inspOppStatusText');
+                const lsTxt3 = formatYharezLastSeen(getPlayerLastSeenTs(inspectedPlayer.uid, inspectedPlayer.lastSeen), false);
+                if (tEl3 && lsTxt3) tEl3.textContent = lsTxt3;
+              }
+            }
+          }, 30000);
+          fbDb.ref('rooms/ONLINE_USERS').on('value', (osnap) => {
                 window._yharezOnlineMap = osnap.val() || {};
                 if (typeof window.updateHomeLiveOnlinePill === 'function') window.updateHomeLiveOnlinePill();
               });
@@ -9219,7 +9356,9 @@
           await fbDb.ref('rooms/CHALLENGES/' + currentUser.uid).remove();
           const roomSnap = await fbDb.ref('rooms/' + msg.roomCode).once('value');
           const roomVal = roomSnap.val();
-          if (!roomVal || !roomVal.players || !roomVal.players.w || roomVal.players.b) {
+          const _hasW = Boolean(roomVal && roomVal.players && roomVal.players.w);
+          const _hasB = Boolean(roomVal && roomVal.players && roomVal.players.b);
+          if (!roomVal || !roomVal.players || (_hasW && _hasB) || (!_hasW && !_hasB)) {
             const expMap = { ar: 'انتهت صلاحية التحدي', en: 'Challenge expired', fr: 'Défi expiré', es: 'Desafío expirado' };
             showLiveToastMsg(expMap[currentLang] || expMap.ar);
             if (incomingFriendReqs.length > 0 && bannerEl) {
@@ -9235,7 +9374,8 @@
             return;
           }
           if (!currentUser) return;
-          const txChal = await fbDb.ref('rooms/' + msg.roomCode + '/players/b').transaction((curr) => {
+          const joinCol = _hasW ? 'b' : 'w';
+          const txChal = await fbDb.ref('rooms/' + msg.roomCode + '/players/' + joinCol).transaction((curr) => {
             if (curr !== null) return;
             return { uid: currentUser.uid, name: currentUser.name, elo: currentUser.elo || 1000 };
           });
@@ -9257,8 +9397,8 @@
           onlineOpponentJoined = true;
           if (onlineOpponentUid) fetchOnlineOpponentPhoto(onlineOpponentUid);
           openGameScreen('online', false);
-          flipped = true;
-          attachRoomListener(msg.roomCode, 'b');
+          flipped = (joinCol === 'b');
+          attachRoomListener(msg.roomCode, joinCol);
           updateMatchHUD();
           drawBoard();
         } else {
@@ -10191,6 +10331,7 @@
           applyStage1Labels();
           updateHomeStage1UI();
           if (typeof applyPlayerSearchI18n === 'function') applyPlayerSearchI18n();
+          if (typeof syncPlayColorButtons === 'function') syncPlayColorButtons();
           if (typeof renderFriendsList === 'function') renderFriendsList();
           if (typeof renderFriendRequestsUI === 'function') renderFriendRequestsUI();
           const psModal = document.getElementById('playerSearchModal');
@@ -10225,7 +10366,7 @@
     // =========================================================================
     (function initAutoUpdateGate() {
       const YHAREZ_APP_VERSION = '6.2';
-      const YHAREZ_LOCAL_VERSION_CODE = 63;
+      const YHAREZ_LOCAL_VERSION_CODE = 65;
       const REMOTE_VERSION_URLS = [
         'https://yharez-game.github.io/yharez/version.json',
         './version.json'
@@ -10338,17 +10479,53 @@
 
       const btnDlUp = document.getElementById('btnDownloadAppUpdate');
       if (btnDlUp) {
-        btnDlUp.addEventListener('click', () => {
+        btnDlUp.addEventListener('click', async () => {
           const ut = getUT();
           const url = (latestRemoteRelease && latestRemoteRelease.downloadUrl) || 'https://github.com/yharez-game/yharez/releases/latest/download/Yharez.apk';
-          const isWebPwa = (window.location.protocol === 'https:' && window.location.hostname.includes('github.io'));
-          if (isWebPwa) {
-            if (typeof showLiveToastMsg === 'function') showLiveToastMsg(ut.downloadingToast);
-            const clearCaches = ('caches' in window) ? caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).catch(() => {}) : Promise.resolve();
-            const updSw = ('serviceWorker' in navigator) ? navigator.serviceWorker.getRegistrations().then(regs => Promise.all(regs.map(r => r.update()))).catch(() => {}) : Promise.resolve();
-            Promise.all([clearCaches, updSw]).finally(() => window.location.reload());
+          const isHostedOta = (window.location.protocol === 'https:' && window.location.hostname.includes('github.io'));
+          if (isHostedOta) {
+            const ov = document.getElementById('yharezOtaOverlay');
+            const stEl = document.getElementById('yharezOtaStatus');
+            const barEl = document.getElementById('yharezOtaBar');
+            const pctEl = document.getElementById('yharezOtaPct');
+            const lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'ar';
+            const steps = {
+              ar: { s1: 'جاري تجهيز التحديث...', s2: 'جاري تحميل ملفات اللعبة...', s3: 'جاري تثبيت التحديث...', s4: 'تم التحديث! جاري إعادة التشغيل...' },
+              en: { s1: 'Preparing update...', s2: 'Downloading game files...', s3: 'Applying update...', s4: 'Updated! Restarting game...' },
+              fr: { s1: 'Préparation...', s2: 'Téléchargement des fichiers...', s3: 'Installation...', s4: 'Mis à jour ! Redémarrage...' },
+              es: { s1: 'Preparando...', s2: 'Descargando archivos...', s3: 'Instalando...', s4: '¡Actualizado! Reiniciando...' }
+            }[lang] || { s1: 'جاري تجهيز التحديث...', s2: 'جاري تحميل ملفات اللعبة...', s3: 'جاري تثبيت التحديث...', s4: 'تم التحديث! جاري إعادة التشغيل...' };
+            const setProg = (pct, msg) => {
+              if (barEl) barEl.style.width = `${pct}%`;
+              if (pctEl) pctEl.textContent = `${pct}%`;
+              if (stEl) stEl.textContent = msg;
+            };
+            if (ov) ov.classList.remove('hidden');
+            setProg(15, steps.s1);
+            try {
+              if ('caches' in window) {
+                const ks = await caches.keys();
+                await Promise.all(ks.map(k => caches.delete(k)));
+              }
+              setProg(45, steps.s2);
+              const verCode = (latestRemoteRelease && latestRemoteRelease.versionCode) || Date.now();
+              await fetch(`./index.html?v=${verCode}&t=${Date.now()}`, { cache: 'reload' }).catch(() => {});
+              setProg(78, steps.s3);
+              if ('serviceWorker' in navigator) {
+                const regs = await navigator.serviceWorker.getRegistrations();
+                await Promise.all(regs.map(r => r.update().catch(() => {})));
+              }
+              setProg(100, steps.s4);
+              setTimeout(() => {
+                window.location.replace(`${window.location.pathname}?v=${verCode}`);
+              }, 550);
+            } catch (_) {
+              setProg(100, steps.s4);
+              setTimeout(() => window.location.reload(), 450);
+            }
             return;
           }
+          // Legacy local-bundled APK fallback: one-time APK download to upgrade to OTA-enabled build
           if (typeof showLiveToastMsg === 'function') showLiveToastMsg(ut.downloadingToast);
           const opened = window.open(url, '_blank', 'noopener,noreferrer');
           if (!opened) window.location.href = url;
