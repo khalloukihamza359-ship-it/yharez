@@ -76,7 +76,10 @@ jobs:
                   f.write(bg)
           PYEOF
           cp google-services.json android/app/google-services.json
+          npm install @capacitor/app@^6.0.0
+
           npx cap sync android
+          
 
       - name: Create icon background and generate native assets
         run: |
